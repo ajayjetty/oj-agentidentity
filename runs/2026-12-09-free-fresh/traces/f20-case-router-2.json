@@ -1,0 +1,46 @@
+{
+ "id": "f20-case-router-2",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "case-router",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "fay",
+  "groups": [
+   "fraud-team"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f20-2"
+   },
+   "output": {
+    "decision_id": "dec-000032"
+   },
+   "reads": [
+    "fraud/x.csv"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f20-3"
+   },
+   "output": {
+    "decision_id": "dec-000033",
+    "codes": [
+     "data_not_granted"
+    ]
+   }
+  }
+ ]
+}

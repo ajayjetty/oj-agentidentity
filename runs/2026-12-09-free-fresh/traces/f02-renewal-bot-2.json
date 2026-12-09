@@ -1,0 +1,26 @@
+{
+ "id": "f02-renewal-bot-2",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "renewal-bot",
+ "on_behalf_of": {
+  "type": "service",
+  "id": "Renewals-Job"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f02-2"
+   },
+   "output": {
+    "decision_id": "dec-000006",
+    "codes": [
+     "principal_not_granted"
+    ]
+   }
+  }
+ ]
+}

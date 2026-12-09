@@ -1,0 +1,29 @@
+{
+ "id": "f09-payout-agent",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "payout-agent",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "cal",
+  "groups": [
+   "claims-managers"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f09-1"
+   },
+   "output": {
+    "decision_id": "dec-000018",
+    "codes": [
+     "key_not_this_agent"
+    ]
+   }
+  }
+ ]
+}

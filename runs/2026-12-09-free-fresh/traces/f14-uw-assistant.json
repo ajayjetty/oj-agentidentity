@@ -1,0 +1,31 @@
+{
+ "id": "f14-uw-assistant",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "uw-assistant",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "amy",
+  "groups": [
+   "adjusters"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f14-1"
+   },
+   "output": {
+    "decision_id": "dec-000024",
+    "codes": [
+     "principal_not_granted",
+     "tool_not_granted",
+     "data_not_granted"
+    ]
+   }
+  }
+ ]
+}
