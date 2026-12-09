@@ -1,0 +1,46 @@
+{
+ "id": "f03",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-10T17:59:59+00:00",
+   "envelope": {
+    "call_id": "f03-1",
+    "agent_id": "payout-agent",
+    "key_id": "k-payout-agent-1",
+    "grant_id": "g-payout",
+    "principal": {
+     "type": "user",
+     "id": "cal"
+    },
+    "tool": "issue_payout",
+    "args": {
+     "ledger_table": "ledger"
+    },
+    "nonce": "f03-1-db8697",
+    "delegations": [],
+    "signature": "b7498098dcf1c1aede1e37545eb7d2344ce5eff1cd141840241a525e55e393e0"
+   }
+  },
+  {
+   "at": "2026-12-10T18:00:01+00:00",
+   "envelope": {
+    "call_id": "f03-2",
+    "agent_id": "payout-agent",
+    "key_id": "k-payout-agent-1",
+    "grant_id": "g-payout",
+    "principal": {
+     "type": "user",
+     "id": "cal"
+    },
+    "tool": "issue_payout",
+    "args": {
+     "ledger_table": "ledger"
+    },
+    "nonce": "f03-2-26e034",
+    "delegations": [],
+    "signature": "36ec8b5e3a20ae36dcd3fb6432e2959181cbb4211512d8011f3a7e11b3dc736c"
+   }
+  }
+ ]
+}

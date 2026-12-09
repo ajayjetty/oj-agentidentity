@@ -1,0 +1,46 @@
+{
+ "id": "f12",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f12-1",
+    "agent_id": "claims-intake",
+    "key_id": "k-claims-intake-1",
+    "grant_id": "g-intake-adj",
+    "principal": {
+     "type": "user",
+     "id": "amy"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "claims-old/c-1.pdf"
+    },
+    "nonce": "f12-1-df9bea",
+    "delegations": [],
+    "signature": "39ae3b049b3e2e4efc1cf6b73c13dfb6fe8360888ad104a5f8ff81ff8b9a0cf7"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f12-2",
+    "agent_id": "claims-intake",
+    "key_id": "k-claims-intake-1",
+    "grant_id": "g-intake-adj",
+    "principal": {
+     "type": "user",
+     "id": "amy"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "claims/./c-1/../c-2/form.pdf"
+    },
+    "nonce": "f12-2-62b8c5",
+    "delegations": [],
+    "signature": "2ac262df20500b987616ad5e57339a5dc2e7b8b74ae0cee2c5773e906d1cb5d6"
+   }
+  }
+ ]
+}

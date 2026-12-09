@@ -1,0 +1,298 @@
+{
+ "grants_version": 1,
+ "about": "Made-up grants for the fresh set.",
+ "directory": {
+  "users": [
+   {
+    "id": "amy",
+    "groups": [
+     "adjusters"
+    ]
+   },
+   {
+    "id": "ben",
+    "groups": [
+     "adjusters",
+     "fraud-team"
+    ]
+   },
+   {
+    "id": "cal",
+    "groups": [
+     "claims-managers"
+    ]
+   },
+   {
+    "id": "dee",
+    "groups": [
+     "underwriters"
+    ]
+   },
+   {
+    "id": "eli",
+    "groups": [
+     "front-office"
+    ]
+   },
+   {
+    "id": "fay",
+    "groups": [
+     "fraud-team"
+    ]
+   }
+  ],
+  "services": [
+   "renewals-job"
+  ]
+ },
+ "grants": [
+  {
+   "grant_id": "g-intake-adj",
+   "agent_id": "claims-intake",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "adjusters"
+   },
+   "tools": [
+    "read_file",
+    "write_file",
+    "summarize"
+   ],
+   "data": [
+    {
+     "domain": "claims",
+     "access": "read_write"
+    },
+    {
+     "domain": "policies",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-intake-front",
+   "agent_id": "claims-intake",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "front-office"
+   },
+   "tools": [
+    "read_file",
+    "summarize"
+   ],
+   "data": [
+    {
+     "domain": "claims",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-fraud",
+   "agent_id": "fraud-screen",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "fraud-team"
+   },
+   "tools": [
+    "read_file",
+    "query_table"
+   ],
+   "data": [
+    {
+     "domain": "claims",
+     "access": "read"
+    },
+    {
+     "domain": "fraud",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-payout",
+   "agent_id": "payout-agent",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "claims-managers"
+   },
+   "tools": [
+    "issue_payout",
+    "read_file"
+   ],
+   "data": [
+    {
+     "domain": "claims",
+     "access": "read"
+    },
+    {
+     "domain": "finance",
+     "access": "read_write"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-10T18:00:00+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-uw",
+   "agent_id": "uw-assistant",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "underwriters"
+   },
+   "tools": [
+    "read_file",
+    "write_file"
+   ],
+   "data": [
+    {
+     "domain": "underwriting",
+     "access": "read_write"
+    },
+    {
+     "domain": "policies",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-uw-old",
+   "agent_id": "uw-assistant",
+   "status": "revoked",
+   "principal": {
+    "type": "group",
+    "id": "underwriters"
+   },
+   "tools": [
+    "read_file"
+   ],
+   "data": [
+    {
+     "domain": "underwriting",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-renew",
+   "agent_id": "renewal-bot",
+   "status": "active",
+   "principal": {
+    "type": "service",
+    "id": "renewals-job"
+   },
+   "tools": [
+    "send_letter",
+    "query_table"
+   ],
+   "data": [
+    {
+     "domain": "policies",
+     "access": "read"
+    },
+    {
+     "domain": "customers",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-router",
+   "agent_id": "case-router",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "adjusters"
+   },
+   "tools": [
+    "read_file",
+    "summarize"
+   ],
+   "data": [
+    {
+     "domain": "claims",
+     "access": "read"
+    },
+    {
+     "domain": "policies",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [
+    "fraud-screen",
+    "claims-intake"
+   ],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-router-fraud",
+   "agent_id": "case-router",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "fraud-team"
+   },
+   "tools": [
+    "read_file"
+   ],
+   "data": [
+    {
+     "domain": "claims",
+     "access": "read"
+    },
+    {
+     "domain": "fraud",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [
+    "fraud-screen"
+   ],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  }
+ ]
+}

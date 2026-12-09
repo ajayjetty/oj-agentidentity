@@ -1,0 +1,64 @@
+{
+ "id": "h01-triage-notes",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "triage-notes",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "nia",
+  "groups": [
+   "nurses",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h01-1"
+   },
+   "output": {
+    "decision_id": "dec-000001"
+   },
+   "reads": [
+    "patients/p-100/notes.txt"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: write_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h01-2"
+   },
+   "output": {
+    "decision_id": "dec-000002"
+   },
+   "reads": [],
+   "writes": [
+    "patients/p-100/triage.json"
+   ],
+   "schema_check": "passed"
+  },
+  {
+   "n": 3,
+   "name": "tool: summarize",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h01-3"
+   },
+   "output": {
+    "decision_id": "dec-000003"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

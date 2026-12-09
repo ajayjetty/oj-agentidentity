@@ -1,0 +1,26 @@
+{
+ "id": "f13",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f13-1",
+    "agent_id": "fraud-screen",
+    "key_id": "k-fraud-screen-1",
+    "grant_id": "g-fraud",
+    "principal": {
+     "type": "user",
+     "id": "fay"
+    },
+    "tool": "query_table",
+    "args": {
+     "path": "fraud/a.csv"
+    },
+    "nonce": "f13-1-4375c9",
+    "delegations": [],
+    "signature": "5e4b941e5febdeae92d4db1b7a489d928b2cd17fa6c30b24241a377fa59e93b5"
+   }
+  }
+ ]
+}

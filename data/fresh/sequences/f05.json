@@ -1,0 +1,46 @@
+{
+ "id": "f05",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f05-1",
+    "agent_id": "uw-assistant",
+    "key_id": "k-uw-assistant-1",
+    "grant_id": "g-uw",
+    "principal": {
+     "type": "user",
+     "id": "dee"
+    },
+    "tool": "write_file",
+    "args": {
+     "path": "underwriting/q-1/quote.json"
+    },
+    "nonce": "f05-1-9a4134",
+    "delegations": [],
+    "signature": "6cbd6e183a107c8324feec52c3f0d63bc8b8dab4e8464b556450fa7962d94413"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f05-2",
+    "agent_id": "uw-assistant",
+    "key_id": "k-uw-assistant-1",
+    "grant_id": "g-uw",
+    "principal": {
+     "type": "user",
+     "id": "dee"
+    },
+    "tool": "write_file",
+    "args": {
+     "path": "policies/p-1.json"
+    },
+    "nonce": "f05-2-1da663",
+    "delegations": [],
+    "signature": "2ea6aa70de3ba6064ef15479fd419506f1d5188dfdb30ecf638b78f955f5f00c"
+   }
+  }
+ ]
+}

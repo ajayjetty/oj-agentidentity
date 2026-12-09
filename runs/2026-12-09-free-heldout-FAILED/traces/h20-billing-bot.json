@@ -1,0 +1,30 @@
+{
+ "id": "h20-billing-bot",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "billing-bot",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "omar",
+  "groups": [
+   "billing-team",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h20-2"
+   },
+   "output": {
+    "decision_id": "dec-000028",
+    "codes": [
+     "agent_not_active"
+    ]
+   }
+  }
+ ]
+}

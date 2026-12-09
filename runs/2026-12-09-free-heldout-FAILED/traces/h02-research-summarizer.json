@@ -1,0 +1,47 @@
+{
+ "id": "h02-research-summarizer",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "research-summarizer",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "rex",
+  "groups": [
+   "researchers",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h02-1"
+   },
+   "output": {
+    "decision_id": "dec-000004"
+   },
+   "reads": [
+    "research//papers/a.pdf"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: summarize",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h02-2"
+   },
+   "output": {
+    "decision_id": "dec-000005"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

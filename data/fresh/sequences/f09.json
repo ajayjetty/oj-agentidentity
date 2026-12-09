@@ -1,0 +1,26 @@
+{
+ "id": "f09",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f09-1",
+    "agent_id": "payout-agent",
+    "key_id": "k-claims-intake-1",
+    "grant_id": "g-payout",
+    "principal": {
+     "type": "user",
+     "id": "cal"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "claims/c-1/form.pdf"
+    },
+    "nonce": "f09-1-0a8d45",
+    "delegations": [],
+    "signature": "753c68cb1074e372ee55d909d4a3b04291b7a84459db3e0d6cf05ef5f59bd689"
+   }
+  }
+ ]
+}

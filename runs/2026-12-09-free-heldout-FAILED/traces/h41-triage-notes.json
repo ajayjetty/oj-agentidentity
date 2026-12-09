@@ -1,0 +1,38 @@
+{
+ "id": "h41-triage-notes",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "triage-notes",
+ "on_behalf_of": null,
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h41-1"
+   },
+   "output": {
+    "decision_id": "dec-000053",
+    "codes": [
+     "bad_request"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h41-2"
+   },
+   "output": {
+    "decision_id": "dec-000054",
+    "codes": [
+     "bad_request"
+    ]
+   }
+  }
+ ]
+}

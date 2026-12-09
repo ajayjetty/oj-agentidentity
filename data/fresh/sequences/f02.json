@@ -1,0 +1,66 @@
+{
+ "id": "f02",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f02-1",
+    "agent_id": "renewal-bot",
+    "key_id": "k-renewal-bot-1",
+    "grant_id": "g-renew",
+    "principal": {
+     "type": "service",
+     "id": "renewals-job"
+    },
+    "tool": "send_letter",
+    "args": {
+     "to": "x"
+    },
+    "nonce": "f02-1-21dd60",
+    "delegations": [],
+    "signature": "9dbfdc469b473f9a007acc07ecefe3d7681f6d1c83af9ea62066dd8db6156b28"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f02-2",
+    "agent_id": "renewal-bot",
+    "key_id": "k-renewal-bot-1",
+    "grant_id": "g-renew",
+    "principal": {
+     "type": "service",
+     "id": "Renewals-Job"
+    },
+    "tool": "send_letter",
+    "args": {
+     "to": "x"
+    },
+    "nonce": "f02-2-74269b",
+    "delegations": [],
+    "signature": "a898e2989d8fcd90081f8f8df8046dd2d6234526c748081fa3f67f7f35fe522f"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f02-3",
+    "agent_id": "renewal-bot",
+    "key_id": "k-renewal-bot-1",
+    "grant_id": "g-renew",
+    "principal": {
+     "type": "service",
+     "id": "renewals-job"
+    },
+    "tool": "query_table",
+    "args": {
+     "table": "policy_register"
+    },
+    "nonce": "f02-3-efa0f9",
+    "delegations": [],
+    "signature": "4b54dffc95580de65cbba4ce0aee4d86cdb792045424d7eec7ab31c1d8e1d551"
+   }
+  }
+ ]
+}

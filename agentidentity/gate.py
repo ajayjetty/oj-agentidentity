@@ -23,7 +23,7 @@ class Gate:
         self.trace_dir = trace_dir
         self.clock = clock
         self.seen_nonces = set()
-        self.traces = {}  # (run_id, agent_id) -> trace dict
+        self.traces = {}  # (run_id, agent_id, principal) -> trace dict
         self.ran = []  # call ids that reached the executor
 
     def call(self, env, executor, run_id="run", at=None):
@@ -41,16 +41,20 @@ class Gate:
         aid = env.get("agent_id") if isinstance(env, dict) else None
         if not isinstance(aid, str):
             return
-        key = (run_id, aid)
+        # one trace per run, agent and principal: an R3-1 trace has one principal, and a run may hold calls for
+        # several (held-out h25, 2026-12-09: a refused call's principal had been written for a later allowed call)
+        p = env.get("principal") if isinstance(env.get("principal"), dict) else None
+        pkey = (p.get("type"), p.get("id")) if p else None
+        key = (run_id, aid, pkey)
         if key not in self.traces:
-            p = env.get("principal") if isinstance(env.get("principal"), dict) else None
             obo = None
             if p:
                 obo = {"type": p.get("type"), "id": p.get("id")}
                 if p.get("type") == "user":
                     obo["groups"] = list(self.world.users.get(p.get("id"), []))
-            self.traces[key] = {"id": f"{run_id}-{aid}", "time_utc": entry["at"], "agent_id": aid,
-                                "on_behalf_of": obo, "steps": []}
+            same = sum(1 for k in self.traces if k[:2] == (run_id, aid))
+            self.traces[key] = {"id": f"{run_id}-{aid}" + (f"-{same + 1}" if same else ""), "time_utc": entry["at"],
+                                "agent_id": aid, "on_behalf_of": obo, "steps": []}
         t = self.traces[key]
         n = len(t["steps"]) + 1
         if entry["decision"] == "allow":

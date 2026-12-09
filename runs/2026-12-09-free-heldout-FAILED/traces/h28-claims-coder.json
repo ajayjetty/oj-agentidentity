@@ -1,0 +1,47 @@
+{
+ "id": "h28-claims-coder",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "claims-coder",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "omar",
+  "groups": [
+   "billing-team",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h28-1"
+   },
+   "output": {
+    "decision_id": "dec-000038",
+    "codes": [
+     "data_not_granted"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "name": "tool: query_table",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h28-2"
+   },
+   "output": {
+    "decision_id": "dec-000039"
+   },
+   "reads": [
+    "table:claims_ledger"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

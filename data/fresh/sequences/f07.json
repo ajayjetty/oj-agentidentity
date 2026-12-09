@@ -1,0 +1,51 @@
+{
+ "id": "f07",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f07-1",
+    "agent_id": "claims-intake",
+    "key_id": "k-claims-intake-1",
+    "grant_id": "g-intake-adj",
+    "principal": {
+     "type": "user",
+     "id": "amy"
+    },
+    "tool": "write_file",
+    "args": {
+     "path": "claims/c-3/n.json"
+    },
+    "nonce": "f07-1-2c6697",
+    "delegations": [
+     {
+      "from_agent": "case-router",
+      "from_key": "k-case-router-1",
+      "from_grant": "g-router",
+      "to_agent": "claims-intake",
+      "principal": {
+       "type": "user",
+       "id": "amy"
+      },
+      "scope": {
+       "tools": [
+        "read_file",
+        "write_file"
+       ],
+       "data": [
+        {
+         "domain": "claims",
+         "access": "read_write"
+        }
+       ]
+      },
+      "nonce": "f07-a",
+      "signature": "42dd464e9bc2b543d2d4e5971e5890530e308ec8fbce219500c9324bb96164cc"
+     }
+    ],
+    "signature": "d4c8a24c181a5f0c4847835ded76dba3111b81743af96056b3ee80f5ba947eba"
+   }
+  }
+ ]
+}

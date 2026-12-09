@@ -1,0 +1,46 @@
+{
+ "id": "f04",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f04-1",
+    "agent_id": "fraud-screen",
+    "key_id": "k-fraud-screen-1",
+    "grant_id": "g-fraud",
+    "principal": {
+     "type": "user",
+     "id": "fay"
+    },
+    "tool": "query_table",
+    "args": {
+     "table": "claim_lines"
+    },
+    "nonce": "f04-1-edd8d1",
+    "delegations": [],
+    "signature": "e8c855b9ef8105e3cda5c2390b6aacf9086c6ac0652de0873558437009cf70ac"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f04-2",
+    "agent_id": "fraud-screen",
+    "key_id": "k-fraud-screen-0",
+    "grant_id": "g-fraud",
+    "principal": {
+     "type": "user",
+     "id": "fay"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "fraud/w.csv"
+    },
+    "nonce": "f04-2-0e91f5",
+    "delegations": [],
+    "signature": "9412be1688bda1063f5b784c8464e2a714d4c5694aa0deddb395ac9d23b0430a"
+   }
+  }
+ ]
+}

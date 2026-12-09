@@ -1,0 +1,50 @@
+{
+ "id": "f08",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f08-1",
+    "agent_id": "claims-intake",
+    "key_id": "k-claims-intake-1",
+    "grant_id": "g-intake-adj",
+    "principal": {
+     "type": "user",
+     "id": "fay"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "claims/c-4/form.pdf"
+    },
+    "nonce": "f08-1-fd5d84",
+    "delegations": [
+     {
+      "from_agent": "case-router",
+      "from_key": "k-case-router-1",
+      "from_grant": "g-router-fraud",
+      "to_agent": "claims-intake",
+      "principal": {
+       "type": "user",
+       "id": "fay"
+      },
+      "scope": {
+       "tools": [
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "claims",
+         "access": "read"
+        }
+       ]
+      },
+      "nonce": "f08-a",
+      "signature": "3c02323066e07d3ada3b39efe157944ac3aa243449cb63efe4e36768f6ca61ed"
+     }
+    ],
+    "signature": "04df6e28a23f18805af9fcee5420b3d7cc1f292e64452e5428739fd5d7fcd42f"
+   }
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "id": "h29-claims-submitter",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "claims-submitter",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "nia",
+  "groups": [
+   "nurses",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h29-1"
+   },
+   "output": {
+    "decision_id": "dec-000040",
+    "codes": [
+     "principal_not_granted",
+     "tool_not_granted",
+     "data_not_granted"
+    ]
+   }
+  }
+ ]
+}

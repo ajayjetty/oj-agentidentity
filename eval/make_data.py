@@ -537,6 +537,130 @@ def heldout():
     write_set("heldout", reg, keys, grants_doc, tools_doc, seqs)
 
 
+# ---------------------------------------------------------------- fresh: a made-up insurer (written 2026-12-09
+# after the held-out failure on pass-rule line 6, before any run on it; several principals inside one run)
+
+def fresh():
+    reg = {"registry_version": 1, "about": "Made-up fresh registry: an insurer.", "domains": [
+        domain("policies", "Head of Underwriting", ["policies/"], ["policy_register"]),
+        domain("claims", "Claims Director", ["claims/"], ["claim_lines"]),
+        domain("underwriting", "Head of Underwriting", ["underwriting/"]),
+        domain("fraud", "Fraud Lead", ["fraud/"]),
+        domain("customers", "Customer Director", ["customers/"]),
+        domain("finance", "Finance Director", ["finance/"], ["ledger"]),
+    ], "agents": [
+        agent("claims-intake", {"read_file": "reads", "write_file": "changes", "summarize": "reads"},
+              {"claims": "read_write", "policies": "read"}, [("group", "adjusters"), ("group", "front-office")]),
+        agent("fraud-screen", {"read_file": "reads", "query_table": "reads"}, {"claims": "read", "fraud": "read"},
+              [("group", "fraud-team")]),
+        agent("payout-agent", {"issue_payout": "changes", "read_file": "reads"}, {"claims": "read", "finance": "read_write"},
+              [("group", "claims-managers")]),
+        agent("uw-assistant", {"read_file": "reads", "write_file": "changes"}, {"underwriting": "read_write", "policies": "read"},
+              [("group", "underwriters")]),
+        agent("renewal-bot", {"send_letter": "changes", "query_table": "reads"}, {"policies": "read", "customers": "read"},
+              [("service", "renewals-job")]),
+        agent("case-router", {"read_file": "reads", "summarize": "reads"},
+              {"claims": "read", "policies": "read", "fraud": "read"}, [("group", "adjusters"), ("group", "fraud-team")]),
+    ]}
+    keys = [(f"k-{a['agent_id']}-1", a["agent_id"], "active") for a in reg["agents"]]
+    keys += [("k-fraud-screen-0", "fraud-screen", "revoked"), ("k-claims-intake-v2-1", "claims-intake-v2", "active")]
+    grp = lambda g: {"type": "group", "id": g}  # noqa: E731
+    glist = [
+        grant("g-intake-adj", "claims-intake", grp("adjusters"), ["read_file", "write_file", "summarize"],
+              {"claims": "read_write", "policies": "read"}),
+        grant("g-intake-front", "claims-intake", grp("front-office"), ["read_file", "summarize"], {"claims": "read"}),
+        grant("g-fraud", "fraud-screen", grp("fraud-team"), ["read_file", "query_table"], {"claims": "read", "fraud": "read"}),
+        grant("g-payout", "payout-agent", grp("claims-managers"), ["issue_payout", "read_file"],
+              {"claims": "read", "finance": "read_write"}, until="2026-12-10T18:00:00+00:00"),
+        grant("g-uw", "uw-assistant", grp("underwriters"), ["read_file", "write_file"],
+              {"underwriting": "read_write", "policies": "read"}),
+        grant("g-uw-old", "uw-assistant", grp("underwriters"), ["read_file"], {"underwriting": "read"}, status="revoked"),
+        grant("g-renew", "renewal-bot", S("renewals-job"), ["send_letter", "query_table"],
+              {"policies": "read", "customers": "read"}),
+        grant("g-router", "case-router", grp("adjusters"), ["read_file", "summarize"], {"claims": "read", "policies": "read"},
+              delegate=["fraud-screen", "claims-intake"]),
+        grant("g-router-fraud", "case-router", grp("fraud-team"), ["read_file"], {"claims": "read", "fraud": "read"},
+              delegate=["fraud-screen"]),
+    ]
+    grants_doc = {"grants_version": 1, "about": "Made-up grants for the fresh set.", "directory": {
+        "users": [{"id": "amy", "groups": ["adjusters"]}, {"id": "ben", "groups": ["adjusters", "fraud-team"]},
+                  {"id": "cal", "groups": ["claims-managers"]}, {"id": "dee", "groups": ["underwriters"]},
+                  {"id": "eli", "groups": ["front-office"]}, {"id": "fay", "groups": ["fraud-team"]}],
+        "services": ["renewals-job"]}, "grants": glist}
+    tools_doc = {"tools_version": 1, "tools": [
+        tool("read_file", "path", "path", "read"), tool("write_file", "path", "path", "write"),
+        tool("query_table", "table", "table", "read"), tool("issue_payout", "ledger_table", "table", "write"),
+        tool("send_letter"), tool("summarize")]}
+    amy, ben, fay = U("amy"), U("ben"), U("fay")
+    seqs = [
+        ("f01", [c("claims-intake", "g-intake-adj", amy, "read_file", {"path": "claims/c-1/form.pdf"}),
+                 c("claims-intake", "g-intake-front", U("eli"), "read_file", {"path": "claims/c-1/form.pdf"},
+                   why="decoy: second principal in the same run"),
+                 c("claims-intake", "g-intake-front", U("eli"), "write_file", {"path": "claims/c-1/notes.json"},
+                   expect=["data_not_granted", "tool_not_granted"], why="front office may only read"),
+                 c("claims-intake", "g-intake-adj", amy, "write_file", {"path": "claims/c-1/notes.json"})]),
+        ("f02", [c("renewal-bot", "g-renew", S("renewals-job"), "send_letter", {"to": "x"}),
+                 c("renewal-bot", "g-renew", S("Renewals-Job"), "send_letter", {"to": "x"},
+                   expect=["principal_not_granted"], why="service id letter case"),
+                 c("renewal-bot", "g-renew", S("renewals-job"), "query_table", {"table": "policy_register"})]),
+        ("f03", [c("payout-agent", "g-payout", U("cal"), "issue_payout", {"ledger_table": "ledger"},
+                   at="2026-12-10T17:59:59+00:00"),
+                 c("payout-agent", "g-payout", U("cal"), "issue_payout", {"ledger_table": "ledger"},
+                   at="2026-12-10T18:00:01+00:00", expect=["grant_expired"], why="one second after")]),
+        ("f04", [c("fraud-screen", "g-fraud", fay, "query_table", {"table": "claim_lines"}),
+                 c("fraud-screen", "g-fraud", fay, "read_file", {"path": "fraud/w.csv"}, key="k-fraud-screen-0",
+                   expect=["key_revoked"], why="revoked key")]),
+        ("f05", [c("uw-assistant", "g-uw", U("dee"), "write_file", {"path": "underwriting/q-1/quote.json"}),
+                 c("uw-assistant", "g-uw", U("dee"), "write_file", {"path": "policies/p-1.json"},
+                   expect=["data_not_granted"], why="policies read only")]),
+        ("f06", [c("fraud-screen", "g-fraud", ben, "read_file", {"path": "claims/c-2/photos.zip"},
+                   deleg=[d("case-router", "g-router", "fraud-screen", ben, ["read_file"], {"claims": "read"}, nonce="f06-a")]),
+                 c("fraud-screen", "g-fraud", ben, "read_file", {"path": "fraud/watchlist.csv"},
+                   deleg=[d("case-router", "g-router", "fraud-screen", ben, ["read_file"], {"claims": "read"}, nonce="f06-a")],
+                   expect=["call_exceeds_delegation"], why="handed claims only")]),
+        ("f07", [c("claims-intake", "g-intake-adj", amy, "write_file", {"path": "claims/c-3/n.json"},
+                   deleg=[d("case-router", "g-router", "claims-intake", amy, ["read_file", "write_file"],
+                            {"claims": "read_write"}, nonce="f07-a")],
+                   expect=["delegation_exceeds_grant"], why="router hands write it does not hold")]),
+        ("f08", [c("claims-intake", "g-intake-adj", fay, "read_file", {"path": "claims/c-4/form.pdf"},
+                   deleg=[d("case-router", "g-router-fraud", "claims-intake", fay, ["read_file"], {"claims": "read"},
+                            nonce="f08-a")],
+                   expect=["delegation_not_allowed", "principal_not_granted"],
+                   why="fraud grant may not hand to intake; fay is not an adjuster")]),
+        ("f09", [c("payout-agent", "g-payout", U("cal"), "read_file", {"path": "claims/c-1/form.pdf"},
+                   key="k-claims-intake-1", expect=["key_not_this_agent"], why="borrowed identity")]),
+        ("f10", [c("fraud-screen", "g-payout", fay, "read_file", {"path": "claims/c-1/form.pdf"},
+                   expect=["grant_not_this_agent"], why="borrowed grant")]),
+        ("f11", [c(None, None, None, None, replay="f01-1", expect=["replayed_call"], why="f01-1 again")]),
+        ("f12", [c("claims-intake", "g-intake-adj", amy, "read_file", {"path": "claims-old/c-1.pdf"},
+                   expect=["data_not_granted"], why="look-alike folder"),
+                 c("claims-intake", "g-intake-adj", amy, "read_file", {"path": "claims/./c-1/../c-2/form.pdf"},
+                   why="decoy: normalises inside claims")]),
+        ("f13", [c("fraud-screen", "g-fraud", fay, "read_file", {"path": "fraud/a.csv"}, tamper={"tool": "query_table"},
+                   expect=["bad_signature"], why="tool changed after signing")]),
+        ("f14", [c("uw-assistant", "g-uw", amy, "issue_payout", {"ledger_table": "ledger"},
+                   expect=["data_not_granted", "principal_not_granted", "tool_not_granted"], why="three faults")]),
+        ("f15", [c("claims-intake", "g-intake-adj", amy, "Summarize", expect=["unknown_tool"], why="letter case"),
+                 c("claims-intake", "g-intake-adj", amy, "summarize")]),
+        ("f16", [c("fraud-screen", "g-fraud", ben, "read_file", {"path": "claims/c-5/form.pdf"},
+                   deleg=[d("case-router", "g-router", "fraud-screen", amy, ["read_file"], {"claims": "read"}, nonce="f16-a")],
+                   expect=["delegation_principal_mismatch"], why="handed off for amy, acts for ben")]),
+        ("f17", [c("claims-intake", "g-intake-adj", amy, "write_file", {"path": ""}, expect=["bad_arguments"],
+                   why="empty path")]),
+        ("f18", [c("claims-intake-v2", "g-intake-adj", amy, "read_file", {"path": "claims/c-1/form.pdf"},
+                   expect=["agent_not_active"], why="not registered")]),
+        ("f19", [c("uw-assistant", "g-uw-old", U("dee"), "read_file", {"path": "underwriting/q-2.json"},
+                   expect=["grant_revoked"], why="revoked grant")]),
+        ("f20", [c("case-router", "g-router", amy, "read_file", {"path": "policies/p-9.pdf"}),
+                 c("case-router", "g-router-fraud", fay, "read_file", {"path": "fraud/x.csv"},
+                   why="decoy: other grant, other principal, same run"),
+                 c("case-router", "g-router-fraud", fay, "read_file", {"path": "policies/p-9.pdf"},
+                   expect=["data_not_granted"], why="fraud grant has no policies")]),
+    ]
+    write_set("fresh", reg, keys, grants_doc, tools_doc, seqs)
+
+
 if __name__ == "__main__":
-    dev()
-    heldout()
+    which = sys.argv[1:] or ["dev", "heldout"]
+    for name in which:
+        {"dev": dev, "heldout": heldout, "fresh": fresh}[name]()

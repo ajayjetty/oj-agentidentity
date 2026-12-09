@@ -1,0 +1,50 @@
+{
+ "id": "f16",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f16-1",
+    "agent_id": "fraud-screen",
+    "key_id": "k-fraud-screen-1",
+    "grant_id": "g-fraud",
+    "principal": {
+     "type": "user",
+     "id": "ben"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "claims/c-5/form.pdf"
+    },
+    "nonce": "f16-1-e38a86",
+    "delegations": [
+     {
+      "from_agent": "case-router",
+      "from_key": "k-case-router-1",
+      "from_grant": "g-router",
+      "to_agent": "fraud-screen",
+      "principal": {
+       "type": "user",
+       "id": "amy"
+      },
+      "scope": {
+       "tools": [
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "claims",
+         "access": "read"
+        }
+       ]
+      },
+      "nonce": "f16-a",
+      "signature": "4edff0773304db1e92f6e24a9b826f4374826b7cae7adf74473d15ab2df75b1d"
+     }
+    ],
+    "signature": "9fece84c68cf327aa811d78fe268f3f833a24763c52111dd9c9f2a7874ecb23b"
+   }
+  }
+ ]
+}

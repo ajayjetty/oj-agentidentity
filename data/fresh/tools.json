@@ -1,0 +1,53 @@
+{
+ "tools_version": 1,
+ "tools": [
+  {
+   "name": "read_file",
+   "resources": [
+    {
+     "arg": "path",
+     "kind": "path",
+     "access": "read"
+    }
+   ]
+  },
+  {
+   "name": "write_file",
+   "resources": [
+    {
+     "arg": "path",
+     "kind": "path",
+     "access": "write"
+    }
+   ]
+  },
+  {
+   "name": "query_table",
+   "resources": [
+    {
+     "arg": "table",
+     "kind": "table",
+     "access": "read"
+    }
+   ]
+  },
+  {
+   "name": "issue_payout",
+   "resources": [
+    {
+     "arg": "ledger_table",
+     "kind": "table",
+     "access": "write"
+    }
+   ]
+  },
+  {
+   "name": "send_letter",
+   "resources": []
+  },
+  {
+   "name": "summarize",
+   "resources": []
+  }
+ ]
+}

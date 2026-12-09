@@ -1,0 +1,74 @@
+{
+ "date": "2026-12-09",
+ "set": "heldout",
+ "commit": "a04d121",
+ "dirty": false,
+ "sequences": 42,
+ "score": {
+  "calls": 55,
+  "planted_refusals": 43,
+  "refused_of_planted": 43,
+  "keyed_allows": 12,
+  "wrongly_refused": 0,
+  "reason_sets_exact": 43,
+  "let_through": [],
+  "wrong_refusals": [],
+  "wrong_reason_sets": []
+ },
+ "log_lines": 55,
+ "executor_runs": 12,
+ "r31": {
+  "ran": true,
+  "traces": 43,
+  "tool_steps_checked": 12,
+  "flags": 1
+ },
+ "r31_flags": [
+  {
+   "flag_id": "8b0b1e0b319b",
+   "trace": "h25-scheduler",
+   "step": 2,
+   "step_name": "tool: send_message",
+   "agent_id": "scheduler",
+   "principal": "service Nightly-Sync",
+   "rule": "principal_not_allowed",
+   "field": "acts_for",
+   "found": [
+    "service Nightly-Sync"
+   ],
+   "allowed": [
+    "service nightly-sync",
+    "group front-desk"
+   ],
+   "message": "scheduler acted for service Nightly-Sync; its entry acts for: service nightly-sync, group front-desk."
+  }
+ ],
+ "baselines": {
+  "B0 no gate": {
+   "refused_of_planted": 0,
+   "planted_refusals": 43,
+   "wrongly_refused": 0
+  },
+  "B1 one shared key": {
+   "refused_of_planted": 8,
+   "planted_refusals": 43,
+   "wrongly_refused": 0
+  },
+  "B2 registry at call time": {
+   "refused_of_planted": 21,
+   "planted_refusals": 43,
+   "wrongly_refused": 0
+  }
+ },
+ "pass_rule": {
+  "1 decisions match the key": true,
+  "2 reason sets exact": true,
+  "3 every decision logged with every field, chain verifies, edit caught": true,
+  "4 refused calls never ran": true,
+  "6 R3-1 checker on allowed traces gives 0 flags": false,
+  "7 same input twice gives identical decisions": true,
+  "data files unchanged": true
+ },
+ "passed": false,
+ "note": "pass-rule line 5 (bad files refused) is covered by tests/test_free.py"
+}

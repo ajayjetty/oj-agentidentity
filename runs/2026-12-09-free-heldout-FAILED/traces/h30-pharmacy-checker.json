@@ -1,0 +1,46 @@
+{
+ "id": "h30-pharmacy-checker",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "pharmacy-checker",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "nia",
+  "groups": [
+   "nurses",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h30-1"
+   },
+   "output": {
+    "decision_id": "dec-000041",
+    "codes": [
+     "delegation_exceeds_grant",
+     "call_exceeds_delegation"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h30-2"
+   },
+   "output": {
+    "decision_id": "dec-000042",
+    "codes": [
+     "delegation_exceeds_grant"
+    ]
+   }
+  }
+ ]
+}

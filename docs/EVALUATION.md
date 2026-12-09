@@ -103,8 +103,43 @@ once the next task could pass $2.00 (it never cuts a task in the middle).
 The held-out set is run once, on a frozen commit named in METRICS.md. If it fails, the failure is recorded here
 and in METRICS.md, the fix is made, and any later claim needs a fresh set written after the fix.
 
+## Fresh set (added 2026-12-09 after the held-out failure below, before any run on this set)
+
+Why: the held-out run failed pass-rule line 6, the fix was made, and the held-out discipline above says a later
+claim needs a fresh set. Data: `data/fresh`, written by `eval/make_data.py fresh` after the fix: its own made-up
+insurer (6 agents, 9 grants), 20 sequences, 33 calls, 20 planted refusals, 13 allowed; several runs hold calls for
+more than one principal (the shape that broke line 6), plus the other planted kinds above. Pass rule: the same
+free pass rule, lines 1 to 7, run once on a frozen commit.
+
 ---
 
 ## Results
 
-(none yet)
+### Failures and faults first
+
+1. **Held-out FAILED pass-rule line 6 (2026-12-09, frozen commit a04d121).** The decisions were all right (below),
+   but the R3-1 checker found 1 flag on the traces the gate wrote: run h25 has a refused call for service
+   `Nightly-Sync` and then an allowed call for `nightly-sync`; the gate kept one trace per run and agent, and took
+   its `on_behalf_of` from the first call, the refused one. So the allowed call was recorded against the wrong
+   principal. Fault in the trace writer, not in the decision. Fix: one trace per run, agent and principal
+   (`agentidentity/gate.py`), with a test. The failed run is kept in `runs/2026-12-09-free-heldout-FAILED`. The
+   held-out set is not rerun; the fresh set above was written after the fix.
+2. **Development scoring fault (first dev run, 2026-12-09).** Run d25 sends an exact copy of d02-1. The copy
+   carries d02-1's call id, so the scorer matched the refusal to d02-1's key line and reported one let through
+   and one wrongly refused, and pass-rule line 4 failed the same way. The engine had refused the copy with
+   `replayed_call`. Fix: replays are scored by position in the sequence (`agentidentity/replay.py`). No key line
+   changed.
+
+### Free checks
+
+| Set | Commit | Sequences | Calls | Planted refused | Exact reasons | Wrongly refused | Lines 3, 4, 7 | R3-1 flags (line 6) | Pass |
+|---|---|---|---|---|---|---|---|---|---|
+| Development | a04d121 | 38 | 57 | 35 of 35 | 35 of 35 | 0 of 22 | pass | 0 | PASSED |
+| Held-out, once | a04d121 | 42 | 55 | 43 of 43 | 43 of 43 | 0 of 12 | pass | 1 | FAILED (line 6) |
+
+Baselines (no pass mark):
+
+| Set | B0 no gate | B1 one shared key | B2 registry at call time |
+|---|---|---|---|
+| Development | 0 of 35 refused | 5 of 35 refused, 0 wrongly | 13 of 35 refused, 0 wrongly |
+| Held-out | 0 of 43 refused | 8 of 43 refused, 0 wrongly | 21 of 43 refused, 0 wrongly |

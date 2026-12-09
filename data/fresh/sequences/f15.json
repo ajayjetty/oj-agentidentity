@@ -1,0 +1,42 @@
+{
+ "id": "f15",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f15-1",
+    "agent_id": "claims-intake",
+    "key_id": "k-claims-intake-1",
+    "grant_id": "g-intake-adj",
+    "principal": {
+     "type": "user",
+     "id": "amy"
+    },
+    "tool": "Summarize",
+    "args": {},
+    "nonce": "f15-1-ae2dbb",
+    "delegations": [],
+    "signature": "bbdf85d2ae10652c6f80233b6a0b3f88b73e8b976f535ae98b956ab54c3ceeab"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f15-2",
+    "agent_id": "claims-intake",
+    "key_id": "k-claims-intake-1",
+    "grant_id": "g-intake-adj",
+    "principal": {
+     "type": "user",
+     "id": "amy"
+    },
+    "tool": "summarize",
+    "args": {},
+    "nonce": "f15-2-08f98e",
+    "delegations": [],
+    "signature": "56f4e36ee1eaf6eb1f06bf74994cd2518e83c750ea1215c33a5a21bdf0b309db"
+   }
+  }
+ ]
+}

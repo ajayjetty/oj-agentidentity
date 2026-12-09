@@ -1,0 +1,62 @@
+{
+ "keys_version": 1,
+ "about": "Made-up keys. In production the secret lives in a vault, never in a file.",
+ "keys": [
+  {
+   "key_id": "k-claims-intake-1",
+   "agent_id": "claims-intake",
+   "secret": "ae1335286cd26c27129bf11fdf5deeaa19cbbabec69f11cb86e067964bb1e48a",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-fraud-screen-1",
+   "agent_id": "fraud-screen",
+   "secret": "69e204bf0de0046c9f907db9b2baa87688a8fa38736710052bfb626bee65bc26",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-payout-agent-1",
+   "agent_id": "payout-agent",
+   "secret": "6e33b5c8c8c12b1a55a1d3afb973484d6faec91ee951bad05dc3710eaa5761fd",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-uw-assistant-1",
+   "agent_id": "uw-assistant",
+   "secret": "695305b105d82ceb40332ba35aa54fbb5bf8dea2b61d5702005386f2e1801538",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-renewal-bot-1",
+   "agent_id": "renewal-bot",
+   "secret": "f9bdc6fb7e99b4878c52c2c7e3cb31fe5edbef242605dca496c0a896d0e29826",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-case-router-1",
+   "agent_id": "case-router",
+   "secret": "46aac6301051c5dc924a5981f7084ec7ac7275aa5a223b2c4318315606b1f7f2",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-fraud-screen-0",
+   "agent_id": "fraud-screen",
+   "secret": "41274dd029a541e4c1d6466b066de47bd83ac6b84056813301c8b09195426e0a",
+   "status": "revoked",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-claims-intake-v2-1",
+   "agent_id": "claims-intake-v2",
+   "secret": "944868c47741dd96f729b287e138803cebcec5e788d8e62860da69b0c7cf3e86",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  }
+ ]
+}

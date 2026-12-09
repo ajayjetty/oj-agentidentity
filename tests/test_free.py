@@ -191,6 +191,19 @@ class TestGateAndLog(Base):
         self.assertFalse(ok)
         self.assertIn("line 1", msg)
 
+    def test_one_trace_per_principal(self):
+        """Held-out fault 2026-12-09: a refused call's principal was written on a later allowed call's trace."""
+        gate = Gate(self.world, os.path.join(self.tmp, "d.jsonl"), trace_dir=os.path.join(self.tmp, "t"), clock=lambda: AT)
+        a = Agent(self.world, "report-writer", "k-report-writer-1")
+        gate.call(a.envelope("g-report-nightly", {"type": "service", "id": "Nightly-Batch"}, "query_table",
+                             {"table": "account_balances"}), lambda t, x: 1, run_id="r")
+        gate.call(a.envelope("g-report-nightly", {"type": "service", "id": "nightly-batch"}, "query_table",
+                             {"table": "account_balances"}), lambda t, x: 1, run_id="r")
+        traces = {t["on_behalf_of"]["id"]: t for t in gate.traces.values()}
+        self.assertEqual(sorted(traces), ["Nightly-Batch", "nightly-batch"])
+        self.assertEqual(traces["nightly-batch"]["steps"][0]["name"], "tool: query_table")
+        self.assertEqual(len({t["id"] for t in gate.traces.values()}), 2)
+
     def test_log_continues_chain_after_restart(self):
         path = os.path.join(self.tmp, "d.jsonl")
         a = Agent(self.world, "hr-faq", "k-hr-faq-1")

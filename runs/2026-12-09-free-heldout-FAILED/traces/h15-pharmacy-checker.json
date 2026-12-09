@@ -1,0 +1,30 @@
+{
+ "id": "h15-pharmacy-checker",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "pharmacy-checker",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "pia",
+  "groups": [
+   "pharmacists",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h15-1"
+   },
+   "output": {
+    "decision_id": "dec-000022",
+    "codes": [
+     "replayed_call"
+    ]
+   }
+  }
+ ]
+}

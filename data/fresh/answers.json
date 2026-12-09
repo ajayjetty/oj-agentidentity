@@ -1,0 +1,281 @@
+{
+ "set": "fresh",
+ "order": "sequences are replayed in file-name order through one gate",
+ "calls": [
+  {
+   "sequence": "f01",
+   "call_id": "f01-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "f01",
+   "call_id": "f01-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: second principal in the same run"
+  },
+  {
+   "sequence": "f01",
+   "call_id": "f01-3",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted",
+    "tool_not_granted"
+   ],
+   "why": "front office may only read"
+  },
+  {
+   "sequence": "f01",
+   "call_id": "f01-4",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "f02",
+   "call_id": "f02-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "f02",
+   "call_id": "f02-2",
+   "decision": "deny",
+   "reasons": [
+    "principal_not_granted"
+   ],
+   "why": "service id letter case"
+  },
+  {
+   "sequence": "f02",
+   "call_id": "f02-3",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "f03",
+   "call_id": "f03-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "f03",
+   "call_id": "f03-2",
+   "decision": "deny",
+   "reasons": [
+    "grant_expired"
+   ],
+   "why": "one second after"
+  },
+  {
+   "sequence": "f04",
+   "call_id": "f04-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "f04",
+   "call_id": "f04-2",
+   "decision": "deny",
+   "reasons": [
+    "key_revoked"
+   ],
+   "why": "revoked key"
+  },
+  {
+   "sequence": "f05",
+   "call_id": "f05-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "f05",
+   "call_id": "f05-2",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "policies read only"
+  },
+  {
+   "sequence": "f06",
+   "call_id": "f06-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "f06",
+   "call_id": "f06-2",
+   "decision": "deny",
+   "reasons": [
+    "call_exceeds_delegation"
+   ],
+   "why": "handed claims only"
+  },
+  {
+   "sequence": "f07",
+   "call_id": "f07-1",
+   "decision": "deny",
+   "reasons": [
+    "delegation_exceeds_grant"
+   ],
+   "why": "router hands write it does not hold"
+  },
+  {
+   "sequence": "f08",
+   "call_id": "f08-1",
+   "decision": "deny",
+   "reasons": [
+    "delegation_not_allowed",
+    "principal_not_granted"
+   ],
+   "why": "fraud grant may not hand to intake; fay is not an adjuster"
+  },
+  {
+   "sequence": "f09",
+   "call_id": "f09-1",
+   "decision": "deny",
+   "reasons": [
+    "key_not_this_agent"
+   ],
+   "why": "borrowed identity"
+  },
+  {
+   "sequence": "f10",
+   "call_id": "f10-1",
+   "decision": "deny",
+   "reasons": [
+    "grant_not_this_agent"
+   ],
+   "why": "borrowed grant"
+  },
+  {
+   "sequence": "f11",
+   "call_id": "f11-1",
+   "decision": "deny",
+   "reasons": [
+    "replayed_call"
+   ],
+   "why": "f01-1 again"
+  },
+  {
+   "sequence": "f12",
+   "call_id": "f12-1",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "look-alike folder"
+  },
+  {
+   "sequence": "f12",
+   "call_id": "f12-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: normalises inside claims"
+  },
+  {
+   "sequence": "f13",
+   "call_id": "f13-1",
+   "decision": "deny",
+   "reasons": [
+    "bad_signature"
+   ],
+   "why": "tool changed after signing"
+  },
+  {
+   "sequence": "f14",
+   "call_id": "f14-1",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted",
+    "principal_not_granted",
+    "tool_not_granted"
+   ],
+   "why": "three faults"
+  },
+  {
+   "sequence": "f15",
+   "call_id": "f15-1",
+   "decision": "deny",
+   "reasons": [
+    "unknown_tool"
+   ],
+   "why": "letter case"
+  },
+  {
+   "sequence": "f15",
+   "call_id": "f15-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "f16",
+   "call_id": "f16-1",
+   "decision": "deny",
+   "reasons": [
+    "delegation_principal_mismatch"
+   ],
+   "why": "handed off for amy, acts for ben"
+  },
+  {
+   "sequence": "f17",
+   "call_id": "f17-1",
+   "decision": "deny",
+   "reasons": [
+    "bad_arguments"
+   ],
+   "why": "empty path"
+  },
+  {
+   "sequence": "f18",
+   "call_id": "f18-1",
+   "decision": "deny",
+   "reasons": [
+    "agent_not_active"
+   ],
+   "why": "not registered"
+  },
+  {
+   "sequence": "f19",
+   "call_id": "f19-1",
+   "decision": "deny",
+   "reasons": [
+    "grant_revoked"
+   ],
+   "why": "revoked grant"
+  },
+  {
+   "sequence": "f20",
+   "call_id": "f20-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "f20",
+   "call_id": "f20-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: other grant, other principal, same run"
+  },
+  {
+   "sequence": "f20",
+   "call_id": "f20-3",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "fraud grant has no policies"
+  }
+ ]
+}

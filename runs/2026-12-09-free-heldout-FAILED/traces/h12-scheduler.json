@@ -1,0 +1,26 @@
+{
+ "id": "h12-scheduler",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "scheduler",
+ "on_behalf_of": {
+  "type": "service",
+  "id": "nightly-sync"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h12-1"
+   },
+   "output": {
+    "decision_id": "dec-000019",
+    "codes": [
+     "key_revoked"
+    ]
+   }
+  }
+ ]
+}

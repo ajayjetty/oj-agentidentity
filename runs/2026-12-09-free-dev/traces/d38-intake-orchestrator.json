@@ -27,23 +27,6 @@
    ],
    "writes": [],
    "schema_check": "passed"
-  },
-  {
-   "n": 2,
-   "name": "tool: draft_payment",
-   "component": "agentidentity.gate",
-   "model": "none",
-   "input": {
-    "call_id": "d38-2"
-   },
-   "output": {
-    "decision_id": "dec-000057"
-   },
-   "reads": [],
-   "writes": [
-    "payments/drafts/d-8.json"
-   ],
-   "schema_check": "passed"
   }
  ]
 }

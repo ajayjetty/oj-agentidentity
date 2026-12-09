@@ -1,0 +1,26 @@
+{
+ "id": "f10",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f10-1",
+    "agent_id": "fraud-screen",
+    "key_id": "k-fraud-screen-1",
+    "grant_id": "g-payout",
+    "principal": {
+     "type": "user",
+     "id": "fay"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "claims/c-1/form.pdf"
+    },
+    "nonce": "f10-1-5230eb",
+    "delegations": [],
+    "signature": "3c4364d16b6499dc69ca6efee87871b103879e1e0fa44690192af090b6bbcd22"
+   }
+  }
+ ]
+}

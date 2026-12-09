@@ -1,0 +1,66 @@
+{
+ "id": "f20",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f20-1",
+    "agent_id": "case-router",
+    "key_id": "k-case-router-1",
+    "grant_id": "g-router",
+    "principal": {
+     "type": "user",
+     "id": "amy"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "policies/p-9.pdf"
+    },
+    "nonce": "f20-1-7a310c",
+    "delegations": [],
+    "signature": "0e7e5f551b8fea152e8e310eb33d8be187563ffc91c8c5c0373b5a3ddbe12a40"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f20-2",
+    "agent_id": "case-router",
+    "key_id": "k-case-router-1",
+    "grant_id": "g-router-fraud",
+    "principal": {
+     "type": "user",
+     "id": "fay"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "fraud/x.csv"
+    },
+    "nonce": "f20-2-83864c",
+    "delegations": [],
+    "signature": "f5dfcd49699fb11e64ff845f004ef5e0fed7cae2819bab959b859e03e802ffbc"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "f20-3",
+    "agent_id": "case-router",
+    "key_id": "k-case-router-1",
+    "grant_id": "g-router-fraud",
+    "principal": {
+     "type": "user",
+     "id": "fay"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "policies/p-9.pdf"
+    },
+    "nonce": "f20-3-09f40a",
+    "delegations": [],
+    "signature": "8d40bd4974e3611ce099820cc80eb70e52c760477fb882a0111e33da5321fc7a"
+   }
+  }
+ ]
+}

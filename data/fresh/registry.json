@@ -1,0 +1,300 @@
+{
+ "registry_version": 1,
+ "about": "Made-up fresh registry: an insurer.",
+ "domains": [
+  {
+   "name": "policies",
+   "owner": "Head of Underwriting",
+   "paths": [
+    "policies/"
+   ],
+   "tables": [
+    "policy_register"
+   ]
+  },
+  {
+   "name": "claims",
+   "owner": "Claims Director",
+   "paths": [
+    "claims/"
+   ],
+   "tables": [
+    "claim_lines"
+   ]
+  },
+  {
+   "name": "underwriting",
+   "owner": "Head of Underwriting",
+   "paths": [
+    "underwriting/"
+   ],
+   "tables": []
+  },
+  {
+   "name": "fraud",
+   "owner": "Fraud Lead",
+   "paths": [
+    "fraud/"
+   ],
+   "tables": []
+  },
+  {
+   "name": "customers",
+   "owner": "Customer Director",
+   "paths": [
+    "customers/"
+   ],
+   "tables": []
+  },
+  {
+   "name": "finance",
+   "owner": "Finance Director",
+   "paths": [
+    "finance/"
+   ],
+   "tables": [
+    "ledger"
+   ]
+  }
+ ],
+ "agents": [
+  {
+   "agent_id": "claims-intake",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "write_file",
+     "kind": "changes"
+    },
+    {
+     "name": "summarize",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "claims",
+     "access": "read_write"
+    },
+    {
+     "domain": "policies",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "adjusters"
+    },
+    {
+     "type": "group",
+     "id": "front-office"
+    }
+   ]
+  },
+  {
+   "agent_id": "fraud-screen",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "query_table",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "claims",
+     "access": "read"
+    },
+    {
+     "domain": "fraud",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "fraud-team"
+    }
+   ]
+  },
+  {
+   "agent_id": "payout-agent",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "issue_payout",
+     "kind": "changes"
+    },
+    {
+     "name": "read_file",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "claims",
+     "access": "read"
+    },
+    {
+     "domain": "finance",
+     "access": "read_write"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "claims-managers"
+    }
+   ]
+  },
+  {
+   "agent_id": "uw-assistant",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "write_file",
+     "kind": "changes"
+    }
+   ],
+   "data": [
+    {
+     "domain": "underwriting",
+     "access": "read_write"
+    },
+    {
+     "domain": "policies",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "underwriters"
+    }
+   ]
+  },
+  {
+   "agent_id": "renewal-bot",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "send_letter",
+     "kind": "changes"
+    },
+    {
+     "name": "query_table",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "policies",
+     "access": "read"
+    },
+    {
+     "domain": "customers",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "service",
+     "id": "renewals-job"
+    }
+   ]
+  },
+  {
+   "agent_id": "case-router",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "summarize",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "claims",
+     "access": "read"
+    },
+    {
+     "domain": "policies",
+     "access": "read"
+    },
+    {
+     "domain": "fraud",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "adjusters"
+    },
+    {
+     "type": "group",
+     "id": "fraud-team"
+    }
+   ]
+  }
+ ]
+}

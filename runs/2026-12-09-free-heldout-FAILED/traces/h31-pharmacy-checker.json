@@ -1,0 +1,32 @@
+{
+ "id": "h31-pharmacy-checker",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "pharmacy-checker",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "nia",
+  "groups": [
+   "nurses",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h31-1"
+   },
+   "output": {
+    "decision_id": "dec-000043"
+   },
+   "reads": [
+    "patients/p-9/meds.txt"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}
