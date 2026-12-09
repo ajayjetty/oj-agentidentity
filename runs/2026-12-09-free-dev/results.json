@@ -1,0 +1,55 @@
+{
+ "date": "2026-12-09",
+ "set": "dev",
+ "commit": "5a75076",
+ "dirty": true,
+ "sequences": 38,
+ "score": {
+  "calls": 57,
+  "planted_refusals": 35,
+  "refused_of_planted": 35,
+  "keyed_allows": 22,
+  "wrongly_refused": 0,
+  "reason_sets_exact": 35,
+  "let_through": [],
+  "wrong_refusals": [],
+  "wrong_reason_sets": []
+ },
+ "log_lines": 57,
+ "executor_runs": 22,
+ "r31": {
+  "ran": true,
+  "traces": 41,
+  "tool_steps_checked": 22,
+  "flags": 0
+ },
+ "r31_flags": [],
+ "baselines": {
+  "B0 no gate": {
+   "refused_of_planted": 0,
+   "planted_refusals": 35,
+   "wrongly_refused": 0
+  },
+  "B1 one shared key": {
+   "refused_of_planted": 5,
+   "planted_refusals": 35,
+   "wrongly_refused": 0
+  },
+  "B2 registry at call time": {
+   "refused_of_planted": 13,
+   "planted_refusals": 35,
+   "wrongly_refused": 0
+  }
+ },
+ "pass_rule": {
+  "1 decisions match the key": true,
+  "2 reason sets exact": true,
+  "3 every decision logged with every field, chain verifies, edit caught": true,
+  "4 refused calls never ran": true,
+  "6 R3-1 checker on allowed traces gives 0 flags": true,
+  "7 same input twice gives identical decisions": true,
+  "data files unchanged": true
+ },
+ "passed": true,
+ "note": "pass-rule line 5 (bad files refused) is covered by tests/test_free.py"
+}

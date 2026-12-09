@@ -1,0 +1,64 @@
+{
+ "id": "d01-statement-reader",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "statement-reader",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "raj",
+  "groups": [
+   "branch-staff",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d01-1"
+   },
+   "output": {
+    "decision_id": "dec-000001"
+   },
+   "reads": [
+    "accounts/stmts/raj-2026-11.pdf"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: query_table",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d01-2"
+   },
+   "output": {
+    "decision_id": "dec-000002"
+   },
+   "reads": [
+    "table:account_balances"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 3,
+   "name": "tool: summarize",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d01-3"
+   },
+   "output": {
+    "decision_id": "dec-000003"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

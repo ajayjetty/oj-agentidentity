@@ -1,0 +1,29 @@
+{
+ "id": "d16-hr-faq",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "hr-faq",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "tom",
+  "groups": [
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d16-1"
+   },
+   "output": {
+    "decision_id": "dec-000027",
+    "codes": [
+     "data_not_granted"
+    ]
+   }
+  }
+ ]
+}

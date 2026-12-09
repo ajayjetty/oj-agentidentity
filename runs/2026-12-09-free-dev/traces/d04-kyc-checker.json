@@ -1,0 +1,83 @@
+{
+ "id": "d04-kyc-checker",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "kyc-checker",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "lee",
+  "groups": [
+   "compliance-team",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d04-1"
+   },
+   "output": {
+    "decision_id": "dec-000009"
+   },
+   "reads": [
+    "customers/kyc/c-1/../c-1/id.pdf"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: write_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d04-2"
+   },
+   "output": {
+    "decision_id": "dec-000010"
+   },
+   "reads": [],
+   "writes": [
+    "customers/kyc/c-1/check.json"
+   ],
+   "schema_check": "passed"
+  },
+  {
+   "n": 3,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d04-3"
+   },
+   "output": {
+    "decision_id": "dec-000011"
+   },
+   "reads": [
+    "compliance/rules/aml.pdf"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 4,
+   "name": "tool: query_table",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d04-4"
+   },
+   "output": {
+    "decision_id": "dec-000012"
+   },
+   "reads": [
+    "table:customer_profiles"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

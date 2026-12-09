@@ -1,0 +1,45 @@
+{
+ "id": "d06-report-writer",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "report-writer",
+ "on_behalf_of": {
+  "type": "service",
+  "id": "nightly-batch"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: query_table",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d06-1"
+   },
+   "output": {
+    "decision_id": "dec-000014"
+   },
+   "reads": [
+    "table:account_balances"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: write_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d06-2"
+   },
+   "output": {
+    "decision_id": "dec-000015"
+   },
+   "reads": [],
+   "writes": [
+    "compliance/reports/daily.csv"
+   ],
+   "schema_check": "passed"
+  }
+ ]
+}
