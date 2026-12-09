@@ -1,0 +1,74 @@
+{
+ "id": "d36",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d36-1",
+    "agent_id": "payment-approver",
+    "key_id": "k-payment-approver-1",
+    "grant_id": "g-approve",
+    "principal": {
+     "type": "user",
+     "id": "dana"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "payments/drafts/d-3.json"
+    },
+    "nonce": "d36-1-dcb465",
+    "delegations": [
+     {
+      "from_agent": "intake-orchestrator",
+      "from_key": "k-intake-orchestrator-1",
+      "from_grant": "g-intake",
+      "to_agent": "payment-drafter",
+      "principal": {
+       "type": "user",
+       "id": "dana"
+      },
+      "scope": {
+       "tools": [
+        "read_file",
+        "draft_payment"
+       ],
+       "data": [
+        {
+         "domain": "payments",
+         "access": "read"
+        }
+       ]
+      },
+      "nonce": "d36-a",
+      "signature": "dfdca539dd8b06ff300d63717388689bb70ddfba4386a54d305fc077b5012ecd"
+     },
+     {
+      "from_agent": "payment-drafter",
+      "from_key": "k-payment-drafter-1",
+      "from_grant": "g-pay-ops",
+      "to_agent": "payment-approver",
+      "principal": {
+       "type": "user",
+       "id": "dana"
+      },
+      "scope": {
+       "tools": [
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "payments",
+         "access": "read"
+        }
+       ]
+      },
+      "nonce": "d36-b",
+      "signature": "9c64f8ef75648eea465a498a30efc98105760e07d69e7834b5cdb07d79e0418e"
+     }
+    ],
+    "signature": "b85c59c56dadcea6a8799c69eba5d31026e90f8752f9e9c9e8455836b944cd77"
+   }
+  }
+ ]
+}

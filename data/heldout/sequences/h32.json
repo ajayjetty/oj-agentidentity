@@ -1,0 +1,50 @@
+{
+ "id": "h32",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h32-1",
+    "agent_id": "pharmacy-checker",
+    "key_id": "k-pharmacy-checker-1",
+    "grant_id": "g-pharm-nurses",
+    "principal": {
+     "type": "user",
+     "id": "nia"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "pharmacy/x.pdf"
+    },
+    "nonce": "h32-1-d0ca17",
+    "delegations": [
+     {
+      "from_agent": "care-coordinator",
+      "from_key": "k-care-coordinator-1",
+      "from_grant": "g-triage",
+      "to_agent": "pharmacy-checker",
+      "principal": {
+       "type": "user",
+       "id": "nia"
+      },
+      "scope": {
+       "tools": [
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "pharmacy",
+         "access": "read"
+        }
+       ]
+      },
+      "nonce": "h32-a",
+      "signature": "9f410bb9f3c0cf6046cf419fa666d81848e0c1bc8ecf855a353225b67ce9ed1e"
+     }
+    ],
+    "signature": "066d0c636bc603a64397d17a119cc37b9f3b6c076380f414f7ed779a5493782d"
+   }
+  }
+ ]
+}

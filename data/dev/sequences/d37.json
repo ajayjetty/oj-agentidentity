@@ -1,0 +1,26 @@
+{
+ "id": "d37",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d37-1",
+    "agent_id": "payment-drafter",
+    "key_id": "k-payment-drafter-1",
+    "grant_id": "g-pay-ops-nov",
+    "principal": {
+     "type": "user",
+     "id": "tom"
+    },
+    "tool": "send_email",
+    "args": {
+     "to": "x"
+    },
+    "nonce": "d37-1-4bda5a",
+    "delegations": [],
+    "signature": "5bfb31f5ee9e6eacc5af145e712bdf5d7a8c3d3152255ca5670f88c68d291e95"
+   }
+  }
+ ]
+}

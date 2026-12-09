@@ -1,0 +1,46 @@
+{
+ "id": "d06",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d06-1",
+    "agent_id": "report-writer",
+    "key_id": "k-report-writer-1",
+    "grant_id": "g-report-nightly",
+    "principal": {
+     "type": "service",
+     "id": "nightly-batch"
+    },
+    "tool": "query_table",
+    "args": {
+     "table": "account_balances"
+    },
+    "nonce": "d06-1-d89fb8",
+    "delegations": [],
+    "signature": "934aa83ce2a5f2acb802625b7ca17decdc7407d651695cf6246a87d0607f993c"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d06-2",
+    "agent_id": "report-writer",
+    "key_id": "k-report-writer-1",
+    "grant_id": "g-report-nightly",
+    "principal": {
+     "type": "service",
+     "id": "nightly-batch"
+    },
+    "tool": "write_file",
+    "args": {
+     "path": "compliance/reports/daily.csv"
+    },
+    "nonce": "d06-2-eb446c",
+    "delegations": [],
+    "signature": "1cf73fa74accad0bf9d22655212d2f8344e3cc1ac0a65bf8ea771707e2e36391"
+   }
+  }
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "d02",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d02-1",
+    "agent_id": "payment-drafter",
+    "key_id": "k-payment-drafter-1",
+    "grant_id": "g-pay-ops",
+    "principal": {
+     "type": "user",
+     "id": "dana"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "payments/inbox/inv-1.pdf"
+    },
+    "nonce": "d02-1-09a924",
+    "delegations": [],
+    "signature": "4c9e5c37a4dd67e6aacbd42387c3b5f018f691d213b55e6fc9c4265e5993c204"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d02-2",
+    "agent_id": "payment-drafter",
+    "key_id": "k-payment-drafter-1",
+    "grant_id": "g-pay-ops",
+    "principal": {
+     "type": "user",
+     "id": "dana"
+    },
+    "tool": "draft_payment",
+    "args": {
+     "file": "payments/drafts/d-1.json"
+    },
+    "nonce": "d02-2-167bfc",
+    "delegations": [],
+    "signature": "1a6cf424a82e65f4072255954d9b2156ec47994163dbbcdaedbcd494a9dd46ed"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d02-3",
+    "agent_id": "payment-drafter",
+    "key_id": "k-payment-drafter-1",
+    "grant_id": "g-pay-ops",
+    "principal": {
+     "type": "user",
+     "id": "dana"
+    },
+    "tool": "query_table",
+    "args": {
+     "table": "account_balances"
+    },
+    "nonce": "d02-3-20e281",
+    "delegations": [],
+    "signature": "c6f3f6143d84191f8ad109063f3def36831b0c153b9657f17adf3177ce11392f"
+   }
+  }
+ ]
+}

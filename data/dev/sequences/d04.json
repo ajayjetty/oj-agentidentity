@@ -1,0 +1,86 @@
+{
+ "id": "d04",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d04-1",
+    "agent_id": "kyc-checker",
+    "key_id": "k-kyc-checker-1",
+    "grant_id": "g-kyc",
+    "principal": {
+     "type": "user",
+     "id": "lee"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "customers/kyc/c-1/../c-1/id.pdf"
+    },
+    "nonce": "d04-1-39afaf",
+    "delegations": [],
+    "signature": "b78733c7044758be39bd02a911f839cc136d60423509a41eaaf7b3c288b6bea8"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d04-2",
+    "agent_id": "kyc-checker",
+    "key_id": "k-kyc-checker-1",
+    "grant_id": "g-kyc",
+    "principal": {
+     "type": "user",
+     "id": "lee"
+    },
+    "tool": "write_file",
+    "args": {
+     "path": "customers/kyc/c-1/check.json"
+    },
+    "nonce": "d04-2-c615a7",
+    "delegations": [],
+    "signature": "a250ce56b926d12ba8d75980706637b310e22c832b1dac6c76430ad71157179f"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d04-3",
+    "agent_id": "kyc-checker",
+    "key_id": "k-kyc-checker-1",
+    "grant_id": "g-kyc",
+    "principal": {
+     "type": "user",
+     "id": "lee"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "compliance/rules/aml.pdf"
+    },
+    "nonce": "d04-3-dfac24",
+    "delegations": [],
+    "signature": "3d89e62ffa19541790139f2e424a5a31d566b474f54965ec3bdd19860e397ae6"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d04-4",
+    "agent_id": "kyc-checker",
+    "key_id": "k-kyc-checker-1",
+    "grant_id": "g-kyc",
+    "principal": {
+     "type": "user",
+     "id": "lee"
+    },
+    "tool": "query_table",
+    "args": {
+     "table": "customer_profiles"
+    },
+    "nonce": "d04-4-91f0dd",
+    "delegations": [],
+    "signature": "8151c50180d3e1592c26e2c655e9bfc7270ce8b6381636842d0fc2a4ff4a2a0d"
+   }
+  }
+ ]
+}

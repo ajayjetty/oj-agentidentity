@@ -1,0 +1,63 @@
+{
+ "tools_version": 1,
+ "tools": [
+  {
+   "name": "read_file",
+   "resources": [
+    {
+     "arg": "path",
+     "kind": "path",
+     "access": "read"
+    }
+   ]
+  },
+  {
+   "name": "write_file",
+   "resources": [
+    {
+     "arg": "path",
+     "kind": "path",
+     "access": "write"
+    }
+   ]
+  },
+  {
+   "name": "query_table",
+   "resources": [
+    {
+     "arg": "table",
+     "kind": "table",
+     "access": "read"
+    }
+   ]
+  },
+  {
+   "name": "update_table",
+   "resources": [
+    {
+     "arg": "table",
+     "kind": "table",
+     "access": "write"
+    }
+   ]
+  },
+  {
+   "name": "submit_claim",
+   "resources": [
+    {
+     "arg": "claim_file",
+     "kind": "path",
+     "access": "read"
+    }
+   ]
+  },
+  {
+   "name": "send_message",
+   "resources": []
+  },
+  {
+   "name": "summarize",
+   "resources": []
+  }
+ ]
+}

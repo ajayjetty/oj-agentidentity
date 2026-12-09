@@ -1,0 +1,26 @@
+{
+ "id": "d14",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d14-1",
+    "agent_id": "statement-reader",
+    "key_id": "k-statement-reader-1",
+    "grant_id": "g-stmt-branch",
+    "principal": {
+     "type": "service",
+     "id": "nightly-batch"
+    },
+    "tool": "query_table",
+    "args": {
+     "table": "account_balances"
+    },
+    "nonce": "d14-1-129d2a",
+    "delegations": [],
+    "signature": "b846fd4db1d0251967e7f20cea5db8c2fed3d8cc7396da443c9afe9c2256c7b9"
+   }
+  }
+ ]
+}

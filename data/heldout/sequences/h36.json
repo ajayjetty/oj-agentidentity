@@ -1,0 +1,50 @@
+{
+ "id": "h36",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h36-1",
+    "agent_id": "claims-coder",
+    "key_id": "k-claims-coder-1",
+    "grant_id": "g-coder",
+    "principal": {
+     "type": "user",
+     "id": "omar"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "billing/c-5.pdf"
+    },
+    "nonce": "h36-1-1c5059",
+    "delegations": [
+     {
+      "from_agent": "care-coordinator",
+      "from_key": "k-care-coordinator-1",
+      "from_grant": "g-coord-billing",
+      "to_agent": "claims-coder",
+      "principal": {
+       "type": "user",
+       "id": "omar"
+      },
+      "scope": {
+       "tools": [
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "billing",
+         "access": "read"
+        }
+       ]
+      },
+      "nonce": "h36-a",
+      "signature": "f2bda459d4c96f9de0685ba882ad467386fc46e9fc05565b51a76b16b1cb51cf"
+     }
+    ],
+    "signature": "507df232e4a56ae78af0035a3078c610dffb744d3d7d2d6059f256381e2779a5"
+   }
+  }
+ ]
+}

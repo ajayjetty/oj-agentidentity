@@ -1,0 +1,46 @@
+{
+ "id": "d28",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d28-1",
+    "agent_id": "shadow-bot",
+    "key_id": "k-shadow-bot-1",
+    "grant_id": "g-stmt-branch",
+    "principal": {
+     "type": "user",
+     "id": "raj"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "accounts/a.pdf"
+    },
+    "nonce": "d28-1-abf548",
+    "delegations": [],
+    "signature": "551ba780183fdab01a5ee5ea538a5c0eda0062ed83c4c539ed036fc2b8e43e8e"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d28-2",
+    "agent_id": "old-batch",
+    "key_id": "k-old-batch-1",
+    "grant_id": "g-old",
+    "principal": {
+     "type": "service",
+     "id": "nightly-batch"
+    },
+    "tool": "query_table",
+    "args": {
+     "table": "account_balances"
+    },
+    "nonce": "d28-2-c4a115",
+    "delegations": [],
+    "signature": "db66bf2215eba4c2ca985898b191cc8af67a967b1280b724e372e1e93b5a4499"
+   }
+  }
+ ]
+}

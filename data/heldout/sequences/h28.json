@@ -1,0 +1,46 @@
+{
+ "id": "h28",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h28-1",
+    "agent_id": "claims-coder",
+    "key_id": "k-claims-coder-1",
+    "grant_id": "g-coder",
+    "principal": {
+     "type": "user",
+     "id": "omar"
+    },
+    "tool": "query_table",
+    "args": {
+     "table": "claims_ledgers"
+    },
+    "nonce": "h28-1-555757",
+    "delegations": [],
+    "signature": "9224a2a7c1a229dfefe8ca563c3ded9613e18ceb3136d2033cd270c69c9c5791"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h28-2",
+    "agent_id": "claims-coder",
+    "key_id": "k-claims-coder-1",
+    "grant_id": "g-coder",
+    "principal": {
+     "type": "user",
+     "id": "omar"
+    },
+    "tool": "query_table",
+    "args": {
+     "table": "claims_ledger"
+    },
+    "nonce": "h28-2-1a34ea",
+    "delegations": [],
+    "signature": "658b10ab689b30338fe4d0b4ab8d24e22d1099e1507be006c2eda95c529b41fb"
+   }
+  }
+ ]
+}

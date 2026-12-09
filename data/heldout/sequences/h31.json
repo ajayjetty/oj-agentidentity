@@ -1,0 +1,100 @@
+{
+ "id": "h31",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h31-1",
+    "agent_id": "pharmacy-checker",
+    "key_id": "k-pharmacy-checker-1",
+    "grant_id": "g-pharm-nurses",
+    "principal": {
+     "type": "user",
+     "id": "nia"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "patients/p-9/meds.txt"
+    },
+    "nonce": "h31-1-2fb715",
+    "delegations": [
+     {
+      "from_agent": "care-coordinator",
+      "from_key": "k-care-coordinator-1",
+      "from_grant": "g-coord",
+      "to_agent": "triage-notes",
+      "principal": {
+       "type": "user",
+       "id": "nia"
+      },
+      "scope": {
+       "tools": [
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "patients",
+         "access": "read"
+        },
+        {
+         "domain": "pharmacy",
+         "access": "read"
+        }
+       ]
+      },
+      "nonce": "h30-a",
+      "signature": "15e4318291cee542a81c9d4157d60478a813bb9d5e7f24ca74069c119e3ceef5"
+     },
+     {
+      "from_agent": "triage-notes",
+      "from_key": "k-triage-notes-1",
+      "from_grant": "g-triage",
+      "to_agent": "discharge-writer",
+      "principal": {
+       "type": "user",
+       "id": "nia"
+      },
+      "scope": {
+       "tools": [
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "patients",
+         "access": "read"
+        }
+       ]
+      },
+      "nonce": "h30-b",
+      "signature": "2ab7e2cc2e9208ce93219bed0ee7f5992890bcb97ad553c8331a2a836562dcc5"
+     },
+     {
+      "from_agent": "discharge-writer",
+      "from_key": "k-discharge-writer-1",
+      "from_grant": "g-discharge",
+      "to_agent": "pharmacy-checker",
+      "principal": {
+       "type": "user",
+       "id": "nia"
+      },
+      "scope": {
+       "tools": [
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "patients",
+         "access": "read"
+        }
+       ]
+      },
+      "nonce": "h31-c",
+      "signature": "cd7949a9ece1f7429d347c9ea9d765376637716f1755c579d9081fe00a9b0b9b"
+     }
+    ],
+    "signature": "9a543cc56d6549b46139f6fe8d0596183bc3cda6e97af3c3608f82b25c038c23"
+   }
+  }
+ ]
+}

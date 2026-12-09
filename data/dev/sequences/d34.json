@@ -1,0 +1,51 @@
+{
+ "id": "d34",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d34-1",
+    "agent_id": "payment-drafter",
+    "key_id": "k-payment-drafter-1",
+    "grant_id": "g-pay-ops",
+    "principal": {
+     "type": "user",
+     "id": "dana"
+    },
+    "tool": "draft_payment",
+    "args": {
+     "file": "payments/drafts/d-7.json"
+    },
+    "nonce": "d34-1-f0e329",
+    "delegations": [
+     {
+      "from_agent": "intake-orchestrator",
+      "from_key": "k-intake-orchestrator-1",
+      "from_grant": "g-intake",
+      "to_agent": "payment-drafter",
+      "principal": {
+       "type": "user",
+       "id": "dana"
+      },
+      "scope": {
+       "tools": [
+        "draft_payment",
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "payments",
+         "access": "read_write"
+        }
+       ]
+      },
+      "nonce": "d34-a",
+      "signature": "7d6999552db01a0cef3c72e60b3c2857dc0015b2d964e12f6d187240fd8c9b1a"
+     }
+    ],
+    "signature": "d0b8151374724f5c0e460611db97c1751e544cec8327a86f9b63ab84e5684b99"
+   }
+  }
+ ]
+}

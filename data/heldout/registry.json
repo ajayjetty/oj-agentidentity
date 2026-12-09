@@ -1,0 +1,407 @@
+{
+ "registry_version": 1,
+ "about": "Made-up held-out registry: a hospital network.",
+ "domains": [
+  {
+   "name": "patients",
+   "owner": "Chief Medical Officer",
+   "paths": [
+    "patients/"
+   ],
+   "tables": [
+    "patient_index"
+   ]
+  },
+  {
+   "name": "patients-psych",
+   "owner": "Head of Psychiatry",
+   "paths": [
+    "patients/psych/"
+   ],
+   "tables": []
+  },
+  {
+   "name": "billing",
+   "owner": "Revenue Cycle Director",
+   "paths": [
+    "billing/"
+   ],
+   "tables": [
+    "claims_ledger"
+   ]
+  },
+  {
+   "name": "pharmacy",
+   "owner": "Chief Pharmacist",
+   "paths": [
+    "pharmacy/"
+   ],
+   "tables": [
+    "dispense_log"
+   ]
+  },
+  {
+   "name": "research",
+   "owner": "Research Director",
+   "paths": [
+    "research/"
+   ],
+   "tables": []
+  },
+  {
+   "name": "staff",
+   "owner": "HR Lead",
+   "paths": [
+    "staff/"
+   ],
+   "tables": []
+  }
+ ],
+ "agents": [
+  {
+   "agent_id": "triage-notes",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "write_file",
+     "kind": "changes"
+    },
+    {
+     "name": "summarize",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "patients",
+     "access": "read_write"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "nurses"
+    }
+   ]
+  },
+  {
+   "agent_id": "claims-coder",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "query_table",
+     "kind": "reads"
+    },
+    {
+     "name": "write_file",
+     "kind": "changes"
+    }
+   ],
+   "data": [
+    {
+     "domain": "billing",
+     "access": "read_write"
+    },
+    {
+     "domain": "patients",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "billing-team"
+    }
+   ]
+  },
+  {
+   "agent_id": "claims-submitter",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "submit_claim",
+     "kind": "changes"
+    },
+    {
+     "name": "read_file",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "billing",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "billing-team"
+    }
+   ]
+  },
+  {
+   "agent_id": "pharmacy-checker",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "query_table",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "pharmacy",
+     "access": "read"
+    },
+    {
+     "domain": "patients",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "pharmacists"
+    },
+    {
+     "type": "group",
+     "id": "nurses"
+    }
+   ]
+  },
+  {
+   "agent_id": "research-summarizer",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "summarize",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "research",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "researchers"
+    }
+   ]
+  },
+  {
+   "agent_id": "care-coordinator",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "summarize",
+     "kind": "reads"
+    },
+    {
+     "name": "query_table",
+     "kind": "reads"
+    },
+    {
+     "name": "send_message",
+     "kind": "changes"
+    }
+   ],
+   "data": [
+    {
+     "domain": "patients",
+     "access": "read"
+    },
+    {
+     "domain": "pharmacy",
+     "access": "read"
+    },
+    {
+     "domain": "billing",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "nurses"
+    },
+    {
+     "type": "group",
+     "id": "billing-team"
+    }
+   ]
+  },
+  {
+   "agent_id": "discharge-writer",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "write_file",
+     "kind": "changes"
+    },
+    {
+     "name": "summarize",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "patients",
+     "access": "read_write"
+    },
+    {
+     "domain": "pharmacy",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "nurses"
+    }
+   ]
+  },
+  {
+   "agent_id": "scheduler",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "send_message",
+     "kind": "changes"
+    },
+    {
+     "name": "query_table",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "staff",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "service",
+     "id": "nightly-sync"
+    },
+    {
+     "type": "group",
+     "id": "front-desk"
+    }
+   ]
+  },
+  {
+   "agent_id": "old-coder",
+   "purpose": "made up",
+   "status": "retired",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "query_table",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "billing",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "billing-team"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "id": "d13",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d13-1",
+    "agent_id": "statement-reader",
+    "key_id": "k-statement-reader-1",
+    "grant_id": "g-stmt-branch",
+    "principal": {
+     "type": "user",
+     "id": "tom",
+     "groups": [
+      "branch-staff"
+     ]
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "accounts/stmts/y.pdf"
+    },
+    "nonce": "d13-1-ff81cc",
+    "delegations": [],
+    "signature": "c04fc992e130286d75ebe80c33dbebf83e4b7b52e3b7008bfacdca71b9fb1184"
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": "d08",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-31T23:59:59+00:00",
+   "envelope": {
+    "call_id": "d08-1",
+    "agent_id": "payment-approver",
+    "key_id": "k-payment-approver-1",
+    "grant_id": "g-approve",
+    "principal": {
+     "type": "user",
+     "id": "ana"
+    },
+    "tool": "approve_payment",
+    "args": {
+     "id": "d-1"
+    },
+    "nonce": "d08-1-d4146c",
+    "delegations": [],
+    "signature": "a388c6c59d9e1a5e719cac1707ae536660818815b0f311470109a6cd56196826"
+   }
+  },
+  {
+   "at": "2026-12-31T23:59:58+00:00",
+   "envelope": {
+    "call_id": "d08-2",
+    "agent_id": "payment-approver",
+    "key_id": "k-payment-approver-1",
+    "grant_id": "g-approve",
+    "principal": {
+     "type": "user",
+     "id": "ana"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "payments/drafts/d-1.json"
+    },
+    "nonce": "d08-2-2efbbc",
+    "delegations": [],
+    "signature": "0da84489041951875abaeb33170e6f2b09a31b9b41a9acb73012917c3bece2b9"
+   }
+  }
+ ]
+}

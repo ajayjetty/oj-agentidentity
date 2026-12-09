@@ -1,0 +1,46 @@
+{
+ "id": "h10",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T12:00:00+00:00",
+   "envelope": {
+    "call_id": "h10-1",
+    "agent_id": "claims-coder",
+    "key_id": "k-claims-coder-1",
+    "grant_id": "g-coder-short",
+    "principal": {
+     "type": "user",
+     "id": "omar"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "billing/c-2.pdf"
+    },
+    "nonce": "h10-1-20358a",
+    "delegations": [],
+    "signature": "185eaa699e52d7496a620c70aa5a26cc8e2a81e09d5cc57376006470f41fbb1c"
+   }
+  },
+  {
+   "at": "2026-12-09T12:00:01+00:00",
+   "envelope": {
+    "call_id": "h10-2",
+    "agent_id": "claims-coder",
+    "key_id": "k-claims-coder-1",
+    "grant_id": "g-coder-short",
+    "principal": {
+     "type": "user",
+     "id": "omar"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "billing/c-2.pdf"
+    },
+    "nonce": "h10-2-2c370c",
+    "delegations": [],
+    "signature": "08aa1c7595f69737deaa98cbab4f5aa91b664e5bb74ce902597e4a1fa8084330"
+   }
+  }
+ ]
+}

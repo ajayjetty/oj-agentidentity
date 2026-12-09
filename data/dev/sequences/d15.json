@@ -1,0 +1,26 @@
+{
+ "id": "d15",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d15-1",
+    "agent_id": "hr-faq",
+    "key_id": "k-hr-faq-1",
+    "grant_id": "g-hr",
+    "principal": {
+     "type": "user",
+     "id": "tom"
+    },
+    "tool": "send_email",
+    "args": {
+     "to": "all staff"
+    },
+    "nonce": "d15-1-dfbfd9",
+    "delegations": [],
+    "signature": "c56040973f5e4d1358ca808331ac12f6e0562d6a56a317ccdf2f895e67ff202e"
+   }
+  }
+ ]
+}

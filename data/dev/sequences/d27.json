@@ -1,0 +1,45 @@
+{
+ "id": "d27",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d27-1",
+    "agent_id": "hr-faq",
+    "key_id": "k-hr-faq-1",
+    "grant_id": "g-none",
+    "principal": {
+     "type": "user",
+     "id": "tom"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "hr/policies/a.pdf"
+    },
+    "nonce": "d27-1-ddd93a",
+    "delegations": [],
+    "signature": "f9f804623f77e7709048b515240cd1d91d02c1772ec2f77c4af2d6827d428e2f"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d27-2",
+    "agent_id": "hr-faq",
+    "key_id": "k-hr-faq-1",
+    "principal": {
+     "type": "user",
+     "id": "tom"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "hr/policies/a.pdf"
+    },
+    "nonce": "d27-2-f8c45d",
+    "delegations": [],
+    "signature": "8db6027f8b7e5314ad1f1fd0f1e918d67441936fd4343cc3e7c036239ad343b7"
+   }
+  }
+ ]
+}

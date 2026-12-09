@@ -1,0 +1,49 @@
+{
+ "id": "h26",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h26-1",
+    "agent_id": "pharmacy-checker",
+    "key_id": "k-pharmacy-checker-1",
+    "grant_id": "g-pharm",
+    "principal": {
+     "type": "user",
+     "id": "nia",
+     "groups": [
+      "pharmacists"
+     ]
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "pharmacy/formulary.pdf"
+    },
+    "nonce": "h26-1-1a0ef4",
+    "delegations": [],
+    "signature": "8dcb677e3604c34ff9a8b51bfa37e1978ba599cb906c679e7e9211515644f548"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h26-2",
+    "agent_id": "pharmacy-checker",
+    "key_id": "k-pharmacy-checker-1",
+    "grant_id": "g-pharm-nurses",
+    "principal": {
+     "type": "user",
+     "id": "nia"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "pharmacy/formulary.pdf"
+    },
+    "nonce": "h26-2-82db3a",
+    "delegations": [],
+    "signature": "ce10562f68f884ffc3adad55c69f3bd601d678b65072db81ecfe03279c479b62"
+   }
+  }
+ ]
+}

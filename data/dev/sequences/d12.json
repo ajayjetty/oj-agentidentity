@@ -1,0 +1,26 @@
+{
+ "id": "d12",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d12-1",
+    "agent_id": "statement-reader",
+    "key_id": "k-statement-reader-1",
+    "grant_id": "g-stmt-branch",
+    "principal": {
+     "type": "user",
+     "id": "dana"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "accounts/stmts/x.pdf"
+    },
+    "nonce": "d12-1-0c30ba",
+    "delegations": [],
+    "signature": "d6fa2b000c15f727fe8f8a8b9a2d5929540ad9f4e1af7c4766351205ef4fe90d"
+   }
+  }
+ ]
+}

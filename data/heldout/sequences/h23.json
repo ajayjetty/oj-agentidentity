@@ -1,0 +1,26 @@
+{
+ "id": "h23",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h23-1",
+    "agent_id": "claims-coder",
+    "key_id": "k-claims-coder-1",
+    "grant_id": "g-coder",
+    "principal": {
+     "type": "user",
+     "id": "kai"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "billing/c-1.pdf"
+    },
+    "nonce": "h23-1-3bc891",
+    "delegations": [],
+    "signature": "04f74440bb6658182a9ab1a1d91728711a18498d9a550eca16b78226a4085a33"
+   }
+  }
+ ]
+}

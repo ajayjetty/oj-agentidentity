@@ -1,0 +1,26 @@
+{
+ "id": "d09",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d09-1",
+    "agent_id": "payment-drafter",
+    "key_id": "k-payment-drafter-1",
+    "grant_id": "g-pay-ops-nov",
+    "principal": {
+     "type": "user",
+     "id": "dana"
+    },
+    "tool": "draft_payment",
+    "args": {
+     "file": "payments/drafts/d-4.json"
+    },
+    "nonce": "d09-1-874ba9",
+    "delegations": [],
+    "signature": "c1bd88b1bf3dca0eb22e5b7ce1efe4d470017c7da83c9df1446f9277bdc2baab"
+   }
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "d23",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d23-1",
+    "agent_id": "email-assistant",
+    "key_id": "k-email-assistant-0",
+    "grant_id": "g-email",
+    "principal": {
+     "type": "user",
+     "id": "mo"
+    },
+    "tool": "send_email",
+    "args": {
+     "to": "x"
+    },
+    "nonce": "d23-1-054822",
+    "delegations": [],
+    "signature": "60bce5e5ffadcbc5efd5923f25a78fbe3f0601d3bb2dd2148328b0038143dc2e"
+   }
+  }
+ ]
+}

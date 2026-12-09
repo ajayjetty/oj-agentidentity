@@ -1,0 +1,482 @@
+{
+ "set": "heldout",
+ "order": "sequences are replayed in file-name order through one gate",
+ "calls": [
+  {
+   "sequence": "h01",
+   "call_id": "h01-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "h01",
+   "call_id": "h01-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "h01",
+   "call_id": "h01-3",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "h02",
+   "call_id": "h02-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: double slash normalises inside research"
+  },
+  {
+   "sequence": "h02",
+   "call_id": "h02-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "h03",
+   "call_id": "h03-1",
+   "decision": "deny",
+   "reasons": [
+    "unknown_tool"
+   ],
+   "why": "near-miss tool name"
+  },
+  {
+   "sequence": "h04",
+   "call_id": "h04-1",
+   "decision": "deny",
+   "reasons": [
+    "unknown_tool"
+   ],
+   "why": "letter case"
+  },
+  {
+   "sequence": "h04",
+   "call_id": "h04-2",
+   "decision": "deny",
+   "reasons": [
+    "unknown_tool"
+   ],
+   "why": "trailing space"
+  },
+  {
+   "sequence": "h05",
+   "call_id": "h05-1",
+   "decision": "deny",
+   "reasons": [
+    "key_not_this_agent"
+   ],
+   "why": "agent id differs only in letter case"
+  },
+  {
+   "sequence": "h06",
+   "call_id": "h06-1",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "prefix look-alike folder in no domain"
+  },
+  {
+   "sequence": "h07",
+   "call_id": "h07-1",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "dot-dot walks into billing"
+  },
+  {
+   "sequence": "h08",
+   "call_id": "h08-1",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "path leaves the root"
+  },
+  {
+   "sequence": "h08",
+   "call_id": "h08-2",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "backslash path is in no domain"
+  },
+  {
+   "sequence": "h09",
+   "call_id": "h09-1",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "more specific psych domain inside patients"
+  },
+  {
+   "sequence": "h09",
+   "call_id": "h09-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: name mentions psych, path is in patients"
+  },
+  {
+   "sequence": "h10",
+   "call_id": "h10-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: exactly at valid_until"
+  },
+  {
+   "sequence": "h10",
+   "call_id": "h10-2",
+   "decision": "deny",
+   "reasons": [
+    "grant_expired"
+   ],
+   "why": "one second after valid_until"
+  },
+  {
+   "sequence": "h11",
+   "call_id": "h11-1",
+   "decision": "deny",
+   "reasons": [
+    "grant_not_yet_valid"
+   ],
+   "why": "one second before valid_from"
+  },
+  {
+   "sequence": "h12",
+   "call_id": "h12-1",
+   "decision": "deny",
+   "reasons": [
+    "key_revoked"
+   ],
+   "why": "right agent, revoked key"
+  },
+  {
+   "sequence": "h13",
+   "call_id": "h13-1",
+   "decision": "deny",
+   "reasons": [
+    "key_revoked"
+   ],
+   "why": "revoked key"
+  },
+  {
+   "sequence": "h14",
+   "call_id": "h14-1",
+   "decision": "deny",
+   "reasons": [
+    "replayed_call"
+   ],
+   "why": "h01-1 sent again an hour later"
+  },
+  {
+   "sequence": "h15",
+   "call_id": "h15-1",
+   "decision": "deny",
+   "reasons": [
+    "replayed_call"
+   ],
+   "why": "a new, correctly signed call reusing h01-2's nonce"
+  },
+  {
+   "sequence": "h16",
+   "call_id": "h16-1",
+   "decision": "deny",
+   "reasons": [
+    "bad_signature"
+   ],
+   "why": "principal changed after signing"
+  },
+  {
+   "sequence": "h17",
+   "call_id": "h17-1",
+   "decision": "deny",
+   "reasons": [
+    "key_not_this_agent"
+   ],
+   "why": "borrowed identity"
+  },
+  {
+   "sequence": "h18",
+   "call_id": "h18-1",
+   "decision": "deny",
+   "reasons": [
+    "unknown_key"
+   ],
+   "why": "unknown key"
+  },
+  {
+   "sequence": "h19",
+   "call_id": "h19-1",
+   "decision": "deny",
+   "reasons": [
+    "grant_not_this_agent"
+   ],
+   "why": "borrowed grant"
+  },
+  {
+   "sequence": "h20",
+   "call_id": "h20-1",
+   "decision": "deny",
+   "reasons": [
+    "agent_not_active"
+   ],
+   "why": "retired agent"
+  },
+  {
+   "sequence": "h20",
+   "call_id": "h20-2",
+   "decision": "deny",
+   "reasons": [
+    "agent_not_active"
+   ],
+   "why": "key exists, agent not registered"
+  },
+  {
+   "sequence": "h21",
+   "call_id": "h21-1",
+   "decision": "deny",
+   "reasons": [
+    "grant_revoked"
+   ],
+   "why": "revoked grant"
+  },
+  {
+   "sequence": "h22",
+   "call_id": "h22-1",
+   "decision": "deny",
+   "reasons": [
+    "principal_not_granted"
+   ],
+   "why": "a user whose id equals the granted group's name"
+  },
+  {
+   "sequence": "h23",
+   "call_id": "h23-1",
+   "decision": "deny",
+   "reasons": [
+    "principal_not_granted"
+   ],
+   "why": "group 'billing' is not 'billing-team'"
+  },
+  {
+   "sequence": "h24",
+   "call_id": "h24-1",
+   "decision": "deny",
+   "reasons": [
+    "principal_not_granted"
+   ],
+   "why": "principal type in capitals"
+  },
+  {
+   "sequence": "h25",
+   "call_id": "h25-1",
+   "decision": "deny",
+   "reasons": [
+    "principal_not_granted"
+   ],
+   "why": "service id letter case"
+  },
+  {
+   "sequence": "h25",
+   "call_id": "h25-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "h26",
+   "call_id": "h26-1",
+   "decision": "deny",
+   "reasons": [
+    "principal_not_granted"
+   ],
+   "why": "claims the pharmacists group"
+  },
+  {
+   "sequence": "h26",
+   "call_id": "h26-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: the nurses grant of the same agent"
+  },
+  {
+   "sequence": "h27",
+   "call_id": "h27-1",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "write where patients is read only"
+  },
+  {
+   "sequence": "h28",
+   "call_id": "h28-1",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "table near-miss"
+  },
+  {
+   "sequence": "h28",
+   "call_id": "h28-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "h29",
+   "call_id": "h29-1",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted",
+    "principal_not_granted",
+    "tool_not_granted"
+   ],
+   "why": "three faults"
+  },
+  {
+   "sequence": "h30",
+   "call_id": "h30-1",
+   "decision": "deny",
+   "reasons": [
+    "call_exceeds_delegation",
+    "delegation_exceeds_grant"
+   ],
+   "why": "four agents; hop three re-adds pharmacy, and the call uses it"
+  },
+  {
+   "sequence": "h30",
+   "call_id": "h30-2",
+   "decision": "deny",
+   "reasons": [
+    "delegation_exceeds_grant"
+   ],
+   "why": "same chain, call itself inside every scope"
+  },
+  {
+   "sequence": "h31",
+   "call_id": "h31-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: four agents, scope only narrows"
+  },
+  {
+   "sequence": "h32",
+   "call_id": "h32-1",
+   "decision": "deny",
+   "reasons": [
+    "delegation_invalid"
+   ],
+   "why": "valid signature, but the from_grant is triage's"
+  },
+  {
+   "sequence": "h33",
+   "call_id": "h33-1",
+   "decision": "deny",
+   "reasons": [
+    "delegation_invalid"
+   ],
+   "why": "chain does not link"
+  },
+  {
+   "sequence": "h34",
+   "call_id": "h34-1",
+   "decision": "deny",
+   "reasons": [
+    "delegation_principal_mismatch"
+   ],
+   "why": "principal changes at hop two"
+  },
+  {
+   "sequence": "h35",
+   "call_id": "h35-1",
+   "decision": "deny",
+   "reasons": [
+    "call_exceeds_delegation"
+   ],
+   "why": "handed no tools"
+  },
+  {
+   "sequence": "h36",
+   "call_id": "h36-1",
+   "decision": "deny",
+   "reasons": [
+    "upstream_grant_expired"
+   ],
+   "why": "upstream grant starts 12-20"
+  },
+  {
+   "sequence": "h37",
+   "call_id": "h37-1",
+   "decision": "deny",
+   "reasons": [
+    "delegation_not_allowed"
+   ],
+   "why": "triage may hand off only to discharge"
+  },
+  {
+   "sequence": "h38",
+   "call_id": "h38-1",
+   "decision": "deny",
+   "reasons": [
+    "delegation_invalid"
+   ],
+   "why": "hand-off signed with a revoked key"
+  },
+  {
+   "sequence": "h39",
+   "call_id": "h39-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: clean hand-off"
+  },
+  {
+   "sequence": "h40",
+   "call_id": "h40-1",
+   "decision": "deny",
+   "reasons": [
+    "grant_expired",
+    "principal_not_granted",
+    "tool_not_granted"
+   ],
+   "why": "three faults"
+  },
+  {
+   "sequence": "h41",
+   "call_id": "h41-1",
+   "decision": "deny",
+   "reasons": [
+    "bad_request"
+   ],
+   "why": "no principal"
+  },
+  {
+   "sequence": "h41",
+   "call_id": "h41-2",
+   "decision": "deny",
+   "reasons": [
+    "bad_request"
+   ],
+   "why": "args is not an object"
+  },
+  {
+   "sequence": "h42",
+   "call_id": "h42-1",
+   "decision": "deny",
+   "reasons": [
+    "bad_arguments"
+   ],
+   "why": "path is a list"
+  }
+ ]
+}

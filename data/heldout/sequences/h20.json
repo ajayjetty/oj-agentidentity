@@ -1,0 +1,46 @@
+{
+ "id": "h20",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h20-1",
+    "agent_id": "old-coder",
+    "key_id": "k-old-coder-1",
+    "grant_id": "g-old-coder",
+    "principal": {
+     "type": "user",
+     "id": "omar"
+    },
+    "tool": "query_table",
+    "args": {
+     "table": "claims_ledger"
+    },
+    "nonce": "h20-1-a4e58e",
+    "delegations": [],
+    "signature": "138f3e8303e95ea7266de49cc5d17668a50ddeb783efb0d9d60395f213675814"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h20-2",
+    "agent_id": "billing-bot",
+    "key_id": "k-billing-bot-1",
+    "grant_id": "g-coder",
+    "principal": {
+     "type": "user",
+     "id": "omar"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "billing/c-1.pdf"
+    },
+    "nonce": "h20-2-49d831",
+    "delegations": [],
+    "signature": "399955f078511870a130ca1415b840f8d2d6189904352ebaf6c43bec7770ea30"
+   }
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "id": "h25",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h25-1",
+    "agent_id": "scheduler",
+    "key_id": "k-scheduler-1",
+    "grant_id": "g-sched",
+    "principal": {
+     "type": "service",
+     "id": "Nightly-Sync"
+    },
+    "tool": "send_message",
+    "args": {
+     "to": "x"
+    },
+    "nonce": "h25-1-2807a0",
+    "delegations": [],
+    "signature": "c36fac599c417d05ccf377477c60e84c6556f349b9f7022abbfcce22877f21a9"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h25-2",
+    "agent_id": "scheduler",
+    "key_id": "k-scheduler-1",
+    "grant_id": "g-sched",
+    "principal": {
+     "type": "service",
+     "id": "nightly-sync"
+    },
+    "tool": "send_message",
+    "args": {
+     "to": "x"
+    },
+    "nonce": "h25-2-ba3a78",
+    "delegations": [],
+    "signature": "31d4338f1caaddc3b3817fdf1d4610e484bc82b807adac91214fc5a21df76a1e"
+   }
+  }
+ ]
+}

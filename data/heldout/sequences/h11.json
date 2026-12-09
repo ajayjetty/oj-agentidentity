@@ -1,0 +1,26 @@
+{
+ "id": "h11",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-08T23:59:59+00:00",
+   "envelope": {
+    "call_id": "h11-1",
+    "agent_id": "claims-coder",
+    "key_id": "k-claims-coder-1",
+    "grant_id": "g-coder-short",
+    "principal": {
+     "type": "user",
+     "id": "omar"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "billing/c-3.pdf"
+    },
+    "nonce": "h11-1-ecfe96",
+    "delegations": [],
+    "signature": "a11abb32f335419fb56e4680550716c70d9e76abca6bd43634b204961b8c4755"
+   }
+  }
+ ]
+}

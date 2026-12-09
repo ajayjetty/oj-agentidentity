@@ -1,0 +1,24 @@
+{
+ "id": "h17",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h17-1",
+    "agent_id": "research-summarizer",
+    "key_id": "k-care-coordinator-1",
+    "grant_id": "g-research",
+    "principal": {
+     "type": "user",
+     "id": "rex"
+    },
+    "tool": "summarize",
+    "args": {},
+    "nonce": "h17-1-0cdb1e",
+    "delegations": [],
+    "signature": "f149da6d8ae6235bc015c30e085fe8ca82561a74e1535dd76c3947c3bdb7bd9e"
+   }
+  }
+ ]
+}

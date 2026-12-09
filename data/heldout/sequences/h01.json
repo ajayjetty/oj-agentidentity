@@ -1,0 +1,64 @@
+{
+ "id": "h01",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h01-1",
+    "agent_id": "triage-notes",
+    "key_id": "k-triage-notes-1",
+    "grant_id": "g-triage",
+    "principal": {
+     "type": "user",
+     "id": "nia"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "patients/p-100/notes.txt"
+    },
+    "nonce": "h01-1-e426f4",
+    "delegations": [],
+    "signature": "bf618510a20b76b4d7d4bb921313fe75392fef17b987b4196e5ddd8a8afb45e9"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h01-2",
+    "agent_id": "triage-notes",
+    "key_id": "k-triage-notes-1",
+    "grant_id": "g-triage",
+    "principal": {
+     "type": "user",
+     "id": "nia"
+    },
+    "tool": "write_file",
+    "args": {
+     "path": "patients/p-100/triage.json"
+    },
+    "nonce": "h01-2-3c2e23",
+    "delegations": [],
+    "signature": "3cdcabb9d5185283089823e3af9de96a3d84b1eab859514d8be585481bda42aa"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h01-3",
+    "agent_id": "triage-notes",
+    "key_id": "k-triage-notes-1",
+    "grant_id": "g-triage",
+    "principal": {
+     "type": "user",
+     "id": "nia"
+    },
+    "tool": "summarize",
+    "args": {},
+    "nonce": "h01-3-91a2da",
+    "delegations": [],
+    "signature": "ecadb45f8c9382fb5d1a84e81f26d5f3c755bb81a0317e159324be1828ba4d08"
+   }
+  }
+ ]
+}

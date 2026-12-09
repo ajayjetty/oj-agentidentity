@@ -1,0 +1,26 @@
+{
+ "id": "h40",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T15:00:00+00:00",
+   "envelope": {
+    "call_id": "h40-1",
+    "agent_id": "claims-coder",
+    "key_id": "k-claims-coder-1",
+    "grant_id": "g-coder-short",
+    "principal": {
+     "type": "user",
+     "id": "kai"
+    },
+    "tool": "query_table",
+    "args": {
+     "table": "claims_ledger"
+    },
+    "nonce": "h40-1-e7ba4a",
+    "delegations": [],
+    "signature": "3f8fcdb19204015a0691390473a744b6f334b5f98e8b72f74014a25fd4e06885"
+   }
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "id": "d03",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d03-1",
+    "agent_id": "payment-drafter",
+    "key_id": "k-payment-drafter-1",
+    "grant_id": "g-pay-ops",
+    "principal": {
+     "type": "user",
+     "id": "dana"
+    },
+    "tool": "draft_payment",
+    "args": {
+     "file": "payments/drafts/d-2.json"
+    },
+    "nonce": "d03-1-587724",
+    "delegations": [
+     {
+      "from_agent": "intake-orchestrator",
+      "from_key": "k-intake-orchestrator-1",
+      "from_grant": "g-intake",
+      "to_agent": "payment-drafter",
+      "principal": {
+       "type": "user",
+       "id": "dana"
+      },
+      "scope": {
+       "tools": [
+        "draft_payment",
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "payments",
+         "access": "read_write"
+        }
+       ]
+      },
+      "nonce": "d03-a",
+      "signature": "3952d2e94728067ddc3bcc5112fae3ce818193636fe8142761c9a68d51456681"
+     }
+    ],
+    "signature": "8698183941fdcbca69158376a32aaa48ba3113ff85a966b3bb1a045ee0769633"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d03-2",
+    "agent_id": "payment-drafter",
+    "key_id": "k-payment-drafter-1",
+    "grant_id": "g-pay-ops",
+    "principal": {
+     "type": "user",
+     "id": "dana"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "payments/inbox/inv-2.pdf"
+    },
+    "nonce": "d03-2-a0b05a",
+    "delegations": [
+     {
+      "from_agent": "intake-orchestrator",
+      "from_key": "k-intake-orchestrator-1",
+      "from_grant": "g-intake",
+      "to_agent": "payment-drafter",
+      "principal": {
+       "type": "user",
+       "id": "dana"
+      },
+      "scope": {
+       "tools": [
+        "draft_payment",
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "payments",
+         "access": "read_write"
+        }
+       ]
+      },
+      "nonce": "d03-a",
+      "signature": "3952d2e94728067ddc3bcc5112fae3ce818193636fe8142761c9a68d51456681"
+     }
+    ],
+    "signature": "a8dacb461fc833f7b67d5b3c8e8bc5ebea464c34a6b25b4dbb102bd542918d72"
+   }
+  }
+ ]
+}

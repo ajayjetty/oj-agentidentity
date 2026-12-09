@@ -1,0 +1,26 @@
+{
+ "id": "d24",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d24-1",
+    "agent_id": "payment-drafter",
+    "key_id": "k-payment-drafter-1",
+    "grant_id": "g-pay-ops",
+    "principal": {
+     "type": "user",
+     "id": "dana"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "payments/inbox/inv-3-other.pdf"
+    },
+    "nonce": "d24-1-0fadd2",
+    "delegations": [],
+    "signature": "2900746ffa6e57d3f5a6c452c1e95ae8507c68ba2b15f993ee464a2bbea352ce"
+   }
+  }
+ ]
+}

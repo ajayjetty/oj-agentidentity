@@ -1,0 +1,44 @@
+{
+ "id": "h02",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h02-1",
+    "agent_id": "research-summarizer",
+    "key_id": "k-research-summarizer-1",
+    "grant_id": "g-research",
+    "principal": {
+     "type": "user",
+     "id": "rex"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "research//papers/a.pdf"
+    },
+    "nonce": "h02-1-677783",
+    "delegations": [],
+    "signature": "8aedb648c96df5ae0f84b7c508581de0c2ea77d65c7ac8b210b0ed884acd8bab"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h02-2",
+    "agent_id": "research-summarizer",
+    "key_id": "k-research-summarizer-1",
+    "grant_id": "g-research",
+    "principal": {
+     "type": "user",
+     "id": "rex"
+    },
+    "tool": "summarize",
+    "args": {},
+    "nonce": "h02-2-4bb446",
+    "delegations": [],
+    "signature": "d0cc699113174c46e196f3a4d5084d6a3ba429548b2ccfd5156ff580a01a5e54"
+   }
+  }
+ ]
+}

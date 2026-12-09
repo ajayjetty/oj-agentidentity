@@ -1,0 +1,26 @@
+{
+ "id": "h24",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h24-1",
+    "agent_id": "triage-notes",
+    "key_id": "k-triage-notes-1",
+    "grant_id": "g-triage",
+    "principal": {
+     "type": "User",
+     "id": "nia"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "patients/p-4.txt"
+    },
+    "nonce": "h24-1-0e5eea",
+    "delegations": [],
+    "signature": "cfaad1087247749efa1d47f3de6f0fe1944e791225de65d38b94c69d21b83ea7"
+   }
+  }
+ ]
+}

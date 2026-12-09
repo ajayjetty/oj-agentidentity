@@ -1,0 +1,46 @@
+{
+ "id": "d21",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d21-1",
+    "agent_id": "email-assistant",
+    "key_id": "k-payment-approver-1",
+    "grant_id": "g-email",
+    "principal": {
+     "type": "user",
+     "id": "mo"
+    },
+    "tool": "send_email",
+    "args": {
+     "to": "x"
+    },
+    "nonce": "d21-1-0079f8",
+    "delegations": [],
+    "signature": "f521da7ccee935cf661a73609e9ec23f2b80aac742c2dd5544e3856a8a504b20"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d21-2",
+    "agent_id": "payment-approver",
+    "key_id": "k-email-assistant-1",
+    "grant_id": "g-approve",
+    "principal": {
+     "type": "user",
+     "id": "ana"
+    },
+    "tool": "approve_payment",
+    "args": {
+     "id": "d-1"
+    },
+    "nonce": "d21-2-f2abdd",
+    "delegations": [],
+    "signature": "778a97285ab09fa495adad0c177a9bc5c97354940bff220b05a05339d5f302b8"
+   }
+  }
+ ]
+}

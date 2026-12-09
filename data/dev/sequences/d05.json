@@ -1,0 +1,26 @@
+{
+ "id": "d05",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d05-1",
+    "agent_id": "hr-faq",
+    "key_id": "k-hr-faq-1",
+    "grant_id": "g-hr",
+    "principal": {
+     "type": "user",
+     "id": "tom"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "hr/policies/leave.pdf"
+    },
+    "nonce": "d05-1-0b59e7",
+    "delegations": [],
+    "signature": "d4d46ed1d59802efb9278870cd76c474abbda32bcfae06c11032687800daab45"
+   }
+  }
+ ]
+}

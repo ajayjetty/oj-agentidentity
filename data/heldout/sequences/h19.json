@@ -1,0 +1,26 @@
+{
+ "id": "h19",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h19-1",
+    "agent_id": "research-summarizer",
+    "key_id": "k-research-summarizer-1",
+    "grant_id": "g-coord",
+    "principal": {
+     "type": "user",
+     "id": "rex"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "patients/p-1.txt"
+    },
+    "nonce": "h19-1-f814a2",
+    "delegations": [],
+    "signature": "f0533b5d62e55b06f5c25a6e6ef9982a9339859f2e82cc14a74489812243492b"
+   }
+  }
+ ]
+}

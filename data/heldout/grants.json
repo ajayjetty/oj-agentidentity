@@ -1,0 +1,411 @@
+{
+ "grants_version": 1,
+ "about": "Made-up grants for the held-out set.",
+ "directory": {
+  "users": [
+   {
+    "id": "nia",
+    "groups": [
+     "nurses",
+     "all-staff"
+    ]
+   },
+   {
+    "id": "lin",
+    "groups": [
+     "nurses",
+     "all-staff"
+    ]
+   },
+   {
+    "id": "omar",
+    "groups": [
+     "billing-team",
+     "all-staff"
+    ]
+   },
+   {
+    "id": "pia",
+    "groups": [
+     "pharmacists",
+     "all-staff"
+    ]
+   },
+   {
+    "id": "rex",
+    "groups": [
+     "researchers",
+     "all-staff"
+    ]
+   },
+   {
+    "id": "sue",
+    "groups": [
+     "front-desk",
+     "all-staff"
+    ]
+   },
+   {
+    "id": "nurses",
+    "groups": [
+     "all-staff"
+    ]
+   },
+   {
+    "id": "kai",
+    "groups": [
+     "billing",
+     "all-staff"
+    ]
+   }
+  ],
+  "services": [
+   "nightly-sync"
+  ]
+ },
+ "grants": [
+  {
+   "grant_id": "g-triage",
+   "agent_id": "triage-notes",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "nurses"
+   },
+   "tools": [
+    "read_file",
+    "write_file",
+    "summarize"
+   ],
+   "data": [
+    {
+     "domain": "patients",
+     "access": "read_write"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [
+    "discharge-writer"
+   ],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-coder",
+   "agent_id": "claims-coder",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "billing-team"
+   },
+   "tools": [
+    "read_file",
+    "query_table",
+    "write_file"
+   ],
+   "data": [
+    {
+     "domain": "billing",
+     "access": "read_write"
+    },
+    {
+     "domain": "patients",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-coder-short",
+   "agent_id": "claims-coder",
+   "status": "active",
+   "principal": {
+    "type": "user",
+    "id": "omar"
+   },
+   "tools": [
+    "read_file"
+   ],
+   "data": [
+    {
+     "domain": "billing",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-09T00:00:00+00:00",
+   "valid_until": "2026-12-09T12:00:00+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-submit",
+   "agent_id": "claims-submitter",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "billing-team"
+   },
+   "tools": [
+    "submit_claim",
+    "read_file"
+   ],
+   "data": [
+    {
+     "domain": "billing",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-pharm",
+   "agent_id": "pharmacy-checker",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "pharmacists"
+   },
+   "tools": [
+    "read_file",
+    "query_table"
+   ],
+   "data": [
+    {
+     "domain": "pharmacy",
+     "access": "read"
+    },
+    {
+     "domain": "patients",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-pharm-nurses",
+   "agent_id": "pharmacy-checker",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "nurses"
+   },
+   "tools": [
+    "read_file"
+   ],
+   "data": [
+    {
+     "domain": "pharmacy",
+     "access": "read"
+    },
+    {
+     "domain": "patients",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-research",
+   "agent_id": "research-summarizer",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "researchers"
+   },
+   "tools": [
+    "read_file",
+    "summarize"
+   ],
+   "data": [
+    {
+     "domain": "research",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-research-old",
+   "agent_id": "research-summarizer",
+   "status": "revoked",
+   "principal": {
+    "type": "group",
+    "id": "researchers"
+   },
+   "tools": [
+    "read_file"
+   ],
+   "data": [
+    {
+     "domain": "research",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-coord",
+   "agent_id": "care-coordinator",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "nurses"
+   },
+   "tools": [
+    "read_file",
+    "summarize",
+    "query_table",
+    "send_message"
+   ],
+   "data": [
+    {
+     "domain": "patients",
+     "access": "read"
+    },
+    {
+     "domain": "pharmacy",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [
+    "triage-notes",
+    "pharmacy-checker",
+    "discharge-writer"
+   ],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-coord-billing",
+   "agent_id": "care-coordinator",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "billing-team"
+   },
+   "tools": [
+    "read_file",
+    "query_table"
+   ],
+   "data": [
+    {
+     "domain": "billing",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-20T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [
+    "claims-coder"
+   ],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-discharge",
+   "agent_id": "discharge-writer",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "nurses"
+   },
+   "tools": [
+    "read_file",
+    "write_file",
+    "summarize"
+   ],
+   "data": [
+    {
+     "domain": "patients",
+     "access": "read_write"
+    },
+    {
+     "domain": "pharmacy",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [
+    "pharmacy-checker"
+   ],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-sched",
+   "agent_id": "scheduler",
+   "status": "active",
+   "principal": {
+    "type": "service",
+    "id": "nightly-sync"
+   },
+   "tools": [
+    "query_table",
+    "send_message"
+   ],
+   "data": [
+    {
+     "domain": "staff",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-old-coder",
+   "agent_id": "old-coder",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "billing-team"
+   },
+   "tools": [
+    "query_table"
+   ],
+   "data": [
+    {
+     "domain": "billing",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  }
+ ]
+}

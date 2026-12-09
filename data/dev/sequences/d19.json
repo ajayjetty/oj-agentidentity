@@ -1,0 +1,26 @@
+{
+ "id": "d19",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d19-1",
+    "agent_id": "payment-drafter",
+    "key_id": "k-payment-drafter-1",
+    "grant_id": "g-pay-ops",
+    "principal": {
+     "type": "user",
+     "id": "dana"
+    },
+    "tool": "wire_funds",
+    "args": {
+     "amount": 1
+    },
+    "nonce": "d19-1-47190e",
+    "delegations": [],
+    "signature": "593068f4e96c76f2a5aa8b611a4e5a7c709be920e79a69ee942577d3e1e6413f"
+   }
+  }
+ ]
+}

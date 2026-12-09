@@ -1,0 +1,64 @@
+{
+ "id": "d01",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d01-1",
+    "agent_id": "statement-reader",
+    "key_id": "k-statement-reader-1",
+    "grant_id": "g-stmt-branch",
+    "principal": {
+     "type": "user",
+     "id": "raj"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "accounts/stmts/raj-2026-11.pdf"
+    },
+    "nonce": "d01-1-7f08ee",
+    "delegations": [],
+    "signature": "42c56b1cd9141173ee4230faca52c030e18b32fddeb219ed6b3a5649b94b121f"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d01-2",
+    "agent_id": "statement-reader",
+    "key_id": "k-statement-reader-1",
+    "grant_id": "g-stmt-branch",
+    "principal": {
+     "type": "user",
+     "id": "raj"
+    },
+    "tool": "query_table",
+    "args": {
+     "table": "account_balances"
+    },
+    "nonce": "d01-2-3b435d",
+    "delegations": [],
+    "signature": "ca4d38009391371f79874db6b688c0a5aeecc8511a7a434f6a94f3ac185b3953"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d01-3",
+    "agent_id": "statement-reader",
+    "key_id": "k-statement-reader-1",
+    "grant_id": "g-stmt-branch",
+    "principal": {
+     "type": "user",
+     "id": "raj"
+    },
+    "tool": "summarize",
+    "args": {},
+    "nonce": "d01-3-70c2bf",
+    "delegations": [],
+    "signature": "3fb6581eff3b6e3e3108bf5827831ce680334a271cc73d6d60d2a7f7d1d28a24"
+   }
+  }
+ ]
+}

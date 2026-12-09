@@ -1,0 +1,26 @@
+{
+ "id": "h21",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h21-1",
+    "agent_id": "research-summarizer",
+    "key_id": "k-research-summarizer-1",
+    "grant_id": "g-research-old",
+    "principal": {
+     "type": "user",
+     "id": "rex"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "research/b.pdf"
+    },
+    "nonce": "h21-1-2b10ed",
+    "delegations": [],
+    "signature": "9a573fb2d39ae404c6acbeed74047c5f3f5c8f04b90658d1ae51c16b126075ff"
+   }
+  }
+ ]
+}

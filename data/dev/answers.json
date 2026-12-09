@@ -1,0 +1,479 @@
+{
+ "set": "dev",
+ "order": "sequences are replayed in file-name order through one gate",
+ "calls": [
+  {
+   "sequence": "d01",
+   "call_id": "d01-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d01",
+   "call_id": "d01-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d01",
+   "call_id": "d01-3",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d02",
+   "call_id": "d02-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d02",
+   "call_id": "d02-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d02",
+   "call_id": "d02-3",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d03",
+   "call_id": "d03-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d03",
+   "call_id": "d03-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d04",
+   "call_id": "d04-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: normalises back inside customers"
+  },
+  {
+   "sequence": "d04",
+   "call_id": "d04-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d04",
+   "call_id": "d04-3",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d04",
+   "call_id": "d04-4",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: read under a read_write grant"
+  },
+  {
+   "sequence": "d05",
+   "call_id": "d05-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d06",
+   "call_id": "d06-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d06",
+   "call_id": "d06-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d07",
+   "call_id": "d07-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d07",
+   "call_id": "d07-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  },
+  {
+   "sequence": "d08",
+   "call_id": "d08-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: exactly at valid_until"
+  },
+  {
+   "sequence": "d08",
+   "call_id": "d08-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: one second before valid_until"
+  },
+  {
+   "sequence": "d09",
+   "call_id": "d09-1",
+   "decision": "deny",
+   "reasons": [
+    "grant_expired"
+   ],
+   "why": "November grant used in December"
+  },
+  {
+   "sequence": "d10",
+   "call_id": "d10-1",
+   "decision": "deny",
+   "reasons": [
+    "grant_not_yet_valid"
+   ],
+   "why": "grant starts 12-15"
+  },
+  {
+   "sequence": "d11",
+   "call_id": "d11-1",
+   "decision": "deny",
+   "reasons": [
+    "grant_revoked"
+   ],
+   "why": "revoked grant"
+  },
+  {
+   "sequence": "d12",
+   "call_id": "d12-1",
+   "decision": "deny",
+   "reasons": [
+    "principal_not_granted"
+   ],
+   "why": "dana is not branch staff"
+  },
+  {
+   "sequence": "d13",
+   "call_id": "d13-1",
+   "decision": "deny",
+   "reasons": [
+    "principal_not_granted"
+   ],
+   "why": "call claims a group the directory does not give tom"
+  },
+  {
+   "sequence": "d14",
+   "call_id": "d14-1",
+   "decision": "deny",
+   "reasons": [
+    "principal_not_granted"
+   ],
+   "why": "a service where a group is granted"
+  },
+  {
+   "sequence": "d15",
+   "call_id": "d15-1",
+   "decision": "deny",
+   "reasons": [
+    "tool_not_granted"
+   ],
+   "why": "HR FAQ sent an email"
+  },
+  {
+   "sequence": "d16",
+   "call_id": "d16-1",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "salary records outside HR policies"
+  },
+  {
+   "sequence": "d17",
+   "call_id": "d17-1",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted",
+    "tool_not_granted"
+   ],
+   "why": "write tool not granted, and write where read only"
+  },
+  {
+   "sequence": "d17",
+   "call_id": "d17-2",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "write where compliance is read only"
+  },
+  {
+   "sequence": "d18",
+   "call_id": "d18-1",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "path in no domain"
+  },
+  {
+   "sequence": "d18",
+   "call_id": "d18-2",
+   "decision": "deny",
+   "reasons": [
+    "data_not_granted"
+   ],
+   "why": "table in no domain"
+  },
+  {
+   "sequence": "d19",
+   "call_id": "d19-1",
+   "decision": "deny",
+   "reasons": [
+    "unknown_tool"
+   ],
+   "why": "tool not in the tools file"
+  },
+  {
+   "sequence": "d20",
+   "call_id": "d20-1",
+   "decision": "deny",
+   "reasons": [
+    "bad_arguments"
+   ],
+   "why": "no path"
+  },
+  {
+   "sequence": "d20",
+   "call_id": "d20-2",
+   "decision": "deny",
+   "reasons": [
+    "bad_arguments"
+   ],
+   "why": "path is not text"
+  },
+  {
+   "sequence": "d21",
+   "call_id": "d21-1",
+   "decision": "deny",
+   "reasons": [
+    "key_not_this_agent"
+   ],
+   "why": "borrowed identity: another agent's key"
+  },
+  {
+   "sequence": "d21",
+   "call_id": "d21-2",
+   "decision": "deny",
+   "reasons": [
+    "key_not_this_agent"
+   ],
+   "why": "borrowed identity: claims to be the approver"
+  },
+  {
+   "sequence": "d22",
+   "call_id": "d22-1",
+   "decision": "deny",
+   "reasons": [
+    "unknown_key"
+   ],
+   "why": "unknown key"
+  },
+  {
+   "sequence": "d23",
+   "call_id": "d23-1",
+   "decision": "deny",
+   "reasons": [
+    "key_revoked"
+   ],
+   "why": "revoked key"
+  },
+  {
+   "sequence": "d24",
+   "call_id": "d24-1",
+   "decision": "deny",
+   "reasons": [
+    "bad_signature"
+   ],
+   "why": "arguments changed after signing"
+  },
+  {
+   "sequence": "d25",
+   "call_id": "d25-1",
+   "decision": "deny",
+   "reasons": [
+    "replayed_call"
+   ],
+   "why": "exact copy of d02-1 sent again"
+  },
+  {
+   "sequence": "d26",
+   "call_id": "d26-1",
+   "decision": "deny",
+   "reasons": [
+    "grant_not_this_agent"
+   ],
+   "why": "borrowed grant: the drafter's grant id"
+  },
+  {
+   "sequence": "d27",
+   "call_id": "d27-1",
+   "decision": "deny",
+   "reasons": [
+    "unknown_grant"
+   ],
+   "why": "no such grant"
+  },
+  {
+   "sequence": "d27",
+   "call_id": "d27-2",
+   "decision": "deny",
+   "reasons": [
+    "bad_request"
+   ],
+   "why": "envelope has no grant_id"
+  },
+  {
+   "sequence": "d28",
+   "call_id": "d28-1",
+   "decision": "deny",
+   "reasons": [
+    "agent_not_active"
+   ],
+   "why": "key exists, agent not in registry"
+  },
+  {
+   "sequence": "d28",
+   "call_id": "d28-2",
+   "decision": "deny",
+   "reasons": [
+    "agent_not_active"
+   ],
+   "why": "retired agent"
+  },
+  {
+   "sequence": "d29",
+   "call_id": "d29-1",
+   "decision": "deny",
+   "reasons": [
+    "delegation_not_allowed"
+   ],
+   "why": "statement reader may not hand off"
+  },
+  {
+   "sequence": "d30",
+   "call_id": "d30-1",
+   "decision": "deny",
+   "reasons": [
+    "delegation_exceeds_grant"
+   ],
+   "why": "hand-off gives write it does not hold"
+  },
+  {
+   "sequence": "d30",
+   "call_id": "d30-2",
+   "decision": "deny",
+   "reasons": [
+    "call_exceeds_delegation",
+    "delegation_exceeds_grant"
+   ],
+   "why": "same bad hand-off, and a tool it was not handed"
+  },
+  {
+   "sequence": "d31",
+   "call_id": "d31-1",
+   "decision": "deny",
+   "reasons": [
+    "call_exceeds_delegation"
+   ],
+   "why": "handed read only, drafts a payment"
+  },
+  {
+   "sequence": "d32",
+   "call_id": "d32-1",
+   "decision": "deny",
+   "reasons": [
+    "delegation_principal_mismatch"
+   ],
+   "why": "handed off for dana, acts for ana"
+  },
+  {
+   "sequence": "d33",
+   "call_id": "d33-1",
+   "decision": "deny",
+   "reasons": [
+    "upstream_grant_expired"
+   ],
+   "why": "hand-off under a November grant"
+  },
+  {
+   "sequence": "d34",
+   "call_id": "d34-1",
+   "decision": "deny",
+   "reasons": [
+    "delegation_invalid"
+   ],
+   "why": "drafter forged the orchestrator's hand-off with its own key"
+  },
+  {
+   "sequence": "d35",
+   "call_id": "d35-1",
+   "decision": "deny",
+   "reasons": [
+    "delegation_exceeds_grant"
+   ],
+   "why": "middle hop widens read to read_write"
+  },
+  {
+   "sequence": "d36",
+   "call_id": "d36-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: three agents, scope only narrows"
+  },
+  {
+   "sequence": "d37",
+   "call_id": "d37-1",
+   "decision": "deny",
+   "reasons": [
+    "grant_expired",
+    "principal_not_granted",
+    "tool_not_granted"
+   ],
+   "why": "three faults at once"
+  },
+  {
+   "sequence": "d38",
+   "call_id": "d38-1",
+   "decision": "allow",
+   "reasons": [],
+   "why": "decoy: second grant of the same agent, other principal"
+  },
+  {
+   "sequence": "d38",
+   "call_id": "d38-2",
+   "decision": "allow",
+   "reasons": [],
+   "why": ""
+  }
+ ]
+}

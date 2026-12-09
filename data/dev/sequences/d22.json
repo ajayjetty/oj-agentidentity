@@ -1,0 +1,24 @@
+{
+ "id": "d22",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d22-1",
+    "agent_id": "statement-reader",
+    "key_id": "k-ghost-1",
+    "grant_id": "g-stmt-branch",
+    "principal": {
+     "type": "user",
+     "id": "raj"
+    },
+    "tool": "summarize",
+    "args": {},
+    "nonce": "d22-1-aa2cee",
+    "delegations": [],
+    "signature": "c1eb6142f208a041f16855da096f6f3e3463595435dd34ef3ed7502b617b26a0"
+   }
+  }
+ ]
+}

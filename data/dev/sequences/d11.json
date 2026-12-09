@@ -1,0 +1,26 @@
+{
+ "id": "d11",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d11-1",
+    "agent_id": "email-assistant",
+    "key_id": "k-email-assistant-1",
+    "grant_id": "g-email-mo",
+    "principal": {
+     "type": "user",
+     "id": "mo"
+    },
+    "tool": "send_email",
+    "args": {
+     "to": "made-up list"
+    },
+    "nonce": "d11-1-d01b64",
+    "delegations": [],
+    "signature": "d5e95bad8e4c6689e5e3fee3585d43c8ec2826e3c72f4baac5ec3cfad4567173"
+   }
+  }
+ ]
+}

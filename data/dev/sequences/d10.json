@@ -1,0 +1,26 @@
+{
+ "id": "d10",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d10-1",
+    "agent_id": "kyc-checker",
+    "key_id": "k-kyc-checker-1",
+    "grant_id": "g-kyc-next",
+    "principal": {
+     "type": "user",
+     "id": "lee"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "customers/kyc/c-2/id.pdf"
+    },
+    "nonce": "d10-1-d5b089",
+    "delegations": [],
+    "signature": "c9ce4fc149be720042bcd94f083de9dad102ce585996ae89afdd1c1b87021c8a"
+   }
+  }
+ ]
+}

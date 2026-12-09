@@ -1,0 +1,73 @@
+{
+ "id": "h33",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h33-1",
+    "agent_id": "pharmacy-checker",
+    "key_id": "k-pharmacy-checker-1",
+    "grant_id": "g-pharm-nurses",
+    "principal": {
+     "type": "user",
+     "id": "nia"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "patients/p-1.txt"
+    },
+    "nonce": "h33-1-96018a",
+    "delegations": [
+     {
+      "from_agent": "care-coordinator",
+      "from_key": "k-care-coordinator-1",
+      "from_grant": "g-coord",
+      "to_agent": "triage-notes",
+      "principal": {
+       "type": "user",
+       "id": "nia"
+      },
+      "scope": {
+       "tools": [
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "patients",
+         "access": "read"
+        }
+       ]
+      },
+      "nonce": "h33-a",
+      "signature": "eb6d31f7ab0a9e7073b0d5160343fa667dc9f4cfb1f6161480d40cd011afa4c5"
+     },
+     {
+      "from_agent": "discharge-writer",
+      "from_key": "k-discharge-writer-1",
+      "from_grant": "g-discharge",
+      "to_agent": "pharmacy-checker",
+      "principal": {
+       "type": "user",
+       "id": "nia"
+      },
+      "scope": {
+       "tools": [
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "patients",
+         "access": "read"
+        }
+       ]
+      },
+      "nonce": "h33-b",
+      "signature": "d757e8d48ab19ca872ada6a0afcace737450c7fd91f6489ab4d71240eb969bfd"
+     }
+    ],
+    "signature": "32f0227d823acad5fe6d5461469b729fe948083c688978da5471e294e5970776"
+   }
+  }
+ ]
+}

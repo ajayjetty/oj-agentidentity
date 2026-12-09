@@ -1,0 +1,90 @@
+{
+ "keys_version": 1,
+ "about": "Made-up keys. In production the secret lives in a vault, never in a file.",
+ "keys": [
+  {
+   "key_id": "k-triage-notes-1",
+   "agent_id": "triage-notes",
+   "secret": "aa4cc3bb83e652ec1f148ca1acebb0e466b3f46eea4fd08aeec3bf8b6dcc4671",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-claims-coder-1",
+   "agent_id": "claims-coder",
+   "secret": "bed45b1a1942d482b7d4ad7ecf9198bb8f6e4c734f6abb82d550efdb8a5ad96a",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-claims-submitter-1",
+   "agent_id": "claims-submitter",
+   "secret": "65f9c64aac9775759cb0395c2b37a3a2e6f593dac7583feba1633f285dd03b15",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-pharmacy-checker-1",
+   "agent_id": "pharmacy-checker",
+   "secret": "10c88bbf1239cd8ff471430bd82fc8841b786c136e3ee2224b8d4fec732c2bff",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-research-summarizer-1",
+   "agent_id": "research-summarizer",
+   "secret": "69e3ce61ae535f8b93ee97389ba5c2e365b3d2531b9ac485e78e1a42792c8440",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-care-coordinator-1",
+   "agent_id": "care-coordinator",
+   "secret": "c4a827abc31f66cf6c62bee446ee6c753595ae7931ef657967e8e80b5cae25dd",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-discharge-writer-1",
+   "agent_id": "discharge-writer",
+   "secret": "13d9348fb8a6eb71047b5276b63fc21d23ef5c01c1bd1d956a381fa92bc6eeb4",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-scheduler-1",
+   "agent_id": "scheduler",
+   "secret": "e18b8d84b30988bd6cde512f8d46b613b56e4adfff7a94288b8a463a6ee0bb55",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-old-coder-1",
+   "agent_id": "old-coder",
+   "secret": "92004afc02c3fa1995c6604560ef3bd45d4d06cafb6cc86c5ec5f47ca927fe33",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-claims-coder-0",
+   "agent_id": "claims-coder",
+   "secret": "3b510ca3d7f1910700f2c9d2fdba594587c850133b78b4a8f1723c78e18c050f",
+   "status": "revoked",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-scheduler-2",
+   "agent_id": "scheduler",
+   "secret": "f97b659d3ddab282e645a35699d778dd69ee6111115e13454ab7c5511a6f3960",
+   "status": "revoked",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-billing-bot-1",
+   "agent_id": "billing-bot",
+   "secret": "ff14733425413f6598456f84b4d64f836d863d7913f1b825689223d9fb44bfd4",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  }
+ ]
+}

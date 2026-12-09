@@ -1,0 +1,50 @@
+{
+ "id": "d29",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d29-1",
+    "agent_id": "intake-orchestrator",
+    "key_id": "k-intake-orchestrator-1",
+    "grant_id": "g-intake-branch",
+    "principal": {
+     "type": "user",
+     "id": "raj"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "accounts/raj/s.pdf"
+    },
+    "nonce": "d29-1-01fcc1",
+    "delegations": [
+     {
+      "from_agent": "statement-reader",
+      "from_key": "k-statement-reader-1",
+      "from_grant": "g-stmt-branch",
+      "to_agent": "intake-orchestrator",
+      "principal": {
+       "type": "user",
+       "id": "raj"
+      },
+      "scope": {
+       "tools": [
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "accounts",
+         "access": "read"
+        }
+       ]
+      },
+      "nonce": "d29-a",
+      "signature": "874e5279451aa60c7f6315712d263ef07ceff8763863aa7fb6d9e52b8add2991"
+     }
+    ],
+    "signature": "06c3f574b80b0df26cc0ccb5d66e55981773e92af73e85ea71447169a04afd33"
+   }
+  }
+ ]
+}

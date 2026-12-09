@@ -1,0 +1,26 @@
+{
+ "id": "h27",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h27-1",
+    "agent_id": "claims-coder",
+    "key_id": "k-claims-coder-1",
+    "grant_id": "g-coder",
+    "principal": {
+     "type": "user",
+     "id": "omar"
+    },
+    "tool": "write_file",
+    "args": {
+     "path": "patients/p-3/bill.json"
+    },
+    "nonce": "h27-1-97cd4b",
+    "delegations": [],
+    "signature": "57a4b6d4ef4e8b0c34a26467c6b94e6724e3c8af62ffa11919dda86a8b3fad7e"
+   }
+  }
+ ]
+}

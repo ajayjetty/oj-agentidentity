@@ -1,0 +1,26 @@
+{
+ "id": "h16",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h16-1",
+    "agent_id": "triage-notes",
+    "key_id": "k-triage-notes-1",
+    "grant_id": "g-triage",
+    "principal": {
+     "type": "user",
+     "id": "lin"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "patients/p-2/notes.txt"
+    },
+    "nonce": "h16-1-588eb7",
+    "delegations": [],
+    "signature": "c1ac32bdad8cffc8895b0a559f5c2feeb706fb1e25cd1ccba7d28e616d79fa82"
+   }
+  }
+ ]
+}

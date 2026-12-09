@@ -1,0 +1,26 @@
+{
+ "id": "h22",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h22-1",
+    "agent_id": "triage-notes",
+    "key_id": "k-triage-notes-1",
+    "grant_id": "g-triage",
+    "principal": {
+     "type": "user",
+     "id": "nurses"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "patients/p-3.txt"
+    },
+    "nonce": "h22-1-a9313c",
+    "delegations": [],
+    "signature": "a194934bd3b50386eec8e0e6ccec142eac42460a6a68f12aedb6ad5db248e3fa"
+   }
+  }
+ ]
+}

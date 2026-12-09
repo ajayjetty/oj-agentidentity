@@ -1,0 +1,94 @@
+{
+ "id": "d30",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d30-1",
+    "agent_id": "statement-reader",
+    "key_id": "k-statement-reader-1",
+    "grant_id": "g-stmt-branch",
+    "principal": {
+     "type": "user",
+     "id": "raj"
+    },
+    "tool": "read_file",
+    "args": {
+     "path": "customers/raj/profile.json"
+    },
+    "nonce": "d30-1-75d8fb",
+    "delegations": [
+     {
+      "from_agent": "intake-orchestrator",
+      "from_key": "k-intake-orchestrator-1",
+      "from_grant": "g-intake-branch",
+      "to_agent": "statement-reader",
+      "principal": {
+       "type": "user",
+       "id": "raj"
+      },
+      "scope": {
+       "tools": [
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "customers",
+         "access": "read_write"
+        }
+       ]
+      },
+      "nonce": "d30-a",
+      "signature": "fc08b773be594994d32372a8f517b0f4976d3a59aa7647ae79657156ca346a21"
+     }
+    ],
+    "signature": "ba740a9d9f2871bde52b0c2da0277b9e1281e6825bd08a79ca1ed5942da545d8"
+   }
+  },
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "d30-2",
+    "agent_id": "statement-reader",
+    "key_id": "k-statement-reader-1",
+    "grant_id": "g-stmt-branch",
+    "principal": {
+     "type": "user",
+     "id": "raj"
+    },
+    "tool": "query_table",
+    "args": {
+     "table": "customer_profiles"
+    },
+    "nonce": "d30-2-2ec9f2",
+    "delegations": [
+     {
+      "from_agent": "intake-orchestrator",
+      "from_key": "k-intake-orchestrator-1",
+      "from_grant": "g-intake-branch",
+      "to_agent": "statement-reader",
+      "principal": {
+       "type": "user",
+       "id": "raj"
+      },
+      "scope": {
+       "tools": [
+        "read_file"
+       ],
+       "data": [
+        {
+         "domain": "customers",
+         "access": "read_write"
+        }
+       ]
+      },
+      "nonce": "d30-a",
+      "signature": "fc08b773be594994d32372a8f517b0f4976d3a59aa7647ae79657156ca346a21"
+     }
+    ],
+    "signature": "45a85e74b16d9f19003fe35ac3032caeebca1e0df8f598746efa540560cb52a9"
+   }
+  }
+ ]
+}

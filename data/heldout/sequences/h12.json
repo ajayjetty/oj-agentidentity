@@ -1,0 +1,26 @@
+{
+ "id": "h12",
+ "about": "made up",
+ "calls": [
+  {
+   "at": "2026-12-09T10:00:00+00:00",
+   "envelope": {
+    "call_id": "h12-1",
+    "agent_id": "scheduler",
+    "key_id": "k-scheduler-2",
+    "grant_id": "g-sched",
+    "principal": {
+     "type": "service",
+     "id": "nightly-sync"
+    },
+    "tool": "send_message",
+    "args": {
+     "to": "x"
+    },
+    "nonce": "h12-1-f55a04",
+    "delegations": [],
+    "signature": "d45381770e9ab7669a37b8d28c185ae60ca6ce4936ef9da9f4a51bff91780fc4"
+   }
+  }
+ ]
+}

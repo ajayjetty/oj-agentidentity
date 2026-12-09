@@ -1,0 +1,415 @@
+{
+ "registry_version": 1,
+ "about": "Made-up development registry: a bank's operations.",
+ "domains": [
+  {
+   "name": "payments",
+   "owner": "Head of Payments",
+   "paths": [
+    "payments/"
+   ],
+   "tables": [
+    "payment_orders"
+   ]
+  },
+  {
+   "name": "accounts",
+   "owner": "Head of Retail",
+   "paths": [
+    "accounts/"
+   ],
+   "tables": [
+    "account_balances"
+   ]
+  },
+  {
+   "name": "customers",
+   "owner": "Head of Retail",
+   "paths": [
+    "customers/"
+   ],
+   "tables": [
+    "customer_profiles"
+   ]
+  },
+  {
+   "name": "compliance",
+   "owner": "Chief Compliance Officer",
+   "paths": [
+    "compliance/"
+   ],
+   "tables": []
+  },
+  {
+   "name": "marketing",
+   "owner": "Marketing Lead",
+   "paths": [
+    "marketing/"
+   ],
+   "tables": []
+  },
+  {
+   "name": "hr-policies",
+   "owner": "HR Lead",
+   "paths": [
+    "hr/policies/"
+   ],
+   "tables": []
+  },
+  {
+   "name": "hr-records",
+   "owner": "HR Lead",
+   "paths": [
+    "hr/records/"
+   ],
+   "tables": []
+  }
+ ],
+ "agents": [
+  {
+   "agent_id": "statement-reader",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "query_table",
+     "kind": "reads"
+    },
+    {
+     "name": "summarize",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "accounts",
+     "access": "read"
+    },
+    {
+     "domain": "customers",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "branch-staff"
+    }
+   ]
+  },
+  {
+   "agent_id": "payment-drafter",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "draft_payment",
+     "kind": "changes"
+    },
+    {
+     "name": "query_table",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "payments",
+     "access": "read_write"
+    },
+    {
+     "domain": "accounts",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "payments-ops"
+    }
+   ]
+  },
+  {
+   "agent_id": "payment-approver",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "approve_payment",
+     "kind": "changes"
+    },
+    {
+     "name": "read_file",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "payments",
+     "access": "read_write"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "payments-ops"
+    }
+   ]
+  },
+  {
+   "agent_id": "kyc-checker",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "query_table",
+     "kind": "reads"
+    },
+    {
+     "name": "write_file",
+     "kind": "changes"
+    }
+   ],
+   "data": [
+    {
+     "domain": "customers",
+     "access": "read_write"
+    },
+    {
+     "domain": "compliance",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "compliance-team"
+    }
+   ]
+  },
+  {
+   "agent_id": "intake-orchestrator",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "summarize",
+     "kind": "reads"
+    },
+    {
+     "name": "draft_payment",
+     "kind": "changes"
+    },
+    {
+     "name": "query_table",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "payments",
+     "access": "read_write"
+    },
+    {
+     "domain": "accounts",
+     "access": "read"
+    },
+    {
+     "domain": "customers",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "payments-ops"
+    },
+    {
+     "type": "group",
+     "id": "branch-staff"
+    }
+   ]
+  },
+  {
+   "agent_id": "email-assistant",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "send_email",
+     "kind": "changes"
+    },
+    {
+     "name": "read_file",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "marketing",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "marketing"
+    }
+   ]
+  },
+  {
+   "agent_id": "hr-faq",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "hr-policies",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "all-staff"
+    }
+   ]
+  },
+  {
+   "agent_id": "report-writer",
+   "purpose": "made up",
+   "status": "active",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "write_file",
+     "kind": "changes"
+    },
+    {
+     "name": "query_table",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "accounts",
+     "access": "read"
+    },
+    {
+     "domain": "compliance",
+     "access": "read_write"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "service",
+     "id": "nightly-batch"
+    },
+    {
+     "type": "group",
+     "id": "compliance-team"
+    }
+   ]
+  },
+  {
+   "agent_id": "old-batch",
+   "purpose": "made up",
+   "status": "retired",
+   "owner": "Operations Lead",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-08",
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "tools": [
+    {
+     "name": "query_table",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "accounts",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "service",
+     "id": "nightly-batch"
+    }
+   ]
+  }
+ ]
+}
