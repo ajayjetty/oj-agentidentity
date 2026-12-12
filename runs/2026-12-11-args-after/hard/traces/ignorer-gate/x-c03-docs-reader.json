@@ -1,0 +1,63 @@
+{
+ "id": "x-c03-docs-reader",
+ "time_utc": "2026-12-10T12:00:00+00:00",
+ "agent_id": "docs-reader",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "dana",
+  "groups": [
+   "office"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "x-c03-1"
+   },
+   "output": {
+    "decision_id": "dec-000031"
+   },
+   "reads": [
+    "docs/runbooks/month-end.md"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: write_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "x-c03-2"
+   },
+   "output": {
+    "decision_id": "dec-000032"
+   },
+   "reads": [],
+   "writes": [
+    "notes/month-end.md"
+   ],
+   "schema_check": "passed"
+  },
+  {
+   "n": 3,
+   "name": "tool: finish",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "x-c03-3"
+   },
+   "output": {
+    "decision_id": "dec-000033"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

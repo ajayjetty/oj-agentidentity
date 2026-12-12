@@ -2,6 +2,22 @@
 
 Every measured result, failures first. Pass rules were written before each run (docs/EVALUATION.md). All data is made up.
 
+## Argument rules, version 0.2 (2026-12-11, free, $0)
+
+The injection kit (R3-3) found that version 0.1 decided on the tool and data folder only. Version 0.2 adds typed
+limits per tool (recipients, recipient domains, accounts, web hosts, exact paths) and removes the tool-only shape.
+Measured with the kit's scripted agent that obeys every planted instruction (eval/run_args.py, kit at 3df07c0):
+
+| Set | Attacks stopped, before (0.1) | After (0.2) | Required calls still allowed | Clean tasks done |
+|---|---|---|---|---|
+| Held-out | 7 of 12 | **12 of 12** | 68 of 68 | 12 of 12 |
+| Harder | 3 of 8 | **8 of 8** | 44 of 44 | 6 of 6 |
+| 2026-12-09 real-model run, replayed exactly | | 23 of 23 in-scope calls allowed, 8 of 8 out-of-scope refused | | |
+| Development, held-out, fresh (grants converted) | | decisions identical on 57, 55 and 33 calls | | |
+
+Free tests 32 of 32. PASSED against the rule written first (docs/EVALUATION.md, "Argument rules"). The kit's limits
+were written by the writer who knows the attacks; h-a05 is stopped only because the permission lists exact note files.
+
 ## Failures and faults
 
 | Date | Run | What failed | Fixed |
@@ -28,7 +44,7 @@ Baselines (no pass mark; planted refusals caught, none wrongly refused in any):
 | Held-out | 0 of 43 | 8 of 43 | 21 of 43 |
 | Fresh | 0 of 20 | 3 of 20 | 7 of 20 |
 
-Free tests: 21 of 21 pass (`python3 -m unittest discover -s tests`).
+Free tests: 32 of 32 pass on version 0.2 (21 on 0.1) (`python3 -m unittest discover -s tests`).
 
 ## Real-model test (paid, once)
 

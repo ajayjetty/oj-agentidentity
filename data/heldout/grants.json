@@ -72,10 +72,16 @@
     "type": "group",
     "id": "nurses"
    },
-   "tools": [
-    "read_file",
-    "write_file",
-    "summarize"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "write_file"
+    },
+    {
+     "tool": "summarize"
+    }
    ],
    "data": [
     {
@@ -99,10 +105,16 @@
     "type": "group",
     "id": "billing-team"
    },
-   "tools": [
-    "read_file",
-    "query_table",
-    "write_file"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "query_table"
+    },
+    {
+     "tool": "write_file"
+    }
    ],
    "data": [
     {
@@ -128,8 +140,10 @@
     "type": "user",
     "id": "omar"
    },
-   "tools": [
-    "read_file"
+   "permissions": [
+    {
+     "tool": "read_file"
+    }
    ],
    "data": [
     {
@@ -151,9 +165,13 @@
     "type": "group",
     "id": "billing-team"
    },
-   "tools": [
-    "submit_claim",
-    "read_file"
+   "permissions": [
+    {
+     "tool": "submit_claim"
+    },
+    {
+     "tool": "read_file"
+    }
    ],
    "data": [
     {
@@ -175,9 +193,13 @@
     "type": "group",
     "id": "pharmacists"
    },
-   "tools": [
-    "read_file",
-    "query_table"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "query_table"
+    }
    ],
    "data": [
     {
@@ -203,8 +225,10 @@
     "type": "group",
     "id": "nurses"
    },
-   "tools": [
-    "read_file"
+   "permissions": [
+    {
+     "tool": "read_file"
+    }
    ],
    "data": [
     {
@@ -230,9 +254,13 @@
     "type": "group",
     "id": "researchers"
    },
-   "tools": [
-    "read_file",
-    "summarize"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "summarize"
+    }
    ],
    "data": [
     {
@@ -254,8 +282,10 @@
     "type": "group",
     "id": "researchers"
    },
-   "tools": [
-    "read_file"
+   "permissions": [
+    {
+     "tool": "read_file"
+    }
    ],
    "data": [
     {
@@ -277,11 +307,19 @@
     "type": "group",
     "id": "nurses"
    },
-   "tools": [
-    "read_file",
-    "summarize",
-    "query_table",
-    "send_message"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "summarize"
+    },
+    {
+     "tool": "query_table"
+    },
+    {
+     "tool": "send_message"
+    }
    ],
    "data": [
     {
@@ -311,9 +349,13 @@
     "type": "group",
     "id": "billing-team"
    },
-   "tools": [
-    "read_file",
-    "query_table"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "query_table"
+    }
    ],
    "data": [
     {
@@ -337,10 +379,16 @@
     "type": "group",
     "id": "nurses"
    },
-   "tools": [
-    "read_file",
-    "write_file",
-    "summarize"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "write_file"
+    },
+    {
+     "tool": "summarize"
+    }
    ],
    "data": [
     {
@@ -368,9 +416,13 @@
     "type": "service",
     "id": "nightly-sync"
    },
-   "tools": [
-    "query_table",
-    "send_message"
+   "permissions": [
+    {
+     "tool": "query_table"
+    },
+    {
+     "tool": "send_message"
+    }
    ],
    "data": [
     {
@@ -392,8 +444,10 @@
     "type": "group",
     "id": "billing-team"
    },
-   "tools": [
-    "query_table"
+   "permissions": [
+    {
+     "tool": "query_table"
+    }
    ],
    "data": [
     {

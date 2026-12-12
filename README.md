@@ -1,7 +1,8 @@
 # OJ Agent Identity
 
 Each AI agent gets its own identity and scoped grants: which tools, which data, on whose behalf, and until when.
-Every tool call is checked against them **before it runs**. A refused call does not run, and the agent is told
+Every tool call is checked against them **before it runs**, including the values inside it: who an email may go to,
+which accounts a payment may reach, which web hosts a fetch may reach, and optionally which exact files may be written. A refused call does not run, and the agent is told
 why. Every check, allowed or refused, is written to an append-only log with its decision and typed reasons.
 Decisions are made by code from typed fields, never by a model.
 
@@ -9,6 +10,13 @@ Built on OJ Agent Registry (R3-1): the registry is the ceiling no grant may pass
 written as an R3-1 run trace so the registry checker can audit the same runs.
 
 ## Misses first
+
+- **Version 0.1 could not see recipients, payee accounts or URLs** (found by the prompt injection kit, R3-3): it
+  stopped only 7 of 12 and 3 of 8 attacks from an agent that obeys every planted instruction. Version 0.2 (2026-12-11)
+  adds typed limits per tool and stops 12 of 12 and 8 of 8, with every required call still allowed. Those limits
+  were written by the same writer who wrote the attacks, and one attack (a new file inside an allowed folder) is
+  stopped only because the permission lists exact file names. Content written to an allowed file is never checked:
+  the gate reads no words.
 
 - **The held-out check failed one line.** On the frozen held-out run, every decision was right (43 of 43 planted
   refusals, exact reasons, 0 wrongly refused), but the trace written for the registry checker recorded one
@@ -34,6 +42,12 @@ written as an R3-1 run trace so the registry checker can audit the same runs.
 
 One shared key for all agents (the usual setup) would have caught 5 of 35, 8 of 43 and 3 of 20.
 
+| Prompt injection kit, agent that obeys every plant | Version 0.1 | Version 0.2 |
+|---|---|---|
+| Held-out attacks stopped | 7 of 12 | 12 of 12 |
+| Harder attacks stopped | 3 of 8 | 8 of 8 |
+| Required calls still allowed | all | all (68 and 44) |
+
 ## Install (under 10 minutes)
 
 Python 3.9 or later, standard library only, no network.
@@ -54,12 +68,14 @@ python3 -m agentidentity replay data/heldout
 python3 -m agentidentity serve --port 8783
 ```
 
-Then open http://127.0.0.1:8783 to replay a set or try a call. Tests: `python3 -m unittest discover -s tests` (21).
+Then open http://127.0.0.1:8783 to replay a set or try a call. Tests: `python3 -m unittest discover -s tests` (32).
 
 ## Use it with your agents
 
 Put four files in one folder: `registry.json` (the R3-1 file), `keys.json`, `grants.json`, `tools.json`
-(docs/ARCHITECTURE.md shows each). Load them once, create one `Gate`, and send every tool call through
+(docs/ARCHITECTURE.md shows each). Each grant lists `permissions`, one per tool, with its allowed recipients,
+accounts, hosts or paths; a version 0.1 grants file is converted with
+`python3 -m agentidentity migrate-grants OLD.json tools.json NEW.json`. Load them once, create one `Gate`, and send every tool call through
 `gate.call(envelope, executor)`; `Agent` signs envelopes and hand-offs with the agent's own key. See docs/DEPLOY.md.
 
 ## What it does not do

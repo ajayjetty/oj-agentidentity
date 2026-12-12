@@ -48,7 +48,9 @@ def agent(aid, tools, data, acts_for, status="active", owner="Operations Lead"):
 
 
 def grant(gid, aid, principal, tools, data, frm=DEC_FROM, until=DEC_TO, status="active", delegate=()):
-    return {"grant_id": gid, "agent_id": aid, "status": status, "principal": principal, "tools": list(tools),
+    # version 0.2 shape: one permission per tool (these worlds' tools take no recipient, account or URL argument)
+    return {"grant_id": gid, "agent_id": aid, "status": status, "principal": principal,
+            "permissions": [{"tool": t} for t in tools],
             "data": [{"domain": d, "access": a} for d, a in data.items()], "valid_from": frm, "valid_until": until,
             "may_delegate_to": list(delegate), "granted_by": "Head of Risk", "granted_on": "2026-12-01"}
 

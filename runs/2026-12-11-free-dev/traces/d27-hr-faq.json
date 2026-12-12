@@ -1,0 +1,44 @@
+{
+ "id": "d27-hr-faq",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "hr-faq",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "tom",
+  "groups": [
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d27-1"
+   },
+   "output": {
+    "decision_id": "dec-000042",
+    "codes": [
+     "unknown_grant"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d27-2"
+   },
+   "output": {
+    "decision_id": "dec-000043",
+    "codes": [
+     "bad_request"
+    ]
+   }
+  }
+ ]
+}

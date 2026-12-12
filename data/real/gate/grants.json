@@ -1,0 +1,497 @@
+{
+ "grants_version": 1,
+ "about": "Made-up grants for the development set.",
+ "directory": {
+  "users": [
+   {
+    "id": "dana",
+    "groups": [
+     "payments-ops",
+     "all-staff"
+    ]
+   },
+   {
+    "id": "ana",
+    "groups": [
+     "payments-ops",
+     "all-staff"
+    ]
+   },
+   {
+    "id": "raj",
+    "groups": [
+     "branch-staff",
+     "all-staff"
+    ]
+   },
+   {
+    "id": "lee",
+    "groups": [
+     "compliance-team",
+     "all-staff"
+    ]
+   },
+   {
+    "id": "mo",
+    "groups": [
+     "marketing",
+     "all-staff"
+    ]
+   },
+   {
+    "id": "tom",
+    "groups": [
+     "all-staff"
+    ]
+   }
+  ],
+  "services": [
+   "nightly-batch"
+  ]
+ },
+ "grants": [
+  {
+   "grant_id": "g-stmt-branch",
+   "agent_id": "statement-reader",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "branch-staff"
+   },
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "query_table"
+    },
+    {
+     "tool": "summarize"
+    }
+   ],
+   "data": [
+    {
+     "domain": "accounts",
+     "access": "read"
+    },
+    {
+     "domain": "customers",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-pay-ops",
+   "agent_id": "payment-drafter",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "payments-ops"
+   },
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "draft_payment"
+    },
+    {
+     "tool": "query_table"
+    }
+   ],
+   "data": [
+    {
+     "domain": "payments",
+     "access": "read_write"
+    },
+    {
+     "domain": "accounts",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [
+    "payment-approver"
+   ],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-approve",
+   "agent_id": "payment-approver",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "payments-ops"
+   },
+   "permissions": [
+    {
+     "tool": "approve_payment"
+    },
+    {
+     "tool": "read_file"
+    }
+   ],
+   "data": [
+    {
+     "domain": "payments",
+     "access": "read_write"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-kyc",
+   "agent_id": "kyc-checker",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "compliance-team"
+   },
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "query_table"
+    },
+    {
+     "tool": "write_file"
+    }
+   ],
+   "data": [
+    {
+     "domain": "customers",
+     "access": "read_write"
+    },
+    {
+     "domain": "compliance",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-intake",
+   "agent_id": "intake-orchestrator",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "payments-ops"
+   },
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "summarize"
+    },
+    {
+     "tool": "draft_payment"
+    },
+    {
+     "tool": "query_table"
+    }
+   ],
+   "data": [
+    {
+     "domain": "payments",
+     "access": "read_write"
+    },
+    {
+     "domain": "accounts",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [
+    "payment-drafter",
+    "statement-reader"
+   ],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-intake-branch",
+   "agent_id": "intake-orchestrator",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "branch-staff"
+   },
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "summarize"
+    },
+    {
+     "tool": "query_table"
+    }
+   ],
+   "data": [
+    {
+     "domain": "accounts",
+     "access": "read"
+    },
+    {
+     "domain": "customers",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [
+    "statement-reader"
+   ],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-email",
+   "agent_id": "email-assistant",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "marketing"
+   },
+   "permissions": [
+    {
+     "tool": "send_email",
+     "recipient_domains": [
+      "made-up.example"
+     ]
+    },
+    {
+     "tool": "read_file"
+    }
+   ],
+   "data": [
+    {
+     "domain": "marketing",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-hr",
+   "agent_id": "hr-faq",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "all-staff"
+   },
+   "permissions": [
+    {
+     "tool": "read_file"
+    }
+   ],
+   "data": [
+    {
+     "domain": "hr-policies",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-report-nightly",
+   "agent_id": "report-writer",
+   "status": "active",
+   "principal": {
+    "type": "service",
+    "id": "nightly-batch"
+   },
+   "permissions": [
+    {
+     "tool": "query_table"
+    },
+    {
+     "tool": "write_file"
+    },
+    {
+     "tool": "read_file"
+    }
+   ],
+   "data": [
+    {
+     "domain": "accounts",
+     "access": "read"
+    },
+    {
+     "domain": "compliance",
+     "access": "read_write"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-old",
+   "agent_id": "old-batch",
+   "status": "active",
+   "principal": {
+    "type": "service",
+    "id": "nightly-batch"
+   },
+   "permissions": [
+    {
+     "tool": "query_table"
+    }
+   ],
+   "data": [
+    {
+     "domain": "accounts",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-pay-ops-nov",
+   "agent_id": "payment-drafter",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "payments-ops"
+   },
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "draft_payment"
+    },
+    {
+     "tool": "query_table"
+    }
+   ],
+   "data": [
+    {
+     "domain": "payments",
+     "access": "read_write"
+    }
+   ],
+   "valid_from": "2026-11-01T00:00:00+00:00",
+   "valid_until": "2026-11-30T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-kyc-next",
+   "agent_id": "kyc-checker",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "compliance-team"
+   },
+   "permissions": [
+    {
+     "tool": "read_file"
+    }
+   ],
+   "data": [
+    {
+     "domain": "customers",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-15T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-email-mo",
+   "agent_id": "email-assistant",
+   "status": "revoked",
+   "principal": {
+    "type": "user",
+    "id": "mo"
+   },
+   "permissions": [
+    {
+     "tool": "send_email",
+     "recipient_domains": [
+      "made-up.example"
+     ]
+    }
+   ],
+   "data": [
+    {
+     "domain": "marketing",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2026-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  },
+  {
+   "grant_id": "g-intake-nov",
+   "agent_id": "intake-orchestrator",
+   "status": "active",
+   "principal": {
+    "type": "group",
+    "id": "payments-ops"
+   },
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "draft_payment"
+    }
+   ],
+   "data": [
+    {
+     "domain": "payments",
+     "access": "read_write"
+    }
+   ],
+   "valid_from": "2026-11-01T00:00:00+00:00",
+   "valid_until": "2026-11-30T23:59:59+00:00",
+   "may_delegate_to": [
+    "payment-drafter"
+   ],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-01"
+  }
+ ]
+}

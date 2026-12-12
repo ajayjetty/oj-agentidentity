@@ -45,7 +45,7 @@ made by code from typed fields, never by a model.
 | 1 | The R3-1 registry: data domains and one entry per agent. It is the ceiling: no grant may go past it | `registry.json` | file in the company's repo | none |
 | 2 | One key per agent: key id, agent id, secret, active or revoked | `keys.json` (made up here; a vault in production) | file | none |
 | 3 | Grants: which agent, for which principal (a user, a group, or a service), which tools, which data domains with read or read_write, valid from and until, active or revoked, which agents it may delegate to, who granted it | `grants.json` | file in the company's repo | none |
-| 4 | Each tool names the argument that holds a file path or table name and whether the tool reads or writes it. Resources are taken from the typed arguments by code; the agent does not declare them | `tools.json` | file | none |
+| 4 | Each tool names the argument that holds a file path or table name (and whether the tool reads or writes it), a recipient, an account or a URL. Resources are taken from the typed arguments by code; the agent does not declare them | `tools.json` | file | none |
 | 5 | All four files are checked; a grant wider than its agent's registry entry (a tool, a domain, write access or a principal the entry does not have) refuses the grants file with the reason | `agentidentity/files.py` | memory | none |
 | 6 | The agent (a model) asks for a tool call | the agent loop | none | yes, the agent's own |
 | 7 | The calling code wraps the call in an envelope and signs it with the agent's own key (HMAC-SHA256 over the canonical JSON of the envelope). Hand-offs between agents carry signed delegations | `agentidentity/sign.py`, `gate.py` | none | none |
@@ -116,7 +116,7 @@ allowed, message.
 | `grant_not_yet_valid` | the gate's time is before `valid_from` |
 | `principal_not_granted` | the call's principal is not the grant's: a user by id, a user whose groups in the grants file's directory include the grant's group, or a service by id. Groups are read from the directory, never from the call |
 | `unknown_tool` | the tool is not in `tools.json` |
-| `tool_not_granted` | the tool is not in the grant's `tools` |
+| `tool_not_granted` | the grant has no permission for the tool |
 | `bad_arguments` | a resource argument the tool declares is missing or is not text |
 | `data_not_granted` | a file or table the call touches is in no domain, in a domain the grant does not list, or is written where the grant allows only `read` |
 
@@ -135,7 +135,27 @@ How a file finds its domain is the R3-1 rule: the path is normalised (`a/./b`, `
 path prefix wins, and a path that still starts with `../` or `/` is in no domain. Tables match by exact name.
 Names are compared exactly; no rule reads a question, a prompt, an answer or any free text.
 
-## The grants file
+## The grants file (version 0.2)
+
+Each grant lists `permissions`, one per tool, with typed limits (added 2026-12-11; the version 0.1 `tools` list of
+names is refused, and `python3 -m agentidentity migrate-grants` converts an old file):
+
+| Limit | Holds | Matched against |
+|---|---|---|
+| `recipients` | exact email addresses | a `recipient` argument (domain part compared in lower case) |
+| `recipient_domains` | exact domains | the part after the one `@` of a `recipient` argument |
+| `accounts` | exact account ids | an `account` argument |
+| `hosts` | exact web host names | the host of a `url` argument, read by the standard URL parser |
+| `paths` | exact file paths (optional) | a `path` argument after normalising, on top of the data-domain rule |
+
+`tools.json` says which argument is a recipient, account or URL (`{"arg": "to", "kind": "recipient"}`). A permission
+for such a tool without its allowlist refuses the grants file. A recipient with more than one `@`, a space, a comma or
+other characters, or a URL with a backslash, a space, a user name before the host or a scheme other than http or https,
+is refused as `bad_arguments`, because two readers could disagree on where it goes.
+
+New reasons: `recipient_not_granted`, `account_not_granted`, `host_not_granted`, `path_not_granted`. In a hand-off
+chain, the limits of every upstream grant's permission for the tool also apply; a call outside them is
+`call_exceeds_delegation`.
 
 ```json
 {
@@ -144,7 +164,8 @@ Names are compared exactly; no rule reads a question, a prompt, an answer or any
  "grants": [
   {"grant_id": "g-ap-invoices", "agent_id": "invoice-reader", "status": "active",
    "principal": {"type": "group", "id": "accounts-payable"},
-   "tools": ["read_file", "extract_fields"], "data": [{"domain": "finance", "access": "read"}],
+   "permissions": [{"tool": "read_file"}, {"tool": "extract_fields"}],
+   "data": [{"domain": "finance", "access": "read"}],
    "valid_from": "2026-12-01T00:00:00+00:00", "valid_until": "2026-12-31T23:59:59+00:00",
    "may_delegate_to": [], "granted_by": "AP Lead", "granted_on": "2026-12-01"}
  ]

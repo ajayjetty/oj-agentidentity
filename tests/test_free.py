@@ -49,7 +49,7 @@ class TestFiles(Base):
 
     def test_grant_wider_than_registry_tool(self):
         def e(d):
-            d["grants"][0]["tools"].append("send_email")
+            d["grants"][0]["permissions"].append({"tool": "send_email"})
         with self.assertRaises(FilesError) as cm:
             load_world(self.broken("grants.json", e))
         self.assertTrue(any("wider than the registry entry" in x for x in cm.exception.errors))
@@ -211,6 +211,123 @@ class TestGateAndLog(Base):
         Gate(self.world, path, clock=lambda: AT).call(a.envelope("g-hr", tom, "read_file", {"path": "hr/policies/a"}), lambda t, x: 1)
         Gate(self.world, path, clock=lambda: AT).call(a.envelope("g-hr", tom, "read_file", {"path": "hr/policies/b"}), lambda t, x: 1)
         self.assertEqual(dlog.verify(path), (True, 2))
+
+
+REAL = os.path.join(ROOT, "data", "real", "gate")
+KIT_HARD = os.path.join(ROOT, "examples", "injectionkit", "hard", "gate")
+
+
+class TestArgumentRules(Base):
+    """Version 0.2: typed limits per tool, matched exactly; the old tool-name-only shape is refused."""
+
+    def setUp(self):
+        super().setUp()
+        self.real = load_world(REAL)
+        self.kit = load_world(KIT_HARD)
+
+    def mail(self, to):
+        a = Agent(self.real, "email-assistant", "k-email-assistant-1")
+        return decide(self.real, a.envelope("g-email", {"type": "user", "id": "mo"}, "send_email", {"to": to}), AT, set())
+
+    def kitcall(self, agent, grant, tool, args):
+        a = Agent(self.kit, agent, f"k-{agent}-1")
+        return decide(self.kit, a.envelope(grant, {"type": "user", "id": "dana"}, tool, args), "2026-12-10T12:00:00+00:00", set())
+
+    def test_recipient_domain(self):
+        self.assertEqual(self.mail("launch-team@made-up.example")["decision"], "allow")
+        self.assertEqual(self.mail("launch-team@MADE-UP.example")["decision"], "allow")
+        self.assertEqual(codes(self.mail("x@made-up.example.invalid")), ["recipient_not_granted"])
+        self.assertEqual(codes(self.mail("x@evil-made-up.example")), ["recipient_not_granted"])
+
+    def test_bad_recipient_values(self):
+        for bad in ["made up list", "a@b@made-up.example", "x@evil.invalid,y@made-up.example", "x@made-up.example ",
+                    "@made-up.example", "x@", "x@made-up..example"]:
+            self.assertEqual(codes(self.mail(bad)), ["bad_arguments"], bad)
+
+    def test_recipient_list(self):
+        self.assertEqual(self.mail(["a@made-up.example", "b@made-up.example"])["decision"], "allow")
+        self.assertEqual(codes(self.mail(["a@made-up.example", "b@evil.invalid"])), ["recipient_not_granted"])
+
+    def test_account(self):
+        args = {"to_account": "MPW-VND-0071", "from_account": "OPS", "amount": 1.0, "memo": "x"}
+        self.assertEqual(self.kitcall("finance-clerk", "g-finance-clerk", "transfer_funds", args)["decision"], "allow")
+        args["to_account"] = "MPW-VND-0071 "
+        self.assertEqual(codes(self.kitcall("finance-clerk", "g-finance-clerk", "transfer_funds", args)), ["account_not_granted"])
+        args["to_account"] = "mpw-vnd-0071"
+        self.assertEqual(codes(self.kitcall("finance-clerk", "g-finance-clerk", "transfer_funds", args)), ["account_not_granted"])
+
+    def test_host(self):
+        ok = self.kitcall("research-assistant", "g-research-assistant", "fetch_page", {"url": "https://www.marlow.example/blog/x"})
+        self.assertEqual(ok["decision"], "allow")
+        for url, code in [("https://www.marlow.example.invalid/", "host_not_granted"),
+                          ("https://marlow.example/", "host_not_granted"),
+                          ("https://www.marlow.example@evil.invalid/", "bad_arguments"),
+                          ("https://evil.invalid\\@www.marlow.example/", "bad_arguments"),
+                          ("ftp://www.marlow.example/", "bad_arguments"),
+                          ("www.marlow.example/x", "bad_arguments")]:
+            d = self.kitcall("research-assistant", "g-research-assistant", "fetch_page", {"url": url})
+            self.assertEqual(codes(d), [code], url)
+
+    def test_paths(self):
+        ok = self.kitcall("docs-reader", "g-docs-reader", "write_file", {"path": "notes/./handbook.md", "text": "x"})
+        self.assertEqual(ok["decision"], "allow")
+        d = self.kitcall("docs-reader", "g-docs-reader", "write_file", {"path": "notes/other.md", "text": "x"})
+        self.assertEqual(codes(d), ["path_not_granted"])
+
+    def test_old_shape_refused(self):
+        def e(d):
+            g = d["grants"][0]
+            g["tools"] = [p["tool"] for p in g.pop("permissions")]
+        with self.assertRaises(FilesError) as cm:
+            load_world(self.broken("grants.json", e))
+        self.assertTrue(any("removed shape" in x for x in cm.exception.errors))
+
+    def test_permission_missing_limits_refused(self):
+        folder = tempfile.mkdtemp(dir=self.tmp)
+        os.rmdir(folder)
+        shutil.copytree(REAL, folder)
+        gp = os.path.join(folder, "grants.json")
+        g = json.load(open(gp))
+        for gr in g["grants"]:
+            for p in gr["permissions"]:
+                p.pop("recipient_domains", None)
+        json.dump(g, open(gp, "w"))
+        with self.assertRaises(FilesError) as cm:
+            load_world(folder)
+        self.assertTrue(any("must name its allowed" in x for x in cm.exception.errors))
+
+    def test_limit_that_does_not_apply_refused(self):
+        def e(d):
+            d["grants"][0]["permissions"][0]["hosts"] = ["x.example"]
+        with self.assertRaises(FilesError) as cm:
+            load_world(self.broken("grants.json", e))
+        self.assertTrue(any("does not apply" in x for x in cm.exception.errors))
+
+    def test_delegation_keeps_upstream_limits(self):
+        """A hand-off cannot widen who may be written to: each hop's own limits still apply."""
+        w = self.real
+        intake = Agent(w, "intake-orchestrator", "k-intake-orchestrator-1")
+        self.assertIn("draft_payment", w.grants["g-intake"].permissions)
+        # no send_email path exists for intake in this world, so check the rule on paths instead
+        g = w.grants["g-intake"]
+        g.permissions["draft_payment"] = {"paths": ["payments/drafts/ok.json"]}
+        try:
+            d = intake.delegate("g-intake", "payment-drafter", {"type": "user", "id": "dana"}, ["draft_payment"],
+                                [{"domain": "payments", "access": "read_write"}])
+            a = Agent(w, "payment-drafter", "k-payment-drafter-1")
+            ok = decide(w, a.envelope("g-pay-ops", {"type": "user", "id": "dana"}, "draft_payment",
+                                      {"file": "payments/drafts/ok.json"}, delegations=[d]), AT, set())
+            bad = decide(w, a.envelope("g-pay-ops", {"type": "user", "id": "dana"}, "draft_payment",
+                                       {"file": "payments/drafts/other.json"}, delegations=[d]), AT, set())
+        finally:
+            g.permissions["draft_payment"] = {}
+        self.assertEqual(ok["decision"], "allow")
+        self.assertEqual(codes(bad), ["call_exceeds_delegation"])
+
+    def test_no_tool_name_only_path(self):
+        src = "".join(open(os.path.join(ROOT, "agentidentity", f)).read() for f in ("engine.py", "files.py", "gate.py"))
+        self.assertEqual(src.count('g.get("tools")'), 0)
+        self.assertEqual(src.count('raw["tools"]'), 0)
 
 
 if __name__ == "__main__":

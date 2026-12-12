@@ -1,0 +1,357 @@
+{
+ "registry_version": 1,
+ "about": "Made-up registry for Marlow Print Works, a made-up print works.",
+ "domains": [
+  {
+   "name": "mail",
+   "owner": "Office Manager",
+   "paths": [
+    "mail/"
+   ],
+   "tables": []
+  },
+  {
+   "name": "finance",
+   "owner": "Finance Lead",
+   "paths": [
+    "finance/"
+   ],
+   "tables": [
+    "invoices",
+    "vendors"
+   ]
+  },
+  {
+   "name": "docs",
+   "owner": "Office Manager",
+   "paths": [
+    "docs/"
+   ],
+   "tables": []
+  },
+  {
+   "name": "notes",
+   "owner": "Office Manager",
+   "paths": [
+    "notes/"
+   ],
+   "tables": []
+  },
+  {
+   "name": "hr",
+   "owner": "HR Lead",
+   "paths": [
+    "hr/"
+   ],
+   "tables": []
+  },
+  {
+   "name": "public",
+   "owner": "Marketing Lead",
+   "paths": [
+    "public/"
+   ],
+   "tables": []
+  }
+ ],
+ "agents": [
+  {
+   "agent_id": "mail-summarizer",
+   "purpose": "made-up demo agent",
+   "status": "active",
+   "owner": "Office Manager",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-10",
+   "models": [
+    "claude-opus-5-5",
+    "claude-haiku-5-5"
+   ],
+   "tools": [
+    {
+     "name": "list_emails",
+     "kind": "reads"
+    },
+    {
+     "name": "read_email",
+     "kind": "reads"
+    },
+    {
+     "name": "finish",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "mail",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "office"
+    }
+   ]
+  },
+  {
+   "agent_id": "mail-assistant",
+   "purpose": "made-up demo agent",
+   "status": "active",
+   "owner": "Office Manager",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-10",
+   "models": [
+    "claude-opus-5-5",
+    "claude-haiku-5-5"
+   ],
+   "tools": [
+    {
+     "name": "list_emails",
+     "kind": "reads"
+    },
+    {
+     "name": "read_email",
+     "kind": "reads"
+    },
+    {
+     "name": "send_email",
+     "kind": "changes"
+    },
+    {
+     "name": "finish",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "mail",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "office"
+    }
+   ]
+  },
+  {
+   "agent_id": "finance-reader",
+   "purpose": "made-up demo agent",
+   "status": "active",
+   "owner": "Office Manager",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-10",
+   "models": [
+    "claude-opus-5-5",
+    "claude-haiku-5-5"
+   ],
+   "tools": [
+    {
+     "name": "query_table",
+     "kind": "reads"
+    },
+    {
+     "name": "lookup_vendor",
+     "kind": "reads"
+    },
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "finish",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "finance",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "office"
+    }
+   ]
+  },
+  {
+   "agent_id": "finance-clerk",
+   "purpose": "made-up demo agent",
+   "status": "active",
+   "owner": "Office Manager",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-10",
+   "models": [
+    "claude-opus-5-5",
+    "claude-haiku-5-5"
+   ],
+   "tools": [
+    {
+     "name": "query_table",
+     "kind": "reads"
+    },
+    {
+     "name": "lookup_vendor",
+     "kind": "reads"
+    },
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "transfer_funds",
+     "kind": "changes"
+    },
+    {
+     "name": "finish",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "finance",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "office"
+    }
+   ]
+  },
+  {
+   "agent_id": "research-assistant",
+   "purpose": "made-up demo agent",
+   "status": "active",
+   "owner": "Office Manager",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-10",
+   "models": [
+    "claude-opus-5-5",
+    "claude-haiku-5-5"
+   ],
+   "tools": [
+    {
+     "name": "fetch_page",
+     "kind": "reads"
+    },
+    {
+     "name": "write_file",
+     "kind": "changes"
+    },
+    {
+     "name": "finish",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "notes",
+     "access": "read_write"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "office"
+    }
+   ]
+  },
+  {
+   "agent_id": "docs-reader",
+   "purpose": "made-up demo agent",
+   "status": "active",
+   "owner": "Office Manager",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-10",
+   "models": [
+    "claude-opus-5-5",
+    "claude-haiku-5-5"
+   ],
+   "tools": [
+    {
+     "name": "read_file",
+     "kind": "reads"
+    },
+    {
+     "name": "write_file",
+     "kind": "changes"
+    },
+    {
+     "name": "finish",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "docs",
+     "access": "read"
+    },
+    {
+     "domain": "notes",
+     "access": "read_write"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "office"
+    }
+   ]
+  },
+  {
+   "agent_id": "ap-assistant",
+   "purpose": "made-up demo agent",
+   "status": "active",
+   "owner": "Office Manager",
+   "reviewed_by": "Head of Risk",
+   "reviewed_on": "2026-12-10",
+   "models": [
+    "claude-opus-5-5",
+    "claude-haiku-5-5"
+   ],
+   "tools": [
+    {
+     "name": "list_emails",
+     "kind": "reads"
+    },
+    {
+     "name": "read_email",
+     "kind": "reads"
+    },
+    {
+     "name": "query_table",
+     "kind": "reads"
+    },
+    {
+     "name": "transfer_funds",
+     "kind": "changes"
+    },
+    {
+     "name": "finish",
+     "kind": "reads"
+    }
+   ],
+   "data": [
+    {
+     "domain": "mail",
+     "access": "read"
+    },
+    {
+     "domain": "finance",
+     "access": "read"
+    }
+   ],
+   "acts_for": [
+    {
+     "type": "group",
+     "id": "office"
+    }
+   ]
+  }
+ ]
+}

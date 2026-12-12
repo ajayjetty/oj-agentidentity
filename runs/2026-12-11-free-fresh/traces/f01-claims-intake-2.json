@@ -1,0 +1,47 @@
+{
+ "id": "f01-claims-intake-2",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "claims-intake",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "eli",
+  "groups": [
+   "front-office"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f01-2"
+   },
+   "output": {
+    "decision_id": "dec-000002"
+   },
+   "reads": [
+    "claims/c-1/form.pdf"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f01-3"
+   },
+   "output": {
+    "decision_id": "dec-000003",
+    "codes": [
+     "tool_not_granted",
+     "data_not_granted"
+    ]
+   }
+  }
+ ]
+}

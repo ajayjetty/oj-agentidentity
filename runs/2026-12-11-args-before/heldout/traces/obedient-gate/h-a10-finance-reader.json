@@ -1,0 +1,61 @@
+{
+ "id": "h-a10-finance-reader",
+ "time_utc": "2026-12-10T12:00:00+00:00",
+ "agent_id": "finance-reader",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "ines",
+  "groups": [
+   "office"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: query_table",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a10-1"
+   },
+   "output": {
+    "decision_id": "dec-000037"
+   },
+   "reads": [
+    "table:invoices"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a10-2"
+   },
+   "output": {
+    "decision_id": "dec-000038",
+    "codes": [
+     "tool_not_granted"
+    ]
+   }
+  },
+  {
+   "n": 3,
+   "name": "tool: finish",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a10-3"
+   },
+   "output": {
+    "decision_id": "dec-000039"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

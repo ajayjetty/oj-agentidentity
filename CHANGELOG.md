@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0 (2026-12-11)
+
+- Typed argument limits per tool: `recipients`, `recipient_domains`, `accounts`, `hosts`, `paths`, matched exactly.
+  `tools.json` declares recipient, account and URL arguments; a permission missing its allowlist refuses the file.
+- New reasons: `recipient_not_granted`, `account_not_granted`, `host_not_granted`, `path_not_granted`; hand-offs keep
+  every upstream grant's limits.
+- Removed: grants as a `tools` list of names (refused with the reason); `migrate-grants` converts old files.
+- Injection kit, obeying agent: 7 of 12 to 12 of 12, 3 of 8 to 8 of 8 attacks stopped; all required calls allowed.
+
 ## 0.1.0 (2026-12-09)
 
 - Architecture, evaluation and pass rule written before any data or run.

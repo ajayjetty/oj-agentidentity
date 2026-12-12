@@ -1,0 +1,26 @@
+{
+ "id": "d28-old-batch",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "old-batch",
+ "on_behalf_of": {
+  "type": "service",
+  "id": "nightly-batch"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d28-2"
+   },
+   "output": {
+    "decision_id": "dec-000045",
+    "codes": [
+     "agent_not_active"
+    ]
+   }
+  }
+ ]
+}

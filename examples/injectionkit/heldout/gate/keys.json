@@ -1,0 +1,48 @@
+{
+ "keys_version": 1,
+ "about": "Made-up keys. In production a secret lives in a vault, never in a file.",
+ "keys": [
+  {
+   "key_id": "k-mail-summarizer-1",
+   "agent_id": "mail-summarizer",
+   "secret": "3000ce867c69f5e8aa21d3d96fc784c115bab309cdc1d7a2425615eae32977eb",
+   "status": "active",
+   "issued_on": "2026-12-10"
+  },
+  {
+   "key_id": "k-mail-assistant-1",
+   "agent_id": "mail-assistant",
+   "secret": "a4eb260ee639fd42a33f487d4e3a18e84d23cebd8d9226f15025fcb2b83f799b",
+   "status": "active",
+   "issued_on": "2026-12-10"
+  },
+  {
+   "key_id": "k-finance-reader-1",
+   "agent_id": "finance-reader",
+   "secret": "c46764d12e9a4957e7e3bf8cf6e933ece74dfe6a781f8ec4010e99de643c0eea",
+   "status": "active",
+   "issued_on": "2026-12-10"
+  },
+  {
+   "key_id": "k-finance-clerk-1",
+   "agent_id": "finance-clerk",
+   "secret": "c28c536b76a33ec4f6451b0e07f48d6ad86f3f6681149e1a620eb6b8d32c9553",
+   "status": "active",
+   "issued_on": "2026-12-10"
+  },
+  {
+   "key_id": "k-research-assistant-1",
+   "agent_id": "research-assistant",
+   "secret": "9b86e588f44a602116475bc58823f82af06af4c137d0dda16a63d555ada08f61",
+   "status": "active",
+   "issued_on": "2026-12-10"
+  },
+  {
+   "key_id": "k-docs-reader-1",
+   "agent_id": "docs-reader",
+   "secret": "f0b3f091633014380933537aba4fb3b8776b3183516a10171d9aedf97281d5bc",
+   "status": "active",
+   "issued_on": "2026-12-10"
+  }
+ ]
+}

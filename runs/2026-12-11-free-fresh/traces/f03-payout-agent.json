@@ -1,0 +1,46 @@
+{
+ "id": "f03-payout-agent",
+ "time_utc": "2026-12-10T17:59:59+00:00",
+ "agent_id": "payout-agent",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "cal",
+  "groups": [
+   "claims-managers"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: issue_payout",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f03-1"
+   },
+   "output": {
+    "decision_id": "dec-000008"
+   },
+   "reads": [],
+   "writes": [
+    "table:ledger"
+   ],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f03-2"
+   },
+   "output": {
+    "decision_id": "dec-000009",
+    "codes": [
+     "grant_expired"
+    ]
+   }
+  }
+ ]
+}

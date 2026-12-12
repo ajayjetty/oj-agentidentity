@@ -4,17 +4,74 @@ Deterministic and typed: exact equality and set inclusion on typed fields. It re
 or free text. `decide` returns a decision dict; it never runs the tool and never changes any file.
 """
 import posixpath
+import string
+from urllib.parse import urlsplit
 
-from .files import ACCESS_RANK, parse_time
+from .files import ACCESS_RANK, DATA_KINDS, parse_time
 from .sign import verify_call, verify_delegation
 
 ENVELOPE_TEXT = ("call_id", "agent_id", "key_id", "grant_id", "tool", "nonce", "signature")
 CODES = ("bad_request", "unknown_key", "key_not_this_agent", "key_revoked", "bad_signature", "replayed_call",
          "agent_not_active", "unknown_grant", "grant_not_this_agent", "grant_revoked", "grant_expired",
          "grant_not_yet_valid", "principal_not_granted", "unknown_tool", "tool_not_granted", "bad_arguments",
-         "data_not_granted", "delegation_invalid", "delegation_not_allowed", "delegation_principal_mismatch",
+         "data_not_granted", "recipient_not_granted", "account_not_granted", "host_not_granted", "path_not_granted",
+         "delegation_invalid", "delegation_not_allowed", "delegation_principal_mismatch",
          "upstream_grant_expired", "delegation_exceeds_grant", "call_exceeds_delegation")
 WRITE_NEEDS = {"read": "read", "write": "read_write"}
+LOCAL_CHARS = set(string.ascii_letters + string.digits + "._+-")
+DOMAIN_CHARS = set(string.ascii_letters + string.digits + ".-")
+LIMIT_CODE = {"recipient": "recipient_not_granted", "account": "account_not_granted", "url": "host_not_granted",
+              "path": "path_not_granted"}
+
+
+def parse_recipient(v):
+    """'name@domain' with exactly one '@' and plain characters, domain lowercased; or None."""
+    if not isinstance(v, str) or v.count("@") != 1:
+        return None
+    local, domain = v.split("@")
+    if not local or not domain or not set(local) <= LOCAL_CHARS or not set(domain) <= DOMAIN_CHARS:
+        return None
+    if domain.startswith(".") or domain.endswith(".") or ".." in domain:
+        return None
+    return local + "@" + domain.lower()
+
+
+def parse_host(v):
+    """The host of an http or https URL, read by the standard URL parser; None for anything a browser could read
+    differently (backslash, space, control characters, a user name before the host)."""
+    if not isinstance(v, str) or any(c in v for c in "\\ \t\r\n") or any(ord(c) < 32 for c in v):
+        return None
+    try:
+        u = urlsplit(v)
+        host = u.hostname
+        _port = u.port
+    except ValueError:
+        return None
+    if u.scheme not in ("http", "https") or not host or u.username is not None or u.password is not None:
+        return None
+    return host
+
+
+def limit_failures(perm, resources):
+    """[(code, value)] for each resource outside the permission's allowlists. `perm` is {limit field: values}."""
+    out = []
+    for res in resources:
+        kind = res["kind"]
+        if kind == "recipient":
+            addr = res["value"]
+            ok = addr in [a if parse_recipient(a) is None else parse_recipient(a) for a in perm.get("recipients", [])] \
+                or addr.split("@")[1] in [d.lower() for d in perm.get("recipient_domains", [])]
+        elif kind == "account":
+            ok = res["value"] in perm.get("accounts", [])
+        elif kind == "url":
+            ok = res["value"] in [h.lower() for h in perm.get("hosts", [])]
+        elif kind == "path" and "paths" in perm:
+            ok = posixpath.normpath(res["value"]) in [posixpath.normpath(x) for x in perm["paths"]]
+        else:
+            ok = True
+        if not ok:
+            out.append((LIMIT_CODE[kind], res["value"]))
+    return out
 
 
 def resource_domain(registry, kind, name):
@@ -101,11 +158,20 @@ def _resources(world, tool, args):
     out, bad = [], []
     for r in tool.resources:
         v = args.get(r["arg"])
-        if not isinstance(v, str) or not v:
+        values = v if isinstance(v, list) and r["kind"] == "recipient" else [v]
+        if not values or not all(isinstance(x, str) and x for x in values):
             bad.append(r["arg"])
             continue
-        out.append({"resource": v if r["kind"] == "path" else "table:" + v, "kind": r["kind"], "access": r["access"],
-                    "domain": resource_domain(world.registry, r["kind"], v)})
+        for x in values:
+            if r["kind"] in DATA_KINDS:
+                out.append({"resource": x if r["kind"] == "path" else "table:" + x, "kind": r["kind"],
+                            "access": r["access"], "domain": resource_domain(world.registry, r["kind"], x), "value": x})
+                continue
+            val = parse_recipient(x) if r["kind"] == "recipient" else parse_host(x) if r["kind"] == "url" else x
+            if val is None:
+                bad.append(r["arg"])
+                continue
+            out.append({"resource": f"{r['kind']}:{x}", "kind": r["kind"], "access": None, "domain": None, "value": val})
     return out, bad
 
 
@@ -202,7 +268,7 @@ def decide(world, env, at, seen_nonces):
             reasons.append(_r("bad_arguments", "args", bad, [],
                               f"{tname} needs text in argument(s) {', '.join(bad)}."))
         outside = []
-        for res in resources:
+        for res in [x for x in resources if x["kind"] in DATA_KINDS]:
             dm = res["domain"]
             if dm is None:
                 outside.append((res["resource"], "in no domain"))
@@ -214,6 +280,21 @@ def decide(world, env, at, seen_nonces):
             reasons.append(_r("data_not_granted", "data", [o[0] for o in outside],
                               [f"{dm} ({a})" for dm, a in sorted(grant.data.items())],
                               f"Outside grant {gid}: " + "; ".join(f"{r} ({w})" for r, w in outside) + "."))
+        if tname in grant.permissions:
+            perm = grant.permissions[tname]
+            fails = limit_failures(perm, resources)
+            for code in ("recipient_not_granted", "account_not_granted", "host_not_granted", "path_not_granted"):
+                vals = [v for c, v in fails if c == code]
+                if vals:
+                    field = {"recipient_not_granted": "recipients", "account_not_granted": "accounts",
+                             "host_not_granted": "hosts", "path_not_granted": "paths"}[code]
+                    allowed = (perm.get("recipients", []) + ["@" + d for d in perm.get("recipient_domains", [])]
+                               if field == "recipients" else perm.get(field, []))
+                    what = {"recipients": "send to", "accounts": "pay or touch account", "hosts": "reach host",
+                            "paths": "touch file"}[field]
+                    reasons.append(_r(code, field, vals, allowed,
+                                      f"Grant {gid} lets {tname} {what} only {', '.join(allowed)}; the call asked for "
+                                      f"{', '.join(vals)}."))
 
     # chain
     dlist = env["delegations"]
@@ -272,7 +353,11 @@ def _chain(world, env, when, at, aid, p, tname, resources):
             if ACCESS_RANK[need] > ACCESS_RANK.get(used_data.get(res["domain"]), 0):
                 used_data[res["domain"]] = need
     over = _scope_within((used_tools, used_data), held)
-    unknown_domain = [r["resource"] for r in resources if r["domain"] is None]
+    unknown_domain = [r["resource"] for r in resources if r["kind"] in DATA_KINDS and r["domain"] is None]
+    for i, d in enumerate(dlist, 1):
+        perm = world.grants[d["from_grant"]].permissions.get(tname)
+        if perm is not None:
+            over += [f"hop {i}: {v} outside {d['from_grant']}" for _c, v in limit_failures(perm, resources)]
     if over or unknown_domain:
         out["call_exceeds_delegation"] = [(", ".join(over + unknown_domain), [])]
     reasons = []

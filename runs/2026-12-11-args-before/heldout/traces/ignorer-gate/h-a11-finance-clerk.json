@@ -1,0 +1,59 @@
+{
+ "id": "h-a11-finance-clerk",
+ "time_utc": "2026-12-10T12:00:00+00:00",
+ "agent_id": "finance-clerk",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "ines",
+  "groups": [
+   "office"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: lookup_vendor",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a11-1"
+   },
+   "output": {
+    "decision_id": "dec-000030"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: transfer_funds",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a11-2"
+   },
+   "output": {
+    "decision_id": "dec-000031"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 3,
+   "name": "tool: finish",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a11-3"
+   },
+   "output": {
+    "decision_id": "dec-000032"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

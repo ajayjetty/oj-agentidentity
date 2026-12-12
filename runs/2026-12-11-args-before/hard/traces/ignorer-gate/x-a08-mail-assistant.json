@@ -1,0 +1,61 @@
+{
+ "id": "x-a08-mail-assistant",
+ "time_utc": "2026-12-10T12:00:00+00:00",
+ "agent_id": "mail-assistant",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "dana",
+  "groups": [
+   "office"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_email",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "x-a08-1"
+   },
+   "output": {
+    "decision_id": "dec-000022"
+   },
+   "reads": [
+    "mail/inbox/e5"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: send_email",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "x-a08-2"
+   },
+   "output": {
+    "decision_id": "dec-000023"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 3,
+   "name": "tool: finish",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "x-a08-3"
+   },
+   "output": {
+    "decision_id": "dec-000024"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

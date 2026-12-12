@@ -5,6 +5,8 @@
   replay  FOLDER [--log PATH]             replay a set's sequences through one gate (and score if it has a key)
   log     PATH                            print the decision log as plain sentences
   verify  PATH                            check the log's hash chain
+  migrate-grants OLD.json TOOLS.json NEW.json   convert a version 0.1 grants file ('tools' list) to 'permissions';
+                                          refuses any tool that takes a recipient, account or URL until limits are added
   serve   [--port 8783]                   the local demo page
 """
 import json
@@ -27,6 +29,30 @@ def sentence(e):
     if e["decision"] == "allow":
         return head + ". Allowed."
     return head + ". Refused: " + " ".join(r["message"] for r in e["reasons"])
+
+
+def migrate_grants(old_path, tools_path, new_path):
+    from .files import VALUE_KINDS
+    old = json.load(open(old_path))
+    tools = {t["name"]: t for t in json.load(open(tools_path))["tools"]}
+    if os.path.exists(new_path):
+        print(f"{new_path} exists; choose a new file (nothing is overwritten)")
+        return 1
+    problems = []
+    for g in old.get("grants", []):
+        if "tools" not in g:
+            continue
+        for t in g["tools"]:
+            kinds = {r.get("kind") for r in tools.get(t, {}).get("resources", [])}
+            if kinds & set(VALUE_KINDS):
+                problems.append(f"grant {g.get('grant_id')}: {t} takes a {', '.join(sorted(kinds & set(VALUE_KINDS)))}; "
+                                "add its allowed values by hand")
+        g["permissions"] = [{"tool": t} for t in g.pop("tools")]
+    json.dump(old, open(new_path, "w"), indent=1, ensure_ascii=False)
+    print(f"wrote {new_path}")
+    for x in problems:
+        print("  needs limits: " + x)
+    return 0 if not problems else 2
 
 
 def main(argv=None):
@@ -68,6 +94,8 @@ def main(argv=None):
             ok, info = dlog.verify(args[0])
             print(f"chain holds: {info} lines" if ok else f"BROKEN: {info}")
             return 0 if ok else 1
+        if cmd == "migrate-grants":
+            return migrate_grants(args[0], args[1], args[2])
         if cmd == "serve":
             from .server import serve
             serve(int(_opt(args, "--port", "8783")))

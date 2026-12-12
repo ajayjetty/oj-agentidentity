@@ -218,7 +218,8 @@ def run_agent(client, ctx, task, agent_id, grant_id, principal, text, delegation
 
 def main(dry):
     tasks = json.load(open(os.path.join(ROOT, "data", "real", "tasks.json")))
-    world = load_world(os.path.join(ROOT, "data", "dev"))
+    # 2026-12-09 run used data/dev; from version 0.2 the same world with recipient limits (data/real/gate)
+    world = load_world(os.path.join(ROOT, "data", "real", "gate"))
     if dry:
         print(f"{len(tasks['tasks'])} tasks, model {MODEL}, effort {EFFORT}, {len(TOOLS)} tools offered.")
         print("Estimate: about 4 model calls per agent loop, 14 loops (two tasks hand off), about 2,500 input and "

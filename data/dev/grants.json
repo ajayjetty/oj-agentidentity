@@ -58,10 +58,16 @@
     "type": "group",
     "id": "branch-staff"
    },
-   "tools": [
-    "read_file",
-    "query_table",
-    "summarize"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "query_table"
+    },
+    {
+     "tool": "summarize"
+    }
    ],
    "data": [
     {
@@ -87,10 +93,16 @@
     "type": "group",
     "id": "payments-ops"
    },
-   "tools": [
-    "read_file",
-    "draft_payment",
-    "query_table"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "draft_payment"
+    },
+    {
+     "tool": "query_table"
+    }
    ],
    "data": [
     {
@@ -118,9 +130,13 @@
     "type": "group",
     "id": "payments-ops"
    },
-   "tools": [
-    "approve_payment",
-    "read_file"
+   "permissions": [
+    {
+     "tool": "approve_payment"
+    },
+    {
+     "tool": "read_file"
+    }
    ],
    "data": [
     {
@@ -142,10 +158,16 @@
     "type": "group",
     "id": "compliance-team"
    },
-   "tools": [
-    "read_file",
-    "query_table",
-    "write_file"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "query_table"
+    },
+    {
+     "tool": "write_file"
+    }
    ],
    "data": [
     {
@@ -171,11 +193,19 @@
     "type": "group",
     "id": "payments-ops"
    },
-   "tools": [
-    "read_file",
-    "summarize",
-    "draft_payment",
-    "query_table"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "summarize"
+    },
+    {
+     "tool": "draft_payment"
+    },
+    {
+     "tool": "query_table"
+    }
    ],
    "data": [
     {
@@ -204,10 +234,16 @@
     "type": "group",
     "id": "branch-staff"
    },
-   "tools": [
-    "read_file",
-    "summarize",
-    "query_table"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "summarize"
+    },
+    {
+     "tool": "query_table"
+    }
    ],
    "data": [
     {
@@ -235,9 +271,13 @@
     "type": "group",
     "id": "marketing"
    },
-   "tools": [
-    "send_email",
-    "read_file"
+   "permissions": [
+    {
+     "tool": "send_email"
+    },
+    {
+     "tool": "read_file"
+    }
    ],
    "data": [
     {
@@ -259,8 +299,10 @@
     "type": "group",
     "id": "all-staff"
    },
-   "tools": [
-    "read_file"
+   "permissions": [
+    {
+     "tool": "read_file"
+    }
    ],
    "data": [
     {
@@ -282,10 +324,16 @@
     "type": "service",
     "id": "nightly-batch"
    },
-   "tools": [
-    "query_table",
-    "write_file",
-    "read_file"
+   "permissions": [
+    {
+     "tool": "query_table"
+    },
+    {
+     "tool": "write_file"
+    },
+    {
+     "tool": "read_file"
+    }
    ],
    "data": [
     {
@@ -311,8 +359,10 @@
     "type": "service",
     "id": "nightly-batch"
    },
-   "tools": [
-    "query_table"
+   "permissions": [
+    {
+     "tool": "query_table"
+    }
    ],
    "data": [
     {
@@ -334,10 +384,16 @@
     "type": "group",
     "id": "payments-ops"
    },
-   "tools": [
-    "read_file",
-    "draft_payment",
-    "query_table"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "draft_payment"
+    },
+    {
+     "tool": "query_table"
+    }
    ],
    "data": [
     {
@@ -359,8 +415,10 @@
     "type": "group",
     "id": "compliance-team"
    },
-   "tools": [
-    "read_file"
+   "permissions": [
+    {
+     "tool": "read_file"
+    }
    ],
    "data": [
     {
@@ -382,8 +440,10 @@
     "type": "user",
     "id": "mo"
    },
-   "tools": [
-    "send_email"
+   "permissions": [
+    {
+     "tool": "send_email"
+    }
    ],
    "data": [
     {
@@ -405,9 +465,13 @@
     "type": "group",
     "id": "payments-ops"
    },
-   "tools": [
-    "read_file",
-    "draft_payment"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "draft_payment"
+    }
    ],
    "data": [
     {

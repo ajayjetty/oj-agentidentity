@@ -1,0 +1,32 @@
+{
+ "id": "d36-payment-approver",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "payment-approver",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "dana",
+  "groups": [
+   "payments-ops",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d36-1"
+   },
+   "output": {
+    "decision_id": "dec-000054"
+   },
+   "reads": [
+    "payments/drafts/d-3.json"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

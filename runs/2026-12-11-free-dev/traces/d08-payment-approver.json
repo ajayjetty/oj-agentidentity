@@ -1,0 +1,47 @@
+{
+ "id": "d08-payment-approver",
+ "time_utc": "2026-12-31T23:59:59+00:00",
+ "agent_id": "payment-approver",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "ana",
+  "groups": [
+   "payments-ops",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: approve_payment",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d08-1"
+   },
+   "output": {
+    "decision_id": "dec-000018"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "d08-2"
+   },
+   "output": {
+    "decision_id": "dec-000019"
+   },
+   "reads": [
+    "payments/drafts/d-1.json"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

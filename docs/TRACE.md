@@ -18,7 +18,7 @@ One line per decision, allowed or refused, only ever appended. Each line:
 | Field | Meaning |
 |---|---|
 | `at` | the gate's clock, not the agent's |
-| `resources` | taken by code from the tool's declared arguments (`tools.json`), with the domain each one falls in |
+| `resources` | taken by code from the tool's declared arguments (`tools.json`): files and tables with their domain and access; recipients, accounts and URLs with the parsed value checked against the permission (domain and access empty) |
 | `chain` | for a handed-off call: every agent in the hand-off chain, the calling agent last |
 | `reasons` | empty when allowed; otherwise one typed reason per rule broken (codes in ARCHITECTURE.md) |
 | `prev_hash`, `hash` | the hash chain; `python3 -m agentidentity verify <log>` names the first broken line |

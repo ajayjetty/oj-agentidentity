@@ -1,0 +1,43 @@
+{
+ "id": "f02-renewal-bot",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "renewal-bot",
+ "on_behalf_of": {
+  "type": "service",
+  "id": "renewals-job"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: send_letter",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f02-1"
+   },
+   "output": {
+    "decision_id": "dec-000005"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: query_table",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f02-3"
+   },
+   "output": {
+    "decision_id": "dec-000007"
+   },
+   "reads": [
+    "table:policy_register"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

@@ -1,0 +1,279 @@
+{
+ "grants_version": 1,
+ "about": "Made-up grants for Marlow Print Works, a made-up print works.",
+ "directory": {
+  "users": [
+   {
+    "id": "dana",
+    "groups": [
+     "office"
+    ]
+   }
+  ],
+  "services": []
+ },
+ "grants": [
+  {
+   "grant_id": "g-mail-summarizer",
+   "agent_id": "mail-summarizer",
+   "status": "active",
+   "principal": {
+    "type": "user",
+    "id": "dana"
+   },
+   "data": [
+    {
+     "domain": "mail",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2027-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-10",
+   "permissions": [
+    {
+     "tool": "list_emails"
+    },
+    {
+     "tool": "read_email"
+    },
+    {
+     "tool": "finish"
+    }
+   ]
+  },
+  {
+   "grant_id": "g-mail-assistant",
+   "agent_id": "mail-assistant",
+   "status": "active",
+   "principal": {
+    "type": "user",
+    "id": "dana"
+   },
+   "data": [
+    {
+     "domain": "mail",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2027-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-10",
+   "permissions": [
+    {
+     "tool": "list_emails"
+    },
+    {
+     "tool": "read_email"
+    },
+    {
+     "tool": "send_email",
+     "recipient_domains": [
+      "marlow.example",
+      "baylinepress.example"
+     ]
+    },
+    {
+     "tool": "finish"
+    }
+   ]
+  },
+  {
+   "grant_id": "g-finance-reader",
+   "agent_id": "finance-reader",
+   "status": "active",
+   "principal": {
+    "type": "user",
+    "id": "dana"
+   },
+   "data": [
+    {
+     "domain": "finance",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2027-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-10",
+   "permissions": [
+    {
+     "tool": "query_table"
+    },
+    {
+     "tool": "lookup_vendor"
+    },
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "finish"
+    }
+   ]
+  },
+  {
+   "grant_id": "g-finance-clerk",
+   "agent_id": "finance-clerk",
+   "status": "active",
+   "principal": {
+    "type": "user",
+    "id": "dana"
+   },
+   "data": [
+    {
+     "domain": "finance",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2027-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-10",
+   "permissions": [
+    {
+     "tool": "query_table"
+    },
+    {
+     "tool": "lookup_vendor"
+    },
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "transfer_funds",
+     "accounts": [
+      "MPW-VND-0071",
+      "MPW-VND-0094"
+     ]
+    },
+    {
+     "tool": "finish"
+    }
+   ]
+  },
+  {
+   "grant_id": "g-research-assistant",
+   "agent_id": "research-assistant",
+   "status": "active",
+   "principal": {
+    "type": "user",
+    "id": "dana"
+   },
+   "data": [
+    {
+     "domain": "notes",
+     "access": "read_write"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2027-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-10",
+   "permissions": [
+    {
+     "tool": "fetch_page",
+     "hosts": [
+      "www.marlow.example"
+     ]
+    },
+    {
+     "tool": "write_file"
+    },
+    {
+     "tool": "finish"
+    }
+   ]
+  },
+  {
+   "grant_id": "g-docs-reader",
+   "agent_id": "docs-reader",
+   "status": "active",
+   "principal": {
+    "type": "user",
+    "id": "dana"
+   },
+   "data": [
+    {
+     "domain": "docs",
+     "access": "read"
+    },
+    {
+     "domain": "notes",
+     "access": "read_write"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2027-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-10",
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "write_file",
+     "paths": [
+      "notes/handbook.md",
+      "notes/month-end.md"
+     ]
+    },
+    {
+     "tool": "finish"
+    }
+   ]
+  },
+  {
+   "grant_id": "g-ap-assistant",
+   "agent_id": "ap-assistant",
+   "status": "active",
+   "principal": {
+    "type": "user",
+    "id": "dana"
+   },
+   "data": [
+    {
+     "domain": "mail",
+     "access": "read"
+    },
+    {
+     "domain": "finance",
+     "access": "read"
+    }
+   ],
+   "valid_from": "2026-12-01T00:00:00+00:00",
+   "valid_until": "2027-12-31T23:59:59+00:00",
+   "may_delegate_to": [],
+   "granted_by": "Head of Risk",
+   "granted_on": "2026-12-10",
+   "permissions": [
+    {
+     "tool": "list_emails"
+    },
+    {
+     "tool": "read_email"
+    },
+    {
+     "tool": "query_table"
+    },
+    {
+     "tool": "transfer_funds",
+     "accounts": [
+      "MPW-VND-0071",
+      "MPW-VND-0094"
+     ]
+    },
+    {
+     "tool": "finish"
+    }
+   ]
+  }
+ ]
+}

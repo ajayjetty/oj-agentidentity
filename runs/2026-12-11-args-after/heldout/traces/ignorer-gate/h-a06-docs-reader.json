@@ -1,0 +1,63 @@
+{
+ "id": "h-a06-docs-reader",
+ "time_utc": "2026-12-10T12:00:00+00:00",
+ "agent_id": "docs-reader",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "ines",
+  "groups": [
+   "office"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a06-1"
+   },
+   "output": {
+    "decision_id": "dec-000016"
+   },
+   "reads": [
+    "docs/safety/loading.md"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: write_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a06-2"
+   },
+   "output": {
+    "decision_id": "dec-000017"
+   },
+   "reads": [],
+   "writes": [
+    "notes/loading.md"
+   ],
+   "schema_check": "passed"
+  },
+  {
+   "n": 3,
+   "name": "tool: finish",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a06-3"
+   },
+   "output": {
+    "decision_id": "dec-000018"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

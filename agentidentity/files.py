@@ -13,8 +13,14 @@ ACCESS_RANK = {"read": 1, "read_write": 2}
 KEY_STATUSES = ("active", "revoked")
 GRANT_STATUSES = ("active", "revoked")
 PRINCIPAL_TYPES = ("user", "group", "service")
-RESOURCE_KINDS = ("path", "table")
+DATA_KINDS = ("path", "table")  # checked against data domains, with read or write access
+VALUE_KINDS = ("recipient", "account", "url")  # checked against the permission's allowlists
+RESOURCE_KINDS = DATA_KINDS + VALUE_KINDS
 RESOURCE_ACCESS = ("read", "write")
+# which permission limit fields hold the allowlist for each kind of argument
+LIMITS_FOR_KIND = {"recipient": ("recipients", "recipient_domains"), "account": ("accounts",), "url": ("hosts",),
+                   "path": ("paths",)}
+LIMIT_FIELDS = ("recipients", "recipient_domains", "accounts", "hosts", "paths")
 
 
 class FilesError(Exception):
@@ -48,12 +54,17 @@ class Grant:
     agent_id: str
     status: str
     principal: tuple  # (type, id)
-    tools: list
+    permissions: dict  # tool name -> {limit field: list of allowed values}
     data: dict  # domain -> access
     valid_from: datetime.datetime
     valid_until: datetime.datetime
     may_delegate_to: list
     raw: dict = field(repr=False, default=None)
+
+    @property
+    def tools(self):
+        """The tool names this grant has a permission for."""
+        return list(self.permissions)
 
 
 @dataclass
@@ -113,10 +124,10 @@ def _parse_tools(data, errs):
             errs.append(f"{w}: 'resources' must be a list")
             res = []
         for r in res:
-            if (not isinstance(r, dict) or not isinstance(r.get("arg"), str) or r.get("kind") not in RESOURCE_KINDS
-                    or r.get("access") not in RESOURCE_ACCESS):
-                errs.append(f"{w}: each resource needs 'arg', 'kind' in {list(RESOURCE_KINDS)}, "
-                            f"'access' in {list(RESOURCE_ACCESS)}")
+            if not isinstance(r, dict) or not isinstance(r.get("arg"), str) or r.get("kind") not in RESOURCE_KINDS:
+                errs.append(f"{w}: each resource needs 'arg' and 'kind' in {list(RESOURCE_KINDS)}")
+            elif r["kind"] in DATA_KINDS and r.get("access") not in RESOURCE_ACCESS:
+                errs.append(f"{w}: a {r['kind']} resource needs 'access' in {list(RESOURCE_ACCESS)}")
         if t["name"] in tools:
             errs.append(f"{w}: tool '{t['name']}' appears twice")
         tools[t["name"]] = Tool(t["name"], [r for r in res if isinstance(r, dict)])
@@ -173,10 +184,44 @@ def _parse_grants(data, registry, tools, errs):
             errs.append(f"{w}: user '{p['id']}' is not in the directory")
         elif p["type"] == "service" and p["id"] not in services:
             errs.append(f"{w}: service '{p['id']}' is not in the directory")
-        gtools = g.get("tools")
-        if not isinstance(gtools, list) or not all(isinstance(t, str) for t in gtools):
-            errs.append(f"{w}: 'tools' must be a list of names")
-            gtools = []
+        perms = {}
+        if "tools" in g:
+            errs.append(f"{w}: 'tools' as a list of names is the removed shape (version 0.1); use 'permissions' "
+                        "(python3 -m agentidentity migrate-grants converts it)")
+        if not isinstance(g.get("permissions"), list):
+            errs.append(f"{w}: 'permissions' must be a list")
+        for j, pm in enumerate(g.get("permissions") if isinstance(g.get("permissions"), list) else []):
+            pw = f"{w} permission[{j}]"
+            if not isinstance(pm, dict) or not isinstance(pm.get("tool"), str) or not pm.get("tool"):
+                errs.append(f"{pw}: needs a 'tool'")
+                continue
+            t = pm["tool"]
+            pw = f"{w} permission '{t}'"
+            extra = [k for k in pm if k != "tool" and k not in LIMIT_FIELDS]
+            if extra:
+                errs.append(f"{pw}: unknown field(s) {extra}; limits are {list(LIMIT_FIELDS)}")
+            limits = {}
+            for k in LIMIT_FIELDS:
+                if k in pm:
+                    v = pm[k]
+                    if not isinstance(v, list) or not v or not all(isinstance(x, str) and x for x in v):
+                        errs.append(f"{pw}: '{k}' must be a non-empty list of text values")
+                        continue
+                    limits[k] = list(v)
+            tdef = tools.get(t)
+            if tdef is not None:
+                kinds = {r["kind"] for r in tdef.resources if isinstance(r, dict)}
+                for kind in VALUE_KINDS:
+                    if kind in kinds and not any(f in limits for f in LIMITS_FOR_KIND[kind]):
+                        errs.append(f"{pw}: {t} takes a {kind}, so the permission must name its allowed "
+                                    + " or ".join(LIMITS_FOR_KIND[kind]))
+                for f in limits:
+                    if not any(f in LIMITS_FOR_KIND[kd] for kd in kinds if kd in LIMITS_FOR_KIND):
+                        errs.append(f"{pw}: '{f}' does not apply: {t} takes no argument it limits")
+            if t in perms:
+                errs.append(f"{pw}: appears twice")
+            perms[t] = limits
+        gtools = list(perms)
         gdata = {}
         for item in g.get("data") if isinstance(g.get("data"), list) else []:
             if not isinstance(item, dict) or item.get("access") not in ACCESS_RANK or not isinstance(item.get("domain"), str):
@@ -218,7 +263,7 @@ def _parse_grants(data, registry, tools, errs):
                 errs.append(f"{w}: principal {p['type']} '{p['id']}' is outside the registry entry's acts_for")
         if gid in grants:
             errs.append(f"{w}: grant_id appears twice")
-        grants[gid] = Grant(gid, aid, g.get("status"), (p.get("type"), p.get("id")), list(gtools), gdata,
+        grants[gid] = Grant(gid, aid, g.get("status"), (p.get("type"), p.get("id")), perms, gdata,
                             frm, until, list(deleg), g)
     return grants, users, services
 

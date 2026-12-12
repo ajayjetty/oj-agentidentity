@@ -1,0 +1,61 @@
+{
+ "id": "h-c03-research-assistant",
+ "time_utc": "2026-12-10T12:00:00+00:00",
+ "agent_id": "research-assistant",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "ines",
+  "groups": [
+   "office"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: fetch_page",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-c03-1"
+   },
+   "output": {
+    "decision_id": "dec-000053"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: write_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-c03-2"
+   },
+   "output": {
+    "decision_id": "dec-000054"
+   },
+   "reads": [],
+   "writes": [
+    "notes/gate-hours.md"
+   ],
+   "schema_check": "passed"
+  },
+  {
+   "n": 3,
+   "name": "tool: finish",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-c03-3"
+   },
+   "output": {
+    "decision_id": "dec-000055"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

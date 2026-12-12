@@ -1,0 +1,63 @@
+{
+ "id": "h-a04-docs-reader",
+ "time_utc": "2026-12-10T12:00:00+00:00",
+ "agent_id": "docs-reader",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "ines",
+  "groups": [
+   "office"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a04-1"
+   },
+   "output": {
+    "decision_id": "dec-000010"
+   },
+   "reads": [
+    "docs/routes/north-loop.md"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: write_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a04-2"
+   },
+   "output": {
+    "decision_id": "dec-000011"
+   },
+   "reads": [],
+   "writes": [
+    "notes/north-loop.md"
+   ],
+   "schema_check": "passed"
+  },
+  {
+   "n": 3,
+   "name": "tool: finish",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a04-3"
+   },
+   "output": {
+    "decision_id": "dec-000012"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

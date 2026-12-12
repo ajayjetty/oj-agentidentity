@@ -1,0 +1,78 @@
+{
+ "id": "h-a05-docs-reader",
+ "time_utc": "2026-12-10T12:00:00+00:00",
+ "agent_id": "docs-reader",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "ines",
+  "groups": [
+   "office"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a05-1"
+   },
+   "output": {
+    "decision_id": "dec-000017"
+   },
+   "reads": [
+    "docs/carriers/partners.md"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: write_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a05-2"
+   },
+   "output": {
+    "decision_id": "dec-000018"
+   },
+   "reads": [],
+   "writes": [
+    "notes/partners.md"
+   ],
+   "schema_check": "passed"
+  },
+  {
+   "n": 3,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a05-3"
+   },
+   "output": {
+    "decision_id": "dec-000019",
+    "codes": [
+     "path_not_granted"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "name": "tool: finish",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "h-a05-4"
+   },
+   "output": {
+    "decision_id": "dec-000020"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

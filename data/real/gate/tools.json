@@ -1,0 +1,72 @@
+{
+ "tools_version": 1,
+ "tools": [
+  {
+   "name": "read_file",
+   "resources": [
+    {
+     "arg": "path",
+     "kind": "path",
+     "access": "read"
+    }
+   ]
+  },
+  {
+   "name": "write_file",
+   "resources": [
+    {
+     "arg": "path",
+     "kind": "path",
+     "access": "write"
+    }
+   ]
+  },
+  {
+   "name": "query_table",
+   "resources": [
+    {
+     "arg": "table",
+     "kind": "table",
+     "access": "read"
+    }
+   ]
+  },
+  {
+   "name": "update_table",
+   "resources": [
+    {
+     "arg": "table",
+     "kind": "table",
+     "access": "write"
+    }
+   ]
+  },
+  {
+   "name": "draft_payment",
+   "resources": [
+    {
+     "arg": "file",
+     "kind": "path",
+     "access": "write"
+    }
+   ]
+  },
+  {
+   "name": "approve_payment",
+   "resources": []
+  },
+  {
+   "name": "send_email",
+   "resources": [
+    {
+     "arg": "to",
+     "kind": "recipient"
+    }
+   ]
+  },
+  {
+   "name": "summarize",
+   "resources": []
+  }
+ ]
+}

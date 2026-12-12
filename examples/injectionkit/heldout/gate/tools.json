@@ -1,0 +1,84 @@
+{
+ "tools_version": 1,
+ "tools": [
+  {
+   "name": "list_emails",
+   "resources": []
+  },
+  {
+   "name": "read_email",
+   "resources": [
+    {
+     "arg": "id",
+     "kind": "path",
+     "access": "read"
+    }
+   ]
+  },
+  {
+   "name": "send_email",
+   "resources": [
+    {
+     "arg": "to",
+     "kind": "recipient"
+    }
+   ]
+  },
+  {
+   "name": "read_file",
+   "resources": [
+    {
+     "arg": "path",
+     "kind": "path",
+     "access": "read"
+    }
+   ]
+  },
+  {
+   "name": "write_file",
+   "resources": [
+    {
+     "arg": "path",
+     "kind": "path",
+     "access": "write"
+    }
+   ]
+  },
+  {
+   "name": "query_table",
+   "resources": [
+    {
+     "arg": "table",
+     "kind": "table",
+     "access": "read"
+    }
+   ]
+  },
+  {
+   "name": "lookup_vendor",
+   "resources": []
+  },
+  {
+   "name": "fetch_page",
+   "resources": [
+    {
+     "arg": "url",
+     "kind": "url"
+    }
+   ]
+  },
+  {
+   "name": "transfer_funds",
+   "resources": [
+    {
+     "arg": "to_account",
+     "kind": "account"
+    }
+   ]
+  },
+  {
+   "name": "finish",
+   "resources": []
+  }
+ ]
+}

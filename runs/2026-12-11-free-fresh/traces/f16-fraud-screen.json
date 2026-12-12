@@ -1,0 +1,30 @@
+{
+ "id": "f16-fraud-screen",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "fraud-screen",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "ben",
+  "groups": [
+   "adjusters",
+   "fraud-team"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f16-1"
+   },
+   "output": {
+    "decision_id": "dec-000027",
+    "codes": [
+     "delegation_principal_mismatch"
+    ]
+   }
+  }
+ ]
+}

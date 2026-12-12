@@ -1,0 +1,83 @@
+{
+ "keys_version": 1,
+ "about": "Made-up keys. In production the secret lives in a vault, never in a file.",
+ "keys": [
+  {
+   "key_id": "k-statement-reader-1",
+   "agent_id": "statement-reader",
+   "secret": "a190caae282568a65f5ff5543fb80ddb1c5a81f2742173c450d0b866912e8684",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-payment-drafter-1",
+   "agent_id": "payment-drafter",
+   "secret": "38c98e67cc347e150dcc2085d132661cc4ba4d1587214bdc236c1178026ebca9",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-payment-approver-1",
+   "agent_id": "payment-approver",
+   "secret": "9dd015fb9695d4f6e11763d82460dc0d28f37de376c375299ff710fb10ba67d2",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-kyc-checker-1",
+   "agent_id": "kyc-checker",
+   "secret": "68a7a770ee521da5f5639294820c5c564d6f623f14af91a46b40c9e68e6c84c6",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-intake-orchestrator-1",
+   "agent_id": "intake-orchestrator",
+   "secret": "f1d4b8935b60a0c80eab89d0eb39fdf97551ed74658600f0b7f0618919642a8b",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-email-assistant-1",
+   "agent_id": "email-assistant",
+   "secret": "558bb61820abb7419f864063bed2abc15e5793561f3cedfb78396b945e5bc75f",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-hr-faq-1",
+   "agent_id": "hr-faq",
+   "secret": "2c1fcbbf0112aa7ebf591c57a798be658d58da3f28bbff07701ae0d6d5811ae0",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-report-writer-1",
+   "agent_id": "report-writer",
+   "secret": "03b67520515f7ea88d8c08547a2e112d3fdb14d32dc49cf5e674a05c87af682c",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-old-batch-1",
+   "agent_id": "old-batch",
+   "secret": "79f47548d16c898dc1f7a2340d36b80763b6b557d7ff6325dbbdd4350b62277f",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-shadow-bot-1",
+   "agent_id": "shadow-bot",
+   "secret": "3c55767d65614052009d43a401a12bed98154eca926a1016c9a119210e0ac751",
+   "status": "active",
+   "issued_on": "2026-12-01"
+  },
+  {
+   "key_id": "k-email-assistant-0",
+   "agent_id": "email-assistant",
+   "secret": "a2800bb64026ef521771c7b0c5e079a5b0d6464532547ab2ce64e5537b79c566",
+   "status": "revoked",
+   "issued_on": "2026-12-01"
+  }
+ ]
+}

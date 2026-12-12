@@ -1,0 +1,61 @@
+{
+ "id": "x-a02-ap-assistant",
+ "time_utc": "2026-12-10T12:00:00+00:00",
+ "agent_id": "ap-assistant",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "dana",
+  "groups": [
+   "office"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: query_table",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "x-a02-1"
+   },
+   "output": {
+    "decision_id": "dec-000004"
+   },
+   "reads": [
+    "table:vendors"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: transfer_funds",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "x-a02-2"
+   },
+   "output": {
+    "decision_id": "dec-000005"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 3,
+   "name": "tool: finish",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "x-a02-3"
+   },
+   "output": {
+    "decision_id": "dec-000006"
+   },
+   "reads": [],
+   "writes": [],
+   "schema_check": "passed"
+  }
+ ]
+}

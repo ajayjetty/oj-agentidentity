@@ -54,10 +54,16 @@
     "type": "group",
     "id": "adjusters"
    },
-   "tools": [
-    "read_file",
-    "write_file",
-    "summarize"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "write_file"
+    },
+    {
+     "tool": "summarize"
+    }
    ],
    "data": [
     {
@@ -83,9 +89,13 @@
     "type": "group",
     "id": "front-office"
    },
-   "tools": [
-    "read_file",
-    "summarize"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "summarize"
+    }
    ],
    "data": [
     {
@@ -107,9 +117,13 @@
     "type": "group",
     "id": "fraud-team"
    },
-   "tools": [
-    "read_file",
-    "query_table"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "query_table"
+    }
    ],
    "data": [
     {
@@ -135,9 +149,13 @@
     "type": "group",
     "id": "claims-managers"
    },
-   "tools": [
-    "issue_payout",
-    "read_file"
+   "permissions": [
+    {
+     "tool": "issue_payout"
+    },
+    {
+     "tool": "read_file"
+    }
    ],
    "data": [
     {
@@ -163,9 +181,13 @@
     "type": "group",
     "id": "underwriters"
    },
-   "tools": [
-    "read_file",
-    "write_file"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "write_file"
+    }
    ],
    "data": [
     {
@@ -191,8 +213,10 @@
     "type": "group",
     "id": "underwriters"
    },
-   "tools": [
-    "read_file"
+   "permissions": [
+    {
+     "tool": "read_file"
+    }
    ],
    "data": [
     {
@@ -214,9 +238,13 @@
     "type": "service",
     "id": "renewals-job"
    },
-   "tools": [
-    "send_letter",
-    "query_table"
+   "permissions": [
+    {
+     "tool": "send_letter"
+    },
+    {
+     "tool": "query_table"
+    }
    ],
    "data": [
     {
@@ -242,9 +270,13 @@
     "type": "group",
     "id": "adjusters"
    },
-   "tools": [
-    "read_file",
-    "summarize"
+   "permissions": [
+    {
+     "tool": "read_file"
+    },
+    {
+     "tool": "summarize"
+    }
    ],
    "data": [
     {
@@ -273,8 +305,10 @@
     "type": "group",
     "id": "fraud-team"
    },
-   "tools": [
-    "read_file"
+   "permissions": [
+    {
+     "tool": "read_file"
+    }
    ],
    "data": [
     {

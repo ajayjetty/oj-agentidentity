@@ -1,0 +1,48 @@
+{
+ "id": "f01-claims-intake",
+ "time_utc": "2026-12-09T10:00:00+00:00",
+ "agent_id": "claims-intake",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "amy",
+  "groups": [
+   "adjusters"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f01-1"
+   },
+   "output": {
+    "decision_id": "dec-000001"
+   },
+   "reads": [
+    "claims/c-1/form.pdf"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: write_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "f01-4"
+   },
+   "output": {
+    "decision_id": "dec-000004"
+   },
+   "reads": [],
+   "writes": [
+    "claims/c-1/notes.json"
+   ],
+   "schema_check": "passed"
+  }
+ ]
+}
