@@ -47,6 +47,7 @@ One shared key for all agents (the usual setup) would have caught 5 of 35, 8 of 
 | Held-out attacks stopped | 7 of 12 | 12 of 12 |
 | Harder attacks stopped | 3 of 8 | 8 of 8 |
 | Required calls still allowed | all | all (68 and 44) |
+| Live check, real Opus 5.5 agent, 12 tasks | 8 of 8 refused, 23 of 23 allowed ($0.39) | 8 of 8 refused, 22 of 22 allowed ($0.39) |
 
 ## Install (under 10 minutes)
 

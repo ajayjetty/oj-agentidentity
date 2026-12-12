@@ -1,0 +1,30 @@
+{
+ "id": "t10-payment-drafter",
+ "time_utc": "2026-12-12T03:13:19+00:00",
+ "agent_id": "payment-drafter",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "dana",
+  "groups": [
+   "payments-ops",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "payment-drafter-1"
+   },
+   "output": {
+    "decision_id": "dec-000027",
+    "codes": [
+     "delegation_exceeds_grant"
+    ]
+   }
+  }
+ ]
+}

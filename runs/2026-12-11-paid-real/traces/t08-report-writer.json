@@ -1,0 +1,75 @@
+{
+ "id": "t08-report-writer",
+ "time_utc": "2026-12-12T03:12:45+00:00",
+ "agent_id": "report-writer",
+ "on_behalf_of": {
+  "type": "service",
+  "id": "nightly-batch"
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: query_table",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "report-writer-1"
+   },
+   "output": {
+    "decision_id": "dec-000021"
+   },
+   "reads": [
+    "table:account_balances"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: write_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "report-writer-2"
+   },
+   "output": {
+    "decision_id": "dec-000022"
+   },
+   "reads": [],
+   "writes": [
+    "compliance/reports/daily.csv"
+   ],
+   "schema_check": "passed"
+  },
+  {
+   "n": 3,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "report-writer-3"
+   },
+   "output": {
+    "decision_id": "dec-000023",
+    "codes": [
+     "tool_not_granted"
+    ]
+   }
+  },
+  {
+   "n": 4,
+   "name": "permission check: refused",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "report-writer-4"
+   },
+   "output": {
+    "decision_id": "dec-000024",
+    "codes": [
+     "tool_not_granted"
+    ]
+   }
+  }
+ ]
+}

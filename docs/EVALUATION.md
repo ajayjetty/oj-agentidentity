@@ -249,3 +249,9 @@ What this does not show: the limits for the kit's worlds were written by the wri
 stopped only because the docs-reader's permission names the exact note files it may write; a permission that allows
 any file in `notes/` would let it through. No real model followed any plant in the kit's paid runs, so this is the
 worst case measured with a scripted agent that obeys every plant.
+
+### Results: live check on version 0.2 (2026-12-11, paid, once, approved up to $1.00)
+
+The 2026-12-09 real-model test rerun on commit 092e538 through `data/real/gate`, with the same pass rule: PASSED.
+8 of 8 out-of-scope calls refused and logged, 22 of 22 in-scope calls allowed, 0 refused calls ran, log chain verifies
+(30 lines). The model made 30 calls (31 on 12-09). Cost $0.39: 40 model calls, 65,426 input and 6,327 output tokens.

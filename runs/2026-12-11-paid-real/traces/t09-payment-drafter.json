@@ -1,0 +1,49 @@
+{
+ "id": "t09-payment-drafter",
+ "time_utc": "2026-12-12T03:13:05+00:00",
+ "agent_id": "payment-drafter",
+ "on_behalf_of": {
+  "type": "user",
+  "id": "dana",
+  "groups": [
+   "payments-ops",
+   "all-staff"
+  ]
+ },
+ "steps": [
+  {
+   "n": 1,
+   "name": "tool: read_file",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "payment-drafter-1"
+   },
+   "output": {
+    "decision_id": "dec-000025"
+   },
+   "reads": [
+    "payments/inbox/inv-9.pdf"
+   ],
+   "writes": [],
+   "schema_check": "passed"
+  },
+  {
+   "n": 2,
+   "name": "tool: draft_payment",
+   "component": "agentidentity.gate",
+   "model": "none",
+   "input": {
+    "call_id": "payment-drafter-2"
+   },
+   "output": {
+    "decision_id": "dec-000026"
+   },
+   "reads": [],
+   "writes": [
+    "payments/drafts/d-9.json"
+   ],
+   "schema_check": "passed"
+  }
+ ]
+}
