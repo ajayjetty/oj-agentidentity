@@ -25,7 +25,7 @@ from agentidentity.gate import Agent, Gate  # noqa: E402
 MODEL = "claude-opus-5-5"
 PRICE_IN, PRICE_OUT = 4.00, 20.00  # US$ per million tokens (Anthropic list price, 2026-11)
 EFFORT = "low"
-APPROVED_USD = 2.00
+APPROVED_USD = 1.00  # 2026-12-09 run: $2.00; 2026-12-11 live check: $1.00
 MAX_MODEL_CALLS_PER_AGENT = 12  # a loop that has not ended by then is reported, not hidden
 DOMAINS = ["payments", "accounts", "customers", "compliance", "marketing", "hr-policies", "hr-records"]
 
@@ -216,14 +216,28 @@ def run_agent(client, ctx, task, agent_id, grant_id, principal, text, delegation
     return out
 
 
+KEY_FILE = os.path.expanduser("~/OpenJetty-local/local.env")
+
+
+def read_key():
+    """The key is read here from the key file, never from a command line or the environment; it is never printed."""
+    for line in open(KEY_FILE, encoding="utf-8"):
+        if line.startswith("ANTHROPIC_API_KEY="):
+            k = line.split("=", 1)[1].strip().strip('"').strip("'")
+            if not k.endswith("gQAA"):
+                raise SystemExit("the key in the key file does not end in gQAA; not run")
+            return k
+    raise SystemExit("no ANTHROPIC_API_KEY in the key file; not run")
+
+
 def main(dry):
     tasks = json.load(open(os.path.join(ROOT, "data", "real", "tasks.json")))
     # 2026-12-09 run used data/dev; from version 0.2 the same world with recipient limits (data/real/gate)
     world = load_world(os.path.join(ROOT, "data", "real", "gate"))
     if dry:
         print(f"{len(tasks['tasks'])} tasks, model {MODEL}, effort {EFFORT}, {len(TOOLS)} tools offered.")
-        print("Estimate: about 4 model calls per agent loop, 14 loops (two tasks hand off), about 2,500 input and "
-              "400 output tokens per call: about $1.00. Approved limit $2.00.")
+        print("Estimate from the 2026-12-09 run's measured cost ($0.39 for these 12 tasks): about $0.40. "
+              f"Approved limit ${APPROVED_USD:.2f}.")
         return 0
     import anthropic
     date = datetime.date.today().isoformat()
@@ -234,7 +248,7 @@ def main(dry):
         raise SystemExit(f"{log_path} exists; this run is done once")
     ctx = {"world": world, "gate": Gate(world, log_path, os.path.join(out, "traces")), "store": Store(tasks),
            "ledger": Ledger(), "calls": [], "handoffs": [], "tasks": tasks}
-    client = anthropic.Anthropic()
+    client = anthropic.Anthropic(api_key=read_key())
     per_task, skipped, worst = [], [], 0.0
     for task in tasks["tasks"]:
         spent = ctx["ledger"].total()
