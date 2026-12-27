@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- A missing or empty folder now prints one plain line naming the folder and the files it needs, not `[Errno 2]`.
+
 ## 0.2.0 (2026-12-11)
 
 - Typed argument limits per tool: `recipients`, `recipient_domains`, `accounts`, `hosts`, `paths`, matched exactly.
