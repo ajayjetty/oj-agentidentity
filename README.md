@@ -69,7 +69,7 @@ python3 -m agentidentity replay data/heldout
 python3 -m agentidentity serve --port 8783
 ```
 
-Then open http://127.0.0.1:8783 to replay a set or try a call. Tests: `python3 -m unittest discover -s tests` (32).
+Then open http://127.0.0.1:8783 to replay a set or try a call. Tests: `python3 -m unittest discover -s tests` (33).
 
 ## Use it with your agents
 

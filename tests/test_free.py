@@ -90,6 +90,16 @@ class TestFiles(Base):
         with self.assertRaises(FilesError):
             load_world(self.broken("registry.json", lambda d: d["agents"][0].pop("owner")))
 
+    def test_missing_folder_or_files_is_one_plain_line(self):
+        for folder in (os.path.join(self.tmp, "nope"), tempfile.mkdtemp(dir=self.tmp)):
+            with self.assertRaises(FilesError) as cm:
+                load_world(folder)
+            self.assertEqual(len(cm.exception.errors), 1)
+            line = cm.exception.errors[0]
+            for part in (folder, "registry.json", "keys.json", "grants.json", "tools.json"):
+                self.assertIn(part, line)
+            self.assertNotIn("Errno", line)
+
 
 class TestEngine(Base):
     def env(self, agent="payment-drafter", grant="g-pay-ops", user="dana", tool="read_file", args=None, **kw):

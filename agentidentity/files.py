@@ -281,6 +281,10 @@ def _read(path, errs, label):
 
 def load_world(folder):
     """registry.json, keys.json, grants.json and tools.json from one folder. Raises FilesError with every reason."""
+    names = ("registry.json", "keys.json", "grants.json", "tools.json")
+    missing = [n for n in names if not os.path.isfile(os.path.join(folder, n))]
+    if missing:
+        raise FilesError([f"folder '{folder}' is missing {', '.join(missing)}; it needs {', '.join(names)}"])
     errs = []
     try:
         registry = reg.load(os.path.join(folder, "registry.json"))
