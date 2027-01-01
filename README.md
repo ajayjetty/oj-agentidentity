@@ -53,6 +53,8 @@ One shared key for all agents (the usual setup) would have caught 5 of 35, 8 of 
 
 Python 3.9 or later, standard library only, no network.
 
+On Windows, use `python` instead of `python3`.
+
 ```bash
 git clone https://github.com/ajayjetty/oj-agentidentity.git && cd oj-agentidentity
 ```
