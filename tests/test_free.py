@@ -5,7 +5,10 @@ import os
 import shutil
 import sys
 import tempfile
+import threading
 import unittest
+import urllib.error
+import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
@@ -328,6 +331,64 @@ class TestArgumentRules(Base):
         src = "".join(open(os.path.join(ROOT, "agentidentity", f)).read() for f in ("engine.py", "files.py", "gate.py"))
         self.assertEqual(src.count('g.get("tools")'), 0)
         self.assertEqual(src.count('raw["tools"]'), 0)
+
+
+class TestServer(unittest.TestCase):
+    def setUp(self):
+        from http.server import ThreadingHTTPServer
+        from agentidentity import server
+        self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+        self.addCleanup(self.httpd.server_close)
+        self.addCleanup(self.httpd.shutdown)
+        threading.Thread(target=self.httpd.serve_forever, daemon=True).start()
+        self.url = f"http://127.0.0.1:{self.httpd.server_address[1]}/api/try"
+
+    def _post(self, raw):
+        req = urllib.request.Request(self.url, data=raw.encode("utf-8"), method="POST",
+                                     headers={"content-type": "application/json"})
+        try:
+            with urllib.request.urlopen(req) as resp:
+                return resp.status, json.loads(resp.read())
+        except urllib.error.HTTPError as err:
+            return err.code, json.loads(err.read())
+
+    def test_non_object_json_returns_400(self):
+        for raw in ("[1]", "5", '"x"', "null"):
+            code, data = self._post(raw)
+            self.assertEqual(code, 400, raw)
+            self.assertIn("JSON object", data["error"])
+
+    def test_wrong_field_types_return_400(self):
+        cases = [
+            {"set": 123},
+            {"agent_id": ["payment-drafter"]},
+            {"agent_id": "payment-drafter", "grant_id": 123},
+            {"agent_id": "payment-drafter", "principal": "dana"},
+            {"agent_id": "payment-drafter", "tool": 42},
+            {"agent_id": "payment-drafter", "args": [1]},
+            {"agent_id": "payment-drafter", "at": 123},
+        ]
+        for payload in cases:
+            code, data = self._post(json.dumps(payload))
+            self.assertEqual(code, 400, payload)
+            self.assertTrue(data["error"], payload)
+
+    def test_empty_object_and_valid_request(self):
+        code, data = self._post("{}")
+        self.assertEqual(code, 200)
+        self.assertIn("error", data)
+
+        code, data = self._post(json.dumps({
+            "set": "dev",
+            "agent_id": "payment-drafter",
+            "grant_id": "g-pay-ops",
+            "principal": {"type": "user", "id": "dana"},
+            "tool": "read_file",
+            "args": {"path": "payments/inbox/x.pdf"},
+            "at": AT,
+        }))
+        self.assertEqual(code, 200)
+        self.assertEqual(data["decision"], "allow")
 
 
 if __name__ == "__main__":

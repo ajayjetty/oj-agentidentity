@@ -120,6 +120,19 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, {"error": "not found"})
         try:
             body = json.loads(self.rfile.read(int(self.headers.get("content-length") or 0)) or b"{}")
+            if not isinstance(body, dict):
+                return self._send(400, {"error": "The request body must be a JSON object."})
+            for field, typ, label in (
+                ("set", str, "a string"),
+                ("agent_id", str, "a string"),
+                ("grant_id", str, "a string"),
+                ("principal", dict, "an object"),
+                ("tool", str, "a string"),
+                ("args", dict, "an object"),
+                ("at", str, "a string"),
+            ):
+                if field in body and not isinstance(body[field], typ):
+                    return self._send(400, {"error": f"{field} must be {label}."})
             name = body.get("set", "dev")
             w = _world(name)
             aid = body.get("agent_id")
