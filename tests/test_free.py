@@ -37,9 +37,11 @@ class Base(unittest.TestCase):
         os.rmdir(folder)
         shutil.copytree(DEV, folder)
         path = os.path.join(folder, fn)
-        data = json.load(open(path))
+        with open(path) as f:
+            data = json.load(f)
         edit(data)
-        json.dump(data, open(path, "w"))
+        with open(path, "w") as f:
+            json.dump(data, f)
         return folder
 
 
@@ -183,10 +185,12 @@ class TestGateAndLog(Base):
         self.assertIsNone(result)
         self.assertEqual(ran, ["read_file"])
         self.assertEqual(dlog.verify(path), (True, 2))
-        lines = open(path).read().splitlines()
+        with open(path) as f:
+            lines = f.read().splitlines()
         e = json.loads(lines[0])
         e["tool"] = "send_email"
-        open(path, "w").write(json.dumps(e, sort_keys=True) + "\n" + lines[1] + "\n")
+        with open(path, "w") as f:
+            f.write(json.dumps(e, sort_keys=True) + "\n" + lines[1] + "\n")
         ok, msg = dlog.verify(path)
         self.assertFalse(ok)
         self.assertIn("line 1", msg)
@@ -287,11 +291,13 @@ class TestArgumentRules(Base):
         os.rmdir(folder)
         shutil.copytree(REAL, folder)
         gp = os.path.join(folder, "grants.json")
-        g = json.load(open(gp))
+        with open(gp) as f:
+            g = json.load(f)
         for gr in g["grants"]:
             for p in gr["permissions"]:
                 p.pop("recipient_domains", None)
-        json.dump(g, open(gp, "w"))
+        with open(gp, "w") as f:
+            json.dump(g, f)
         with self.assertRaises(FilesError) as cm:
             load_world(folder)
         self.assertTrue(any("must name its allowed" in x for x in cm.exception.errors))
@@ -325,7 +331,11 @@ class TestArgumentRules(Base):
         self.assertEqual(codes(bad), ["call_exceeds_delegation"])
 
     def test_no_tool_name_only_path(self):
-        src = "".join(open(os.path.join(ROOT, "agentidentity", f)).read() for f in ("engine.py", "files.py", "gate.py"))
+        parts = []
+        for fname in ("engine.py", "files.py", "gate.py"):
+            with open(os.path.join(ROOT, "agentidentity", fname)) as f:
+                parts.append(f.read())
+        src = "".join(parts)
         self.assertEqual(src.count('g.get("tools")'), 0)
         self.assertEqual(src.count('raw["tools"]'), 0)
 
